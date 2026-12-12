@@ -74,10 +74,10 @@
     <!-- Language picker: every site language, falling back to that language's home
          when the current page has no translation. -->
     {{ $page := . }}
-    {{ if gt (len .Sites) 1 }}
+    {{ if gt (len hugo.Sites) 1 }}
     <div class="language-switcher">
       <select id="language-select" class="sidebar-controls-select language-select" aria-label="{{ i18n "language" | default "Language" }}">
-        {{- range $site := .Sites }}
+        {{- range $site := hugo.Sites }}
           {{- $lang := $site.Language.Lang }}
           {{- $href := $site.Home.RelPermalink }}
           {{- range $page.AllTranslations }}

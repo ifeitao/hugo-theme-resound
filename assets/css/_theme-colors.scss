@@ -1,10 +1,11 @@
 // Colour palettes — every colour the theme paints comes from here.
 //
-// Three palettes ship with the theme, each with a light and a dark half:
+// Four palettes ship with the theme, each with a light and a dark half:
 //
-//   resound   warm brick red on white — the theme's original look
-//   secevo    evolution green on paper — the house palette of secevo.xyz
-//   eink      ink on paper, no colour at all — for monochrome displays
+//   resound     warm brick red on white — the theme's original look
+//   inkandcoin  Prussian ink & brass on cotton paper — the house palette of inkandcoin.com
+//   moss        moss green on paper — the old secevo look
+//   eink        ink on paper, no colour at all — for monochrome displays
 //
 // `params.palette` picks one at build time (see README). A site that needs
 // something else can still inject $primary-color & friends through the
@@ -58,7 +59,48 @@ $palettes: (
       selection: #4a3d00,
     ),
   ),
-  secevo: (
+  inkandcoin: (
+    light: (
+      primary: #1c3b57,
+      secondary: #1a1b1e,
+      link: #1c3b57,
+      on-primary: #f6f3ec,
+      text: #1a1b1e,
+      muted: #595d66,
+      strong: #1a1b1e,
+      quote: #43464e,
+      bg: #f6f3ec,
+      panel: #ece7dc,
+      border: #d8d2c5,
+      border-strong: #c8c1b2,
+      code-bg: #ece7dc,
+      code-inline-bg: #e2dcd0,
+      code-inline: #1c3b57,
+      tag-bg: #e5edf3,
+      selection: #9bb6cc,
+    ),
+    dark: (
+      // 松烟墨作底、棉纸白作字、雾蓝作强调——钢笔蓝在松烟墨上对比度不足
+      primary: #9bb6cc,
+      secondary: #f6f3ec,
+      link: #9bb6cc,
+      on-primary: #1a1b1e,
+      text: #f6f3ec,
+      muted: #9aa2b0,
+      strong: #ffffff,
+      quote: #c5ccd6,
+      bg: #1a1b1e,
+      panel: #222428,
+      border: #30333a,
+      border-strong: #3d414a,
+      code-bg: #212327,
+      code-inline-bg: #272a30,
+      code-inline: #b8cee0,
+      tag-bg: rgba(155, 182, 204, 0.14),
+      selection: #1c3b57,
+    ),
+  ),
+  moss: (
     light: (
       primary: #1f4d3a,
       secondary: #1e1e1c,

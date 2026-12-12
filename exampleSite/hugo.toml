@@ -1,5 +1,5 @@
 baseURL = 'https://hugo-theme-resound.netlify.app/'
-languageCode = 'zh-CN'
+locale = 'zh-CN'
 defaultContentLanguage = 'zh-cn'
 title = 'Resound 主题示例站点'
 
@@ -21,10 +21,10 @@ theme = 'resound'
 # Multi-language configuration
 [languages]
   [languages.zh-cn]
-    languageName = "中文"
+    label = "中文"
     weight = 1
   [languages.en]
-    languageName = "English"
+    label = "English"
     weight = 2
 
 # Site params
@@ -32,7 +32,7 @@ theme = 'resound'
   slogan = 'Make Your Content Resound - 让你的内容产生回响'
   author = 'Resound Theme'
   logo = '/logo.png'
-  # 'resound' (默认)、'secevo' 或 'eink'，各自带日夜两套
+  # 'resound' (默认)、'moss' 或 'eink'，各自带日夜两套
   palette = 'resound'
   addition = '</br>一个优雅的Hugo博客主题'
   

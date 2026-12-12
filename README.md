@@ -453,12 +453,12 @@ graph TD
 | palette | 日间 | 夜间 |
 |---|---|---|
 | `resound`（默认） | 砖红标题，白底 | 砖红强调，`#121212` 底 |
-| `secevo` | 进化绿 `#1F4D3A`，宣纸白 `#F5F2EA` 底 | 苔绿 `#A9C7B4` 强调，墨黑 `#1E1E1C` 底 |
+| `moss` | 苔绿 `#1F4D3A`，宣纸白 `#F5F2EA` 底 | 苔绿 `#A9C7B4` 强调，墨黑 `#1E1E1C` 底 |
 | `eink` | 墨黑字，纯白底，墨线分隔 | 反相：白字黑底 |
 
 ```toml
 [params]
-  palette = 'secevo'   # resound / secevo / eink，缺省为 resound
+  palette = 'moss'   # resound / moss / eink，缺省为 resound
 ```
 
 `eink` 面向单色屏（墨水屏、电子纸），照 Obsidian Minimal 的 e-ink 配色做的：全站没有色相，

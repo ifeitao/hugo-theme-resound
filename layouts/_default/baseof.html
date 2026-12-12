@@ -2,7 +2,7 @@
 {{ $paletteNames := partial "palette-names.html" . }}
 {{ $paletteName := .Site.Params.palette | default "resound" }}
 {{ if not (in $paletteNames $paletteName) }}{{ $paletteName = "resound" }}{{ end }}
-<html lang="{{ .Site.Language.LanguageCode }}" data-palette="{{ $paletteName }}">
+<html lang="{{ .Site.Language.Locale }}" data-palette="{{ $paletteName }}">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
@@ -32,6 +32,8 @@
     <script>
     /* Apply the palette the reader picked last time before the body paints. */
     (function(){try{var s=localStorage.getItem('resound-palette');if(!s)return;
+      /* 'secevo' 是 moss 的旧名，老读者存的值要认 */
+      if(s==='secevo')s='moss';
       var l=document.querySelectorAll('link[data-palette]');
       for(var i=0;i<l.length;i++){l[i].media=(l[i].getAttribute('data-palette')===s?'all':'not all');}
       document.documentElement.setAttribute('data-palette',s);}catch(e){}})();
@@ -49,11 +51,11 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="shortcut icon" href="/favicon.ico">
     <link rel="manifest" href="/site.webmanifest">
-    {{ $chromeColors := dict "resound" (dict "light" "#b82d23" "dark" "#121212") "secevo" (dict "light" "#f5f2ea" "dark" "#1e1e1c") "eink" (dict "light" "#ffffff" "dark" "#000000") }}
+    {{ $chromeColors := dict "resound" (dict "light" "#b82d23" "dark" "#121212") "inkandcoin" (dict "light" "#f6f3ec" "dark" "#1a1b1e") "moss" (dict "light" "#f5f2ea" "dark" "#1e1e1c") "eink" (dict "light" "#ffffff" "dark" "#000000") }}
     {{ $chrome := or (index $chromeColors $paletteName) (index $chromeColors "resound") }}
     <meta name="theme-color" id="theme-color-light" content="{{ .Site.Params.theme_color | default $chrome.light }}" media="(prefers-color-scheme: light)">
     <meta name="theme-color" id="theme-color-dark" content="{{ .Site.Params.theme_color_dark | default $chrome.dark }}" media="(prefers-color-scheme: dark)">
-    <script type="application/json" id="palette-chrome">{{ $chromeColors | jsonify }}</script>
+    <script type="application/json" id="palette-chrome">{{ $chromeColors | jsonify | safeJS }}</script>
     {{ partial "seo.html" . }}
     <!-- RSS Feed -->
     {{ with .OutputFormats.Get "rss" -}}

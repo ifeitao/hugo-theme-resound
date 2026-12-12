@@ -435,12 +435,12 @@ The theme ships three palettes, each with a light and a dark half:
 | palette | Light | Dark |
 |---|---|---|
 | `resound` (default) | brick-red headings on white | brick-red accents on `#121212` |
-| `secevo` | evolution green `#1F4D3A` on paper `#F5F2EA` | moss `#A9C7B4` accents on ink `#1E1E1C` |
+| `moss` | moss green `#1F4D3A` on paper `#F5F2EA` | moss `#A9C7B4` accents on ink `#1E1E1C` |
 | `eink` | ink on paper, hairlines between | inverted: paper on ink |
 
 ```toml
 [params]
-  palette = 'secevo'   # resound, secevo or eink; defaults to resound
+  palette = 'moss'   # resound, moss or eink; defaults to resound
 ```
 
 `eink` is for monochrome panels, after Obsidian Minimal's e-ink scheme: no hue anywhere,

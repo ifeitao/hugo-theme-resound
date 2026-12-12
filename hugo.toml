@@ -35,7 +35,7 @@ enableEmoji = true
   # Default content settings
   recent_post = 10
   
-  # Palette: 'resound' (brick red on white) or 'secevo' (evolution green on paper).
+  # Palette: 'resound' (brick red on white) or 'moss' (moss green on paper).
   # Each ships a light and a dark half; see README.
   palette = 'resound'
 

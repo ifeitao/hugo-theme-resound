@@ -5,10 +5,13 @@
   <p class="error-description">{{ i18n "notFoundDescription" }}</p>
 
   <div class="game-container">
-    <canvas id="game" class="game-canvas" width="600" height="150" aria-label="{{ i18n "gameStart" }}" data-label-score="{{ i18n "gameScore" }}" data-label-start="{{ i18n "gameStart" }}" data-label-over="{{ i18n "gameOver" }}" data-label-restart="{{ i18n "gameRestart" }}"></canvas>
-    <div class="game-info">
-      {{ i18n "gameStart" }} | {{ i18n "gameHighScore" }}: <span id="highScore">0</span>
-    </div>
+    <canvas id="game" class="game-canvas" width="600" height="180" tabindex="0" role="application" aria-describedby="game-status"
+            aria-label="{{ i18n "gameHint" }}"
+            data-hint="{{ i18n "gameHint" }}"
+            data-progress="{{ i18n "gameProgress" }}"
+            data-best="{{ i18n "gameBest" }}"
+            data-win="{{ i18n "gameWin" }}"></canvas>
+    <p class="game-info" id="game-status" aria-live="polite">{{ i18n "gameHint" }}</p>
   </div>
 
   <a href="{{ .Site.Home.RelPermalink }}" class="home-link">{{ i18n "backHome" }}</a>

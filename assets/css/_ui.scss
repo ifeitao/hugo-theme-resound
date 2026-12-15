@@ -82,18 +82,25 @@
 }
 
 .game-canvas {
-  max-width: 100%;
+  display: block;
+  width: 100%;
   height: auto;
+  aspect-ratio: 600 / 180;
   border: 1px solid $border-strong-color;
   border-radius: 8px;
   background: $panel-background;
-  display: block;
-  margin: 0 auto;
-  cursor: pointer;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.game-canvas:focus-visible {
+  outline: 2px solid $primary-color;
+  outline-offset: 3px;
 }
 
 .game-info {
-  margin-top: 20px;
+  min-height: 20px;
+  margin-top: 14px;
   font-size: 14px;
   color: $light-text-color;
 }

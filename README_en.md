@@ -37,7 +37,7 @@ An elegant, feature-rich Hugo blog theme with multilingual support, seven switch
 - 🧪 **E2E, visual & accessibility tests**: Playwright + axe cover palettes, search, code tools, TOC, gallery, third-party fallbacks and WCAG 2 A/AA; screenshot-sampled light/dark/e-ink visual checks, built-output validation and external link monitoring are included
 - ✨ **Fonts**: system fonts by default (zero requests); sidebar lets readers switch body fonts (LXGW WenKai, Noto Serif SC, LXGW Neo XiHei), heading display font (Smiley Sans) and code fonts (JetBrains Mono, LXGW WenKai Mono); supports local CSS and custom stacks
 - 🗂️ **Revision history**: version picker powered by the optional `tools/revise` tool
-- 🎮 **404 page**: localized in Chinese / English / Japanese, palette-aware dinosaur game
+- 🎮 **404 page**: localized in Chinese / English / Japanese, palette-aware “recover the scattered 4 · 0 · 4” mini-game (pointer / keyboard / touch)
 - 📱 **Mobile experience**: bottom navigation (optional), TOC tucked into the sidebar with automatic active-section expansion, floating back-to-top button, responsive layout
 - 📖 **Reading experience**: reading time and word count, previous / next post navigation, series navigation, reading progress bar, responsive images and galleries
 - 🖨️ **Print styles**: printing or saving as PDF hides sidebar / navigation / TOC / comments and other chrome, prints external link URLs and wraps long code

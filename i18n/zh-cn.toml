@@ -126,20 +126,17 @@ other = "页面未找到"
 [notFoundDescription]
 other = "抱歉，你访问的页面不存在。不过，你可以玩一会儿这个小游戏！"
 
-[gameStart]
-other = "按空格键开始游戏"
+[gameHint]
+other = "移动指针或方向键，找回散落的 4 · 0 · 4"
 
-[gameHighScore]
-other = "最高分"
+[gameProgress]
+other = "已找回 {found} / 3"
 
-[gameOver]
-other = "游戏结束"
+[gameBest]
+other = "最快 {time} 秒"
 
-[gameRestart]
-other = "按空格键重新开始"
-
-[gameScore]
-other = "得分"
+[gameWin]
+other = "404 信号已恢复 · 用时 {time} 秒 · 按空格或点击再来一次"
 
 [backHome]
 other = "返回首页"

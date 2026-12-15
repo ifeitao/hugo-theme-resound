@@ -126,20 +126,17 @@ other = "Page not found"
 [notFoundDescription]
 other = "Sorry, the page you are looking for does not exist. You can play a little game in the meantime!"
 
-[gameStart]
-other = "Press Space to start"
+[gameHint]
+other = "Move the pointer or arrow keys to recover the scattered 4 · 0 · 4"
 
-[gameHighScore]
-other = "High score"
+[gameProgress]
+other = "Recovered {found} / 3"
 
-[gameOver]
-other = "Game over"
+[gameBest]
+other = "Best {time}s"
 
-[gameRestart]
-other = "Press Space to restart"
-
-[gameScore]
-other = "Score"
+[gameWin]
+other = "404 signal restored · {time}s · Press Space or click to play again"
 
 [backHome]
 other = "Back to home"

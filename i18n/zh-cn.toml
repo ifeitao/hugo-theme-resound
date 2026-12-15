@@ -248,3 +248,6 @@ other = "上一篇"
 
 [newerPost]
 other = "下一篇"
+
+[skipToContent]
+other = "跳到正文"

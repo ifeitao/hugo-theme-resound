@@ -15,7 +15,7 @@ module.exports = defineConfig({
     trace: 'on-first-retry'
   },
   webServer: {
-    command: 'python3 -m http.server 4173 --directory exampleSite/public',
+    command: 'python3 tests/serve.py exampleSite/public',
     url: 'http://127.0.0.1:4173/',
     reuseExistingServer: !process.env.CI,
     timeout: 120000

@@ -27,7 +27,7 @@
           data-alt="{{ $image.alt }}"
           data-caption="{{ $image.caption }}">
           <span class="gallery-thumb">
-            <img src="{{ $image.thumb }}" alt="{{ $image.alt }}" loading="lazy" decoding="async"{{ if gt $image.width 0 }} width="{{ $image.width }}" height="{{ $image.height }}"{{ end }}>
+            <img src="{{ $image.thumb }}" alt="{{ $image.alt }}" loading="{{ if eq $index 0 }}eager{{ else }}lazy{{ end }}" decoding="async"{{ if gt $image.width 0 }} width="{{ $image.width }}" height="{{ $image.height }}"{{ end }}>
           </span>
         </button>
       {{ end }}

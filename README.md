@@ -594,15 +594,16 @@ revisions:                              # 标签 → URL，主题只读这个列
 
 ## 🧪 测试
 
-主题自带 Playwright + axe 冒烟测试（`tests/smoke.spec.js`），覆盖配色与明暗切换、全局搜索弹层、独立搜索页、代码工具栏、阅读信息/TOC/上下篇/系列/进度条、移动端底部导航、画廊灯箱焦点管理、自动 OG 分享图以及首页/文章/搜索页的 axe WCAG 2 A/AA 检查。
+主题自带 Playwright + axe 冒烟测试（`tests/smoke.spec.js`）和 Lighthouse CI 性能预算（`lighthouserc.json`），覆盖配色与明暗切换、全局搜索弹层、独立搜索页、代码工具栏、阅读信息/TOC/上下篇/系列/进度条、移动端底部导航、画廊灯箱焦点管理、自动 OG 分享图、axe WCAG 2 A/AA 检查，以及首页/文章/画廊页的 Performance、Accessibility、Best Practices、SEO 分数与脚本 / 样式 / 图片 / 字体 / 总传输体积预算。
 
 ```bash
 npm ci
 npx playwright install chromium
-npm test
+npm test              # Playwright + axe 冒烟测试
+npm run lighthouse    # Lighthouse CI 性能与体积预算
 ```
 
-`npm test` 会先将 exampleSite 构建到 `exampleSite/public`（baseURL 为 `http://127.0.0.1:4173/`），然后启动静态服务器并运行 Playwright 测试。
+`npm test` / `npm run lighthouse` 会先将 exampleSite 构建到 `exampleSite/public`（baseURL 为 `http://127.0.0.1:4173/`），再由 `tests/serve.py` 启动本地静态服务器进行测试；CI 中外部 CDN 请求会被屏蔽以保证结果稳定。
 
 ## 📝 许可证
 

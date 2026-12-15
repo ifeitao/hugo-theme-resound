@@ -499,8 +499,29 @@ label.sidebar-nav-item:focus {
   padding: 12px;
   color: $primary-color;
   background-color: transparent;
+  border: 0;
   border-radius: 4px;
   cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 60;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: $primary-color;
+  color: $on-primary-color !important;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 .sidebar-toggle:before {
@@ -524,19 +545,18 @@ label.sidebar-nav-item:focus {
 }
 
 #overlay {
+  position: fixed;
+  inset: 0;
   opacity: 0;
   background: $code-background;
   z-index: 3;
-  transition: all 0.2s ease;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
 }
 
-#sidebar-checkbox:checked ~ #sidebar-toggle #overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+#sidebar-checkbox:checked ~ #overlay {
   opacity: 0.7;
+  pointer-events: auto;
   cursor: initial;
 }
 

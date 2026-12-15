@@ -10,6 +10,7 @@ exampleSite/.hugo_build.lock
 # Node / Playwright test artifacts
 /node_modules/
 /playwright-report/
+/.lighthouseci/
 /test-results/
 
 # OS files

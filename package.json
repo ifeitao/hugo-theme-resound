@@ -2,15 +2,17 @@
   "name": "hugo-theme-resound",
   "private": true,
   "version": "1.0.0",
-  "description": "Resound Hugo theme — Playwright + axe smoke tests",
+  "description": "Resound Hugo theme \u2014 Playwright + axe smoke tests",
   "scripts": {
     "build:test": "cd exampleSite && hugo --gc --minify --baseURL http://127.0.0.1:4173/ -d public",
     "pretest": "npm run build:test",
     "test": "playwright test",
-    "test:headed": "playwright test --headed"
+    "test:headed": "playwright test --headed",
+    "lighthouse": "npm run build:test && lhci autorun --config=./lighthouserc.json"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.17.0",
     "@playwright/test": "^1.66.0"
   }
 }

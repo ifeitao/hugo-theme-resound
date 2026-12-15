@@ -79,6 +79,7 @@
 </head>
 <body class="{{ if $mobileNav }}has-mobile-nav{{ end }}">
 
+    <a class="skip-link" href="#main-content">{{ i18n "skipToContent" | default "Skip to content" }}</a>
     {{ partial "sidebar.html" . }}
 
     <div class="wrap {{ if .Params.toc }}has-toc{{ end }}">
@@ -90,7 +91,7 @@
             <p>{{ .Site.Title }}</p>
         </div>
 
-        <div class="container">
+        <main id="main-content" class="container">
             {{ if .Params.mathjax }}
             <script>
                 window.MathJax = {
@@ -175,12 +176,13 @@
             </script>
             {{ end }}
 
-        </div>
+        </main>
     </div>
 
     {{ if in .Content "footnote-ref" }}{{ partial "footnote.html" . }}{{ end }}
 
-    <label for="sidebar-checkbox" class="sidebar-toggle" id="sidebar-toggle" role="button" tabindex="0" aria-label="{{ i18n "toggleSidebar" | default "Toggle sidebar" }}" aria-expanded="false"><div id="overlay"></div></label>
+    <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-label="{{ i18n "toggleSidebar" | default "Toggle sidebar" }}" aria-controls="sidebar" aria-expanded="false"></button>
+    <div id="overlay" aria-hidden="true"></div>
 
     {{ if $mobileNav }}{{ partial "mobile-nav.html" . }}{{ end }}
     {{ if ne .Layout "search" }}{{ partial "search-modal.html" . }}{{ end }}

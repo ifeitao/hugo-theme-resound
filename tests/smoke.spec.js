@@ -127,6 +127,9 @@ test('mobile bottom navigation is visible and opens search', async ({ page }) =>
 
 test('gallery lightbox opens, traps focus, closes on Escape and restores focus', async ({ page }) => {
   await page.goto('/gallery/');
+  // First thumbnail is eager for LCP, subsequent ones are lazy.
+  await expect(page.locator('.gallery-thumb img').first()).toHaveAttribute('loading', 'eager');
+  await expect(page.locator('.gallery-thumb img').nth(1)).toHaveAttribute('loading', 'lazy');
   const item = page.locator('.gallery-item').first();
   await expect(item).toBeVisible();
   await item.click();

@@ -248,3 +248,6 @@ other = "前の記事"
 
 [newerPost]
 other = "次の記事"
+
+[skipToContent]
+other = "本文へスキップ"

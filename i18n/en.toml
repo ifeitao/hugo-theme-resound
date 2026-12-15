@@ -248,3 +248,6 @@ other = "Older post"
 
 [newerPost]
 other = "Newer post"
+
+[skipToContent]
+other = "Skip to content"

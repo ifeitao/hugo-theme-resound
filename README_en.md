@@ -593,15 +593,16 @@ Pages without a `revisions` field render nothing and need no configuration. Manu
 
 ## 🧪 Testing
 
-The theme ships Playwright + axe smoke tests (`tests/smoke.spec.js`) covering palette and theme switching, the global search modal, the standalone search page, code toolbar, reading metadata / TOC / post nav / series / progress bar, mobile bottom navigation, gallery lightbox focus management, generated OG share cards and axe WCAG 2 A/AA checks on the home, article and search pages.
+The theme ships Playwright + axe smoke tests (`tests/smoke.spec.js`) and Lighthouse CI performance budgets (`lighthouserc.json`), covering palette and theme switching, the global search modal, the standalone search page, code toolbar, reading metadata / TOC / post nav / series / progress bar, mobile bottom navigation, gallery lightbox focus management, generated OG share cards, axe WCAG 2 A/AA checks, and Lighthouse Performance / Accessibility / Best Practices / SEO scores plus script, stylesheet, image, font and total transfer-size budgets on the home, article and gallery pages.
 
 ```bash
 npm ci
 npx playwright install chromium
-npm test
+npm test              # Playwright + axe smoke tests
+npm run lighthouse    # Lighthouse CI performance & size budgets
 ```
 
-`npm test` builds `exampleSite` into `exampleSite/public` (baseURL `http://127.0.0.1:4173/`), serves it with a static server and runs the Playwright suite.
+`npm test` / `npm run lighthouse` build `exampleSite` into `exampleSite/public` (baseURL `http://127.0.0.1:4173/`), serve it with `tests/serve.py`, and run the checks; third-party CDN requests are blocked in CI for deterministic results.
 
 ## 📝 License
 

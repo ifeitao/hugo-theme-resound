@@ -77,19 +77,22 @@
   });
 })();
 
-(function(){ // sidebar toggle: keyboard support for the label button
-  var label = document.getElementById('sidebar-toggle');
+(function(){ // sidebar toggle button + overlay
+  var btn = document.getElementById('sidebar-toggle');
   var checkbox = document.getElementById('sidebar-checkbox');
-  if (!label || !checkbox) return;
+  var overlay = document.getElementById('overlay');
+  if (!btn || !checkbox) return;
   function sync() {
-    label.setAttribute('aria-expanded', checkbox.checked ? 'true' : 'false');
+    btn.setAttribute('aria-expanded', checkbox.checked ? 'true' : 'false');
   }
-  label.addEventListener('keydown', function(e){
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      checkbox.checked = !checkbox.checked;
-    }
+  btn.addEventListener('click', function(){
+    checkbox.checked = !checkbox.checked;
   });
+  if (overlay) {
+    overlay.addEventListener('click', function(){
+      checkbox.checked = false;
+    });
+  }
   checkbox.addEventListener('change', sync);
   sync();
 })();
@@ -141,6 +144,7 @@
     video_frame.src = videos[i].innerHTML;
     video_frame.setAttribute('frameborder','0');
     video_frame.setAttribute('allowfullscreen','');
+    video_frame.setAttribute('loading','lazy');
     videos[i].appendChild(video_frame);
   }
 })();

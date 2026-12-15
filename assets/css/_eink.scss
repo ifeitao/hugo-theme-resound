@@ -255,14 +255,14 @@
   }
 
   .sidebar a,
-  a.sidebar-nav-item,
-  .language-switcher .sidebar-nav-item {
+  a.sidebar-nav-item {
     color: #ffffff;
   }
 
   .sidebar-nav,
   .sidebar-nav-item,
-  .language-switcher,
+  .sidebar-settings,
+  .sidebar-settings-panel,
   .toc-mobile {
     border-color: rgba(255, 255, 255, 0.35);
   }
@@ -272,12 +272,6 @@
     background-color: transparent;
   }
 
-  .language-switcher .sidebar-nav-item {
-    background-color: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-  }
-
-  .language-switcher .sidebar-nav-item:hover,
   .sidebar-nav-item.active,
   a.sidebar-nav-item:hover,
   a.sidebar-nav-item:focus {

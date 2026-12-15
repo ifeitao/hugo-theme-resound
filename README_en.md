@@ -19,7 +19,7 @@ An elegant, feature-rich Hugo blog theme with multilingual support, seven switch
 
 - 🎨 **Seven palettes, light & dark**: `resound`, `inkandcoin`, `moss`, `eink`, `ocean`, `forest`, `violet`. All tokens are CSS custom properties, swapped without reload and remembered in localStorage; `palette_options` compiles only the palettes a site uses
 - 🌓 **Light / dark mode**: follows the system, with a manual toggle in the sidebar; applied before first paint to avoid flashing
-- 🎯 **Sidebar navigation**: left or right placement, multi-level menus, external links, RSS, language picker, palette and theme controls, friend links, back-to-top
+- 🎯 **Sidebar navigation**: left or right placement, multi-level menus, external links, RSS, friend links, back-to-top; search and light/dark icons stay visible, while palette, fonts and language live in a collapsible “Personalize” panel
 - 📚 **Table of contents**: server-rendered by Hugo, scroll highlighting, collapsible `<details>` in the sidebar on mobile, hide/show on desktop
 - 📄 **List pages & pagination**: section pages show excerpts and pagination; archive and featured pages group by month; category/tag term pages list their posts
 - 🔍 **Site search**: global search modal (`⌘K` / `Ctrl+K` or `/`, lazy index loading, keyboard navigation) plus a standalone search page; per-language index, multi-keyword AND matching, pinyin + simple fuzzy matching, category/tag filters, sorting and highlighted snippets; the index stores summaries and headings by default to stay compact, with an optional full-content mode

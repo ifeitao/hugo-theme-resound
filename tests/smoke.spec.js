@@ -21,6 +21,8 @@ test('home renders with palette and theme controls', async ({ page }) => {
   // Open the sidebar and switch palette.
   await page.locator('#sidebar-toggle').click();
   await expect(page.locator('#sidebar-checkbox')).toBeChecked();
+  await expect(page.locator('.sidebar-settings')).not.toHaveAttribute('open', '');
+  await page.locator('.sidebar-settings-summary').click();
   await page.locator('#palette-select').selectOption('ocean');
   await expect(page.locator('html')).toHaveAttribute('data-palette', 'ocean');
   expect(await page.evaluate(() => localStorage.getItem('resound-palette'))).toBe('ocean');
@@ -371,6 +373,7 @@ test('fonts default to system with zero requests and switch on demand', async ({
   expect(fontRequests).toEqual([]);
 
   await page.locator('#sidebar-toggle').click();
+  await page.locator('.sidebar-settings-summary').click();
   await page.locator('#font-select').selectOption('lxgw');
   await expect(page.locator('html')).toHaveAttribute('data-font', 'lxgw');
   await expect(page.locator('link[data-font-css*="lxgw-wenkai-webfont"]')).toHaveCount(1);

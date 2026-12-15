@@ -345,6 +345,9 @@ other = "ブックマーク"
 [bookmarked]
 other = "ブックマーク済み"
 
+[personalize]
+other = "カスタマイズ"
+
 [font]
 other = "フォント"
 

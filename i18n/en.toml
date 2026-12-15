@@ -345,6 +345,9 @@ other = "Bookmark"
 [bookmarked]
 other = "Bookmarked"
 
+[personalize]
+other = "Personalize"
+
 [font]
 other = "Font"
 

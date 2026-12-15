@@ -19,7 +19,7 @@
       </a>
     {{ end }}
 
-    <!-- One row: light/dark, palette glyph, palette select. Icons only. -->
+    <!-- One compact icon row: search + light/dark. Other personalization lives in the collapsible settings below. -->
     {{ $paletteList := partial "palettes.html" . }}
     {{ $palettes := slice }}
     {{ $paletteLabels := dict }}
@@ -44,48 +44,64 @@
           <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
         </svg>
       </button>
-      <span class="sidebar-control sidebar-control-label" title="{{ $paletteLabel }}" aria-hidden="true">
-        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="9"></circle>
-          <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"></path>
-        </svg>
-      </span>
-      <select id="palette-select" class="sidebar-controls-select" aria-label="{{ $paletteLabel }}" title="{{ $paletteLabel }}">
-        {{ range $palettes }}
-        <option value="{{ . }}"{{ if eq . $current }} selected{{ end }}>{{ index $paletteLabels . | default . }}</option>
-        {{ end }}
-      </select>
     </div>
 
     {{ $fontCfg := partial "font-presets.html" . }}
-    {{ if or (gt (len $fontCfg.body) 1) (gt (len $fontCfg.heading) 1) (gt (len $fontCfg.code) 1) }}
-    <div class="sidebar-fonts" aria-label="{{ i18n "font" | default "Font" }}">
-      {{ if gt (len $fontCfg.body) 1 }}
-      <label class="font-control">
-        <span>{{ i18n "fontBody" | default "Body font" }}</span>
-        <select id="font-select" class="sidebar-controls-select" aria-label="{{ i18n "fontBody" | default "Body font" }}">
-          {{ range $fontCfg.body }}<option value="{{ .name }}"{{ if eq .name $fontCfg.defaultBody }} selected{{ end }}>{{ .label }}</option>{{ end }}
-        </select>
-      </label>
-      {{ end }}
-      {{ if gt (len $fontCfg.heading) 1 }}
-      <label class="font-control">
-        <span>{{ i18n "fontHeading" | default "Heading font" }}</span>
-        <select id="font-heading-select" class="sidebar-controls-select" aria-label="{{ i18n "fontHeading" | default "Heading font" }}">
-          {{ range $fontCfg.heading }}<option value="{{ .name }}"{{ if eq .name $fontCfg.defaultHeading }} selected{{ end }}>{{ .label }}</option>{{ end }}
-        </select>
-      </label>
-      {{ end }}
-      {{ if gt (len $fontCfg.code) 1 }}
-      <label class="font-control">
-        <span>{{ i18n "fontCode" | default "Code font" }}</span>
-        <select id="font-code-select" class="sidebar-controls-select" aria-label="{{ i18n "fontCode" | default "Code font" }}">
-          {{ range $fontCfg.code }}<option value="{{ .name }}"{{ if eq .name $fontCfg.defaultCode }} selected{{ end }}>{{ .label }}</option>{{ end }}
-        </select>
-      </label>
-      {{ end }}
-    </div>
-    {{ end }}
+    <details class="sidebar-settings">
+      <summary class="sidebar-nav-item sidebar-settings-summary">
+        <span>{{ i18n "personalize" | default "Personalize" }}</span>
+      </summary>
+      <div class="sidebar-settings-panel">
+        <label class="sidebar-setting-row">
+          <span>{{ $paletteLabel }}</span>
+          <select id="palette-select" class="sidebar-controls-select" aria-label="{{ $paletteLabel }}" title="{{ $paletteLabel }}">
+            {{ range $palettes }}
+            <option value="{{ . }}"{{ if eq . $current }} selected{{ end }}>{{ index $paletteLabels . | default . }}</option>
+            {{ end }}
+          </select>
+        </label>
+        {{ if gt (len $fontCfg.body) 1 }}
+        <label class="sidebar-setting-row">
+          <span>{{ i18n "fontBody" | default "Body font" }}</span>
+          <select id="font-select" class="sidebar-controls-select" aria-label="{{ i18n "fontBody" | default "Body font" }}">
+            {{ range $fontCfg.body }}<option value="{{ .name }}"{{ if eq .name $fontCfg.defaultBody }} selected{{ end }}>{{ .label }}</option>{{ end }}
+          </select>
+        </label>
+        {{ end }}
+        {{ if gt (len $fontCfg.heading) 1 }}
+        <label class="sidebar-setting-row">
+          <span>{{ i18n "fontHeading" | default "Heading font" }}</span>
+          <select id="font-heading-select" class="sidebar-controls-select" aria-label="{{ i18n "fontHeading" | default "Heading font" }}">
+            {{ range $fontCfg.heading }}<option value="{{ .name }}"{{ if eq .name $fontCfg.defaultHeading }} selected{{ end }}>{{ .label }}</option>{{ end }}
+          </select>
+        </label>
+        {{ end }}
+        {{ if gt (len $fontCfg.code) 1 }}
+        <label class="sidebar-setting-row">
+          <span>{{ i18n "fontCode" | default "Code font" }}</span>
+          <select id="font-code-select" class="sidebar-controls-select" aria-label="{{ i18n "fontCode" | default "Code font" }}">
+            {{ range $fontCfg.code }}<option value="{{ .name }}"{{ if eq .name $fontCfg.defaultCode }} selected{{ end }}>{{ .label }}</option>{{ end }}
+          </select>
+        </label>
+        {{ end }}
+        {{ $page := . }}
+        {{ if gt (len hugo.Sites) 1 }}
+        <label class="sidebar-setting-row">
+          <span>{{ i18n "language" | default "Language" }}</span>
+          <select id="language-select" class="sidebar-controls-select language-select" aria-label="{{ i18n "language" | default "Language" }}">
+            {{- range $site := hugo.Sites }}
+              {{- $lang := $site.Language.Lang }}
+              {{- $href := $site.Home.RelPermalink }}
+              {{- range $page.AllTranslations }}
+                {{- if eq .Language.Lang $lang }}{{ $href = .RelPermalink }}{{ end }}
+              {{- end }}
+              <option value="{{ $href }}"{{ if eq $lang $page.Site.Language.Lang }} selected{{ end }}>{{ $site.Language.Label }}</option>
+            {{- end }}
+          </select>
+        </label>
+        {{ end }}
+      </div>
+    </details>
 
     <button type="button" class="sidebar-nav-item" id="back-to-top">{{ i18n "backToTop" }}</button>
 
@@ -109,24 +125,6 @@
       </svg>
       {{ i18n "rss" }}
     </a>
-    {{ end }}
-    
-    <!-- Language picker: every site language, falling back to that language's home
-         when the current page has no translation. -->
-    {{ $page := . }}
-    {{ if gt (len hugo.Sites) 1 }}
-    <div class="language-switcher">
-      <select id="language-select" class="sidebar-controls-select language-select" aria-label="{{ i18n "language" | default "Language" }}">
-        {{- range $site := hugo.Sites }}
-          {{- $lang := $site.Language.Lang }}
-          {{- $href := $site.Home.RelPermalink }}
-          {{- range $page.AllTranslations }}
-            {{- if eq .Language.Lang $lang }}{{ $href = .RelPermalink }}{{ end }}
-          {{- end }}
-          <option value="{{ $href }}"{{ if eq $lang $page.Site.Language.Lang }} selected{{ end }}>{{ $site.Language.Label }}</option>
-        {{- end }}
-      </select>
-    </div>
     {{ end }}
   </nav>
 

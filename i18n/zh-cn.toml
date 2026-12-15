@@ -345,6 +345,9 @@ other = "收藏"
 [bookmarked]
 other = "已收藏"
 
+[personalize]
+other = "个性化"
+
 [font]
 other = "字体"
 

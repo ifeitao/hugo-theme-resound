@@ -209,6 +209,17 @@ tbody tr:nth-child(odd) th {
     float: left;
   }
 
+  html[data-sidebar="left"] .has-toc .post,
+  html[data-sidebar="left"] .has-toc .page {
+    float: right;
+    margin: 0 100px 0 40px;
+  }
+
+  html[data-sidebar="left"] .has-toc .toc {
+    float: left;
+    margin: 0 0 0 50px;
+  }
+
   .has-toc .toc-nav {
     overflow-y: auto;
   }

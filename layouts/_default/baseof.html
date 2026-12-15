@@ -51,6 +51,16 @@
     {{ with .Site.Params.font_code }}{{ $fonts = merge $fonts (dict "site-font-code" .) }}{{ end }}
     {{ $css := partial "main-css.html" (dict "overrides" $overrides "palettes" $paletteNames "fonts" $fonts) }}
     <link rel="stylesheet" href="{{ $css.Permalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
+    {{ if eq .Layout "gallery" }}
+    {{ $galleryCSS := resources.Get "css/_gallery.scss" | css.Sass | resources.Minify | resources.Fingerprint }}
+    <link rel="stylesheet" href="{{ $galleryCSS.Permalink }}" integrity="{{ $galleryCSS.Data.Integrity }}" crossorigin="anonymous">
+    {{ end }}
+    {{ if eq .Layout "palette-preview" }}
+    {{ $docsCSS := resources.Get "css/_docs.scss" | css.Sass | resources.Minify | resources.Fingerprint }}
+    <link rel="stylesheet" href="{{ $docsCSS.Permalink }}" integrity="{{ $docsCSS.Data.Integrity }}" crossorigin="anonymous">
+    {{ end }}
+    {{ $printCSS := resources.Get "css/_print.scss" | css.Sass | resources.Minify | resources.Fingerprint }}
+    <link rel="stylesheet" href="{{ $printCSS.Permalink }}" integrity="{{ $printCSS.Data.Integrity }}" crossorigin="anonymous" media="print">
     <script>
     /* Apply the palette the reader picked last time before the body paints.
        A saved name that no longer exists (renamed/removed palette) is ignored
@@ -84,6 +94,13 @@
     <meta name="theme-color" id="theme-color-light" content="{{ .Site.Params.theme_color | default $chrome.light }}" media="(prefers-color-scheme: light)">
     <meta name="theme-color" id="theme-color-dark" content="{{ .Site.Params.theme_color_dark | default $chrome.dark }}" media="(prefers-color-scheme: dark)">
     <script type="application/json" id="palette-chrome">{{ $paletteChrome | jsonify | safeJS }}</script>
+    {{ if .IsPage }}
+      {{- $_ := .Content -}}
+      {{- with (.Store.Get "lcpImage") }}
+      {{- $sizes := .sizes -}}
+    <link rel="preload" as="image" href="{{ .href }}"{{ with .srcset }} imagesrcset="{{ . }}" imagesizes="{{ $sizes }}"{{ end }}{{ with .type }} type="{{ . }}"{{ end }} fetchpriority="high">
+      {{- end }}
+    {{ end }}
     {{ partial "seo.html" . }}
     <!-- RSS Feed -->
     {{ with .OutputFormats.Get "rss" -}}

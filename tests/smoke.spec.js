@@ -226,6 +226,7 @@ test('mobile back-to-top button and TOC active-path expansion', async ({ page })
 
 test('responsive images generate AVIF/WebP, dimensions and LQIP', async ({ page }) => {
   await page.goto('/docs/shortcodes/');
+  await expect(page.locator('link[rel="preload"][as="image"][type="image/avif"]')).toHaveCount(1);
   const pic = page.locator('.responsive-picture').first();
   await expect(pic).toBeVisible();
   await expect(pic.locator('source[type="image/avif"]')).not.toHaveCount(0);
@@ -318,6 +319,41 @@ test('code block tools fold, wrap and toggle line numbers', async ({ page }) => 
   await block.locator('[data-code-lines]').click();
   await expect(block).toHaveClass(/show-lines/);
   await expect(block.locator('.highlight .line').first()).toBeVisible();
+});
+
+test('search modal scripts load lazily on first use', async ({ page }) => {
+  const loaded = [];
+  page.on('request', (req) => {
+    if (/\/js\/search-(core|modal)\./.test(req.url())) loaded.push(req.url());
+  });
+  await page.goto('/');
+  expect(loaded).toEqual([]);
+  await page.keyboard.press('Control+k');
+  await expect(page.locator('#search-modal')).toBeVisible();
+  await expect(page.locator('#search-modal-input')).toBeFocused();
+  await expect.poll(() => loaded.length).toBeGreaterThanOrEqual(2);
+  const count = loaded.length;
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Control+k');
+  await expect(page.locator('#search-modal')).toBeVisible();
+  expect(loaded.length).toBe(count);
+});
+
+test('TOC follows sidebar position on wide screens', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(POST_WITH_CODE);
+  const rightPost = await page.locator('.post').boundingBox();
+  const rightToc = await page.locator('.toc').boundingBox();
+  expect(rightToc.x).toBeGreaterThan(rightPost.x);
+  await page.evaluate(() => document.documentElement.setAttribute('data-sidebar', 'left'));
+  await page.waitForTimeout(80);
+  const leftPost = await page.locator('.post').boundingBox();
+  const leftToc = await page.locator('.toc').boundingBox();
+  expect(leftToc.x).toBeLessThan(leftPost.x);
+  await page.evaluate(() => window.scrollTo(0, 1500));
+  await expect(page.locator('.toc-nav')).toHaveClass(/affix/);
+  const navBox = await page.locator('.toc-nav').boundingBox();
+  expect(navBox.x).toBeLessThan(leftPost.x);
 });
 
 test('structured data, JSON Feed, pagination links and docs pages', async ({ page, request }) => {

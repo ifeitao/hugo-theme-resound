@@ -1,6 +1,5 @@
 // Variables
-// Colours live in _theme-colors.scss (palette maps → CSS custom properties).
-@forward "theme-colors";
+// Colour aliases resolve to the custom properties emitted by _theme-colors.scss.
 
 // Runtime colour aliases: these resolve to the custom properties emitted for
 // the active palette and light/dark mode, so rules never bake in one palette.

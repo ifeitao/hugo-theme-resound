@@ -2,35 +2,8 @@
   'use strict';
 
   var modal = document.getElementById('search-modal');
-  var pageInput = document.getElementById('search-input');
+  if (!modal) return;
   var core = window.ResoundSearch;
-
-  // On the standalone search page the inline search box is the search UI.
-  if (!modal) {
-    if (!pageInput) return;
-    var inlineTriggers = document.querySelectorAll('[data-search-open]');
-    for (var t = 0; t < inlineTriggers.length; t++) {
-      inlineTriggers[t].addEventListener('click', function (event) {
-        event.preventDefault();
-        pageInput.focus();
-        pageInput.select();
-      });
-    }
-    document.addEventListener('keydown', function (event) {
-      var key = (event.key || '').toLowerCase();
-      var editable = /^(INPUT|TEXTAREA|SELECT)$/.test((event.target && event.target.tagName) || '') ||
-        (event.target && event.target.isContentEditable);
-      if ((event.metaKey || event.ctrlKey) && key === 'k') {
-        event.preventDefault();
-        pageInput.focus();
-        pageInput.select();
-      } else if (key === '/' && !editable && !event.metaKey && !event.ctrlKey && !event.altKey) {
-        event.preventDefault();
-        pageInput.focus();
-      }
-    });
-    return;
-  }
 
   var input = document.getElementById('search-modal-input');
   var resultsEl = document.getElementById('search-modal-results');
@@ -317,4 +290,5 @@
       }
     }
   });
+  window.ResoundSearchModal = { open: open, close: close };
 })();

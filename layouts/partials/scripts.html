@@ -1,8 +1,7 @@
 {{- if ne .Layout "search" -}}
 {{- $core := resources.Get "js/search-core.js" | resources.Minify | resources.Fingerprint -}}
-<script src="{{ $core.Permalink }}" integrity="{{ $core.Data.Integrity }}" crossorigin="anonymous" defer></script>
+{{- $modal := resources.Get "js/search-modal.js" | resources.Minify | resources.Fingerprint -}}
+<script type="application/json" id="search-assets">{{ dict "core" $core.Permalink "modal" $modal.Permalink | jsonify | safeJS }}</script>
 {{- end -}}
 {{- $js := resources.Get "js/main.js" | resources.Minify | resources.Fingerprint -}}
 <script src="{{ $js.Permalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous" defer></script>
-{{- $searchJs := resources.Get "js/search-modal.js" | resources.Minify | resources.Fingerprint -}}
-<script src="{{ $searchJs.Permalink }}" integrity="{{ $searchJs.Data.Integrity }}" crossorigin="anonymous" defer></script>

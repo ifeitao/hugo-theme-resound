@@ -315,6 +315,9 @@ other = "Newest first"
 [searchSortOldest]
 other = "Oldest first"
 
+[commentsLoading]
+other = "Loading comments…"
+
 [commentsLoadFailed]
 other = "The comment widget failed to load. Please try again later."
 

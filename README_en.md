@@ -19,8 +19,8 @@ An elegant, feature-rich Hugo blog theme with multilingual support, seven switch
 
 - 🎨 **Seven palettes, light & dark**: `resound`, `inkandcoin`, `moss`, `eink`, `ocean`, `forest`, `violet`. All tokens are CSS custom properties, swapped without reload and remembered in localStorage; `palette_options` compiles only the palettes a site uses
 - 🌓 **Light / dark mode**: follows the system, with a manual toggle in the sidebar; applied before first paint to avoid flashing
-- 🎯 **Sidebar navigation**: left or right placement, multi-level menus, external links, RSS, friend links, back-to-top; search and light/dark icons stay visible, while palette, fonts and language live in a collapsible “Personalize” panel
-- 📚 **Table of contents**: server-rendered by Hugo, scroll highlighting, collapsible `<details>` in the sidebar on mobile, hide/show on desktop
+- 🎯 **Sidebar navigation**: left or right placement, multi-level menus, external links, RSS, friend links, back-to-top; search and light/dark icons stay visible, while palette, fonts and language live in a collapsible “Personalize” panel; the article TOC follows the sidebar side
+- 📚 **Table of contents**: server-rendered by Hugo, scroll highlighting, collapsible `<details>` in the sidebar on mobile, hide/show on desktop, and positioned on the same side as `sidebar_position`
 - 📄 **List pages & pagination**: section pages show excerpts and pagination; archive and featured pages group by month; category/tag term pages list their posts
 - 🔍 **Site search**: global search modal (`⌘K` / `Ctrl+K` or `/`, lazy index loading, keyboard navigation) plus a standalone search page; per-language index, multi-keyword AND matching, pinyin + simple fuzzy matching, category/tag filters, sorting and highlighted snippets; the index stores summaries and headings by default to stay compact, with an optional full-content mode
 - 📝 **Wiki links**: `[[filename]]` cross-references cached per language, safe inside code blocks and HTML attributes
@@ -29,7 +29,7 @@ An elegant, feature-rich Hugo blog theme with multilingual support, seven switch
 - 🧮 **Math**: optional MathJax 4 loading
 - 📊 **Mermaid diagrams**: loaded on demand, follows light/dark mode and re-renders when the theme changes
 - 🎬 **Slide mode**: built on Reveal.js with title page, sections, MathJax 4 math, and the same syntax colours as the main site
-- 💬 **Comments**: Giscus, Utterances and Waline with configurable CDN/self-hosted URLs and load-failure notices
+- 💬 **Comments**: Giscus, Utterances and Waline with configurable CDN/self-hosted URLs and load-failure notices; Giscus lazy-loads when the comments area approaches the viewport
 - 📡 **Feeds**: full RSS 2.0 and JSON Feed 1.1 with content, categories and tags; paginated lists also output `prev` / `next` links
 - 📈 **Privacy-friendly analytics**: Google Analytics, Umami, Plausible and GoatCounter, respecting DNT by default
 - 🔍 **SEO / GEO**: canonical, multilingual hreflang, Open Graph / Twitter Card, JSON-LD (`BlogPosting` + Person `@graph`, `FAQPage`, `HowTo`), sitemap, robots.txt, `llms.txt`, `llms-full.txt`, plus an IndexNow submission script
@@ -761,7 +761,7 @@ The theme ships Playwright + axe smoke tests (`tests/smoke.spec.js`), screenshot
 - `tests/visual.spec.js` screenshots light / dark / e-ink pages and asserts luminance and monochrome constraints
 - `python3 tools/check_site.py exampleSite/public --base-url http://127.0.0.1:4173/` checks internal links, duplicate IDs, image alt text, taxonomy term pages, JSON / JSON-LD / XML
 - `python3 tools/check_external_links.py exampleSite/public` runs external link monitoring (scheduled weekly in CI)
-- Lighthouse budgets cover Performance, Accessibility, Best Practices, SEO and script / stylesheet / image / font / total transfer sizes on the home, article and gallery pages
+- Lighthouse budgets cover both Desktop and Mobile (Slow 4G emulation) Performance, Accessibility, Best Practices, SEO and script / stylesheet / image / font / total transfer sizes on the home, article and gallery pages
 
 ```bash
 npm ci

@@ -231,3 +231,57 @@ div#footnote-popup {
   margin-left: 10px;
 }
 
+// Third-party failure notices and comment fallbacks
+.third-party-fallback {
+  display: none;
+  margin: $spacing-sm 0;
+  padding: 10px 14px;
+  border: 1px solid $border-color;
+  border-left: 4px solid var(--color-warning);
+  background: var(--color-warning-bg);
+  color: $text-color;
+  font-size: 14px;
+}
+
+html.mathjax-failed .math-fallback,
+html.mermaid-failed .mermaid-fallback,
+html.reveal-failed .reveal-fallback {
+  display: block;
+}
+
+.comments-slot {
+  width: 100%;
+  min-height: 150px;
+}
+
+.comments-loading {
+  margin: $spacing-sm 0;
+  color: $light-text-color;
+  font-size: 14px;
+}
+
+.comments-fallback {
+  margin: $spacing-sm 0;
+  padding: 10px 14px;
+  border: 1px solid $border-color;
+  border-left: 4px solid var(--color-warning);
+  background: var(--color-warning-bg);
+  color: $text-color;
+  font-size: 14px;
+}
+
+// Comment embeds: keep iframes full-width even if the provider stylesheet is
+// blocked (for example by a strict CSP) or arrives late.
+.giscus {
+  width: 100%;
+  min-height: 150px;
+}
+
+.giscus iframe.giscus-frame,
+.comments-provider iframe {
+  display: block;
+  width: 100%;
+  min-height: 150px;
+  border: 0;
+  color-scheme: light dark;
+}

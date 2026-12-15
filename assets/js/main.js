@@ -576,3 +576,77 @@
   apply('code', 'data-font-code', 'font-code-select', 'resound-font-code', 'defaultCode');
 })();
 
+(function(){ // lazy search: focus inline search on /search/, load modal only on first use
+  var inlineInput = document.getElementById('search-input');
+  var modal = document.getElementById('search-modal');
+  var cfgEl = document.getElementById('search-assets');
+  function isEditable(target) {
+    return /^(INPUT|TEXTAREA|SELECT)$/.test((target && target.tagName) || '') || (target && target.isContentEditable);
+  }
+  if (inlineInput && !modal) {
+    function focusInline() { inlineInput.focus(); if (inlineInput.select) inlineInput.select(); }
+    var inlineTriggers = document.querySelectorAll('[data-search-open]');
+    for (var i = 0; i < inlineTriggers.length; i++) {
+      inlineTriggers[i].addEventListener('click', function (event) { event.preventDefault(); focusInline(); });
+    }
+    document.addEventListener('keydown', function (event) {
+      var key = (event.key || '').toLowerCase();
+      if ((event.metaKey || event.ctrlKey) && key === 'k') { event.preventDefault(); focusInline(); }
+      else if (key === '/' && !isEditable(event.target) && !event.metaKey && !event.ctrlKey && !event.altKey) { event.preventDefault(); focusInline(); }
+    });
+    return;
+  }
+  if (!modal || !cfgEl) return;
+  var cfg = null;
+  try { cfg = JSON.parse(cfgEl.textContent); } catch (e) { return; }
+  if (!cfg || !cfg.core || !cfg.modal) return;
+  var state = 0, queue = [];
+  function flush() {
+    var q = queue.slice(); queue = [];
+    for (var i = 0; i < q.length; i++) q[i]();
+  }
+  function fail() { state = 0; queue = []; }
+  function load(done) {
+    if (typeof done === 'function') queue.push(done);
+    if (state === 2) { flush(); return; }
+    if (state === 1) return;
+    state = 1;
+    function inject(src, next) {
+      var s = document.createElement('script');
+      s.src = src; s.async = false; s.onload = next; s.onerror = fail;
+      document.head.appendChild(s);
+    }
+    inject(cfg.core, function () {
+      inject(cfg.modal, function () { state = 2; flush(); });
+    });
+  }
+  function openSearch() {
+    if (state === 2) {
+      if (window.ResoundSearchModal) window.ResoundSearchModal.open();
+      return;
+    }
+    load(function () { if (window.ResoundSearchModal) window.ResoundSearchModal.open(); });
+  }
+  var triggers = document.querySelectorAll('[data-search-open]');
+  for (var t = 0; t < triggers.length; t++) {
+    triggers[t].addEventListener('click', function (event) {
+      if (state === 2) return;
+      event.preventDefault();
+      openSearch();
+    });
+  }
+  document.addEventListener('keydown', function (event) {
+    if (state === 2) return;
+    var key = (event.key || '').toLowerCase();
+    if ((event.metaKey || event.ctrlKey) && key === 'k') {
+      event.preventDefault();
+      openSearch();
+      return;
+    }
+    if (key === '/' && !isEditable(event.target) && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      event.preventDefault();
+      openSearch();
+    }
+  });
+})();
+

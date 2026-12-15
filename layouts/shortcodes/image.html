@@ -36,7 +36,11 @@
   {{- $images := .Page.Store.Get "galleryImages" | default slice -}}
   {{- .Page.Store.Set "galleryImages" ($images | append (dict "thumb" $thumb "thumbAvif" "" "thumbWebp" "" "lqip" "" "full" $full "alt" $galleryAlt "caption" $galleryAlt "width" $tw "height" $th "ratio" $ratio)) -}}
 {{- else -}}
+  {{- $isFirst := not (.Page.Store.Get "articleImageSeen") -}}
+  {{- if $isFirst }}{{ .Page.Store.Set "articleImageSeen" true }}{{ end -}}
   {{- partial "responsive-image.html" (dict
+      "page" .Page
+      "lcp" $isFirst
       "img" $img
       "src" $src
       "alt" $alt
@@ -44,6 +48,7 @@
       "width" $width
       "height" $height
       "ratio" $ratio
-      "lazy" true
+      "lazy" (not $isFirst)
+      "eagerPriority" $isFirst
       "formats" $formats) -}}
 {{- end -}}

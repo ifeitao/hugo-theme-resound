@@ -1,3 +1,6 @@
+// Palette tokens (configured from layouts/partials/main-css.html)
+@use "theme-colors";
+
 // Font tokens (must come before base)
 @use "fonts";
 
@@ -11,9 +14,7 @@
 @use "content";
 @use "sidebar";
 @use "widgets";
-@use "gallery";
 @use "ui";
-@use "docs";
 
 // Syntax highlighting
 @use "syntax";
@@ -24,5 +25,3 @@
 // E-ink refinements, for the monochrome palette only
 @use "eink";
 
-// Print stylesheet (loaded last so it can hide app chrome)
-@use "print";

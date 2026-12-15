@@ -315,6 +315,9 @@ other = "最新优先"
 [searchSortOldest]
 other = "最早优先"
 
+[commentsLoading]
+other = "评论加载中…"
+
 [commentsLoadFailed]
 other = "评论组件加载失败，请稍后重试。"
 

@@ -56,6 +56,8 @@
   {{- $isFirst := not (.Page.Store.Get "articleImageSeen") -}}
   {{- if $isFirst }}{{ .Page.Store.Set "articleImageSeen" true }}{{ end -}}
   {{- partial "responsive-image.html" (dict
+      "page" .Page
+      "lcp" $isFirst
       "img" $img
       "src" $dest
       "alt" $alt

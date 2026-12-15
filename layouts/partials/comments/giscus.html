@@ -2,54 +2,72 @@
 {{- $giscusLight := .Site.Params.giscus.theme_light | default "light" -}}
 {{- $giscusDark := .Site.Params.giscus.theme_dark | default "dark_dimmed" -}}
 
+<div class="comments-slot comments-slot-giscus" id="comments-giscus-slot">
+  <p class="comments-loading">{{ i18n "commentsLoading" | default "Loading comments…" }}</p>
+</div>
 <script>
-// Determine initial theme before loading giscus
-(function() {
-  var html = document.documentElement;
-  var manual = html.getAttribute('data-theme');
-  var isDark;
-  if (manual === 'dark') {
-    isDark = true;
-  } else if (manual === 'light') {
-    isDark = false;
-  } else {
-    isDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+(function () {
+  var slot = document.getElementById('comments-giscus-slot');
+  if (!slot) return;
+  var loaded = false;
+
+  function loadGiscus() {
+    if (loaded) return;
+    loaded = true;
+    slot.textContent = '';
+    var html = document.documentElement;
+    var manual = html.getAttribute('data-theme');
+    var isDark = manual === 'dark' || (manual !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var initialTheme = isDark ? {{ $giscusDark | jsonify | safeJS }} : {{ $giscusLight | jsonify | safeJS }};
+    var fallbackText = {{ i18n "commentsLoadFailed" | default "Comments failed to load." | jsonify | safeJS }};
+    var src = {{ $src | jsonify | safeJS }};
+
+    window.giscusTheme = {
+      light: {{ $giscusLight | jsonify | safeJS }},
+      dark: {{ $giscusDark | jsonify | safeJS }},
+      current: initialTheme,
+      origin: new URL(src, window.location.href).origin
+    };
+
+    var script = document.createElement('script');
+    script.src = src;
+    script.setAttribute('data-repo', {{ .Site.Params.giscus.repo | jsonify | safeJS }});
+    script.setAttribute('data-repo-id', {{ .Site.Params.giscus.repo_id | jsonify | safeJS }});
+    script.setAttribute('data-category', {{ .Site.Params.giscus.category | jsonify | safeJS }});
+    script.setAttribute('data-category-id', {{ .Site.Params.giscus.category_id | jsonify | safeJS }});
+    script.setAttribute('data-mapping', {{ .Site.Params.giscus.mapping | jsonify | safeJS }});
+    script.setAttribute('data-strict', '0');
+    script.setAttribute('data-reactions-enabled', '1');
+    script.setAttribute('data-emit-metadata', '0');
+    script.setAttribute('data-input-position', 'bottom');
+    script.setAttribute('data-theme', initialTheme);
+    script.setAttribute('data-lang', {{ .Site.Params.giscus.lang | jsonify | safeJS }});
+    script.setAttribute('crossorigin', 'anonymous');
+    script.async = true;
+    script.onerror = function () {
+      var p = document.createElement('p');
+      p.className = 'comments-fallback';
+      p.setAttribute('role', 'status');
+      p.textContent = fallbackText;
+      slot.appendChild(p);
+    };
+    slot.appendChild(script);
   }
 
-  var initialTheme = isDark ? "{{ $giscusDark }}" : "{{ $giscusLight }}";
-  var fallbackText = {{ i18n "commentsLoadFailed" | default "Comments failed to load." | jsonify | safeJS }};
-  var src = {{ $src | jsonify | safeJS }};
-
-  window.giscusTheme = {
-    light: "{{ $giscusLight }}",
-    dark: "{{ $giscusDark }}",
-    current: initialTheme,
-    origin: new URL(src, window.location.href).origin
-  };
-
-  var script = document.createElement('script');
-  script.src = src;
-  script.setAttribute('data-repo', "{{ .Site.Params.giscus.repo }}");
-  script.setAttribute('data-repo-id', "{{ .Site.Params.giscus.repo_id }}");
-  script.setAttribute('data-category', "{{ .Site.Params.giscus.category }}");
-  script.setAttribute('data-category-id', "{{ .Site.Params.giscus.category_id }}");
-  script.setAttribute('data-mapping', "{{ .Site.Params.giscus.mapping }}");
-  script.setAttribute('data-strict', '0');
-  script.setAttribute('data-reactions-enabled', '1');
-  script.setAttribute('data-emit-metadata', '0');
-  script.setAttribute('data-input-position', 'bottom');
-  script.setAttribute('data-theme', initialTheme);
-  script.setAttribute('data-lang', "{{ .Site.Params.giscus.lang }}");
-  script.setAttribute('crossorigin', 'anonymous');
-  script.async = true;
-  script.onerror = function () {
-    var p = document.createElement('p');
-    p.className = 'comments-fallback';
-    p.setAttribute('role', 'status');
-    p.textContent = fallbackText;
-    script.parentNode.insertBefore(p, script);
-  };
-  document.currentScript.parentNode.insertBefore(script, document.currentScript.nextSibling);
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          observer.disconnect();
+          loadGiscus();
+          return;
+        }
+      }
+    }, { rootMargin: '400px 0px' });
+    observer.observe(slot);
+  } else {
+    loadGiscus();
+  }
 })();
 </script>
 

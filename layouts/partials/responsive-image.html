@@ -47,6 +47,24 @@
   {{- $cur := index $byFormat $fmt | default slice -}}
   {{- $byFormat = merge $byFormat (dict $fmt ($cur | append .srcset)) -}}
 {{- end -}}
+{{- if and .page .lcp -}}
+  {{- $lcpHref := $src -}}
+  {{- $lcpSet := "" -}}
+  {{- $lcpType := "" -}}
+  {{- range $fmt := $formats -}}
+    {{- if and (not $lcpType) (index $byFormat $fmt) -}}
+      {{- $set := index $byFormat $fmt -}}
+      {{- $lcpSet = delimit $set ", " -}}
+      {{- $lcpType = printf "image/%s" $fmt -}}
+      {{- $lcpHref = index (split (index $set 0) " ") 0 -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if and (not $lcpType) $srcset -}}
+    {{- $lcpSet = delimit $srcset ", " -}}
+    {{- $lcpHref = index (split (index $srcset 0) " ") 0 -}}
+  {{- end -}}
+  {{- .page.Store.Set "lcpImage" (dict "href" $lcpHref "srcset" $lcpSet "sizes" $sizes "type" $lcpType) -}}
+{{- end -}}
 {{- $style := slice -}}
 {{- if $lqip -}}{{- $style = $style | append (printf "background-image:url(%s);background-size:cover;background-position:center" $lqip) -}}{{- end -}}
 {{- if and $ratio (not (gt $width 0)) -}}

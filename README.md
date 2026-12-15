@@ -19,8 +19,8 @@
 
 - 🎨 **七套配色，日夜两版**：`resound`（暖陶土红）、`inkandcoin`（普鲁士蓝与棉纸）、`moss`（苔绿）、`eink`（墨水屏单色）、`ocean`（科技蓝）、`forest`（森林绿）、`violet`（紫罗兰）；全部通过 CSS 自定义属性切换，无需刷新，选择保存在 localStorage；可用 `palette_options` 只编译站点实际需要的配色
 - 🌓 **明暗模式**：跟随系统，也可在侧边栏手动切换；首屏前应用，避免闪烁
-- 🎯 **侧边栏导航**：支持左侧或右侧，多级菜单、外链、RSS、友情链接、返回顶部；搜索与明暗图标保持常显，配色、字体与语言收进可折叠的“个性化”面板，默认不占空间
-- 📚 **目录 (TOC)**：Hugo 服务端生成，滚动高亮，移动端收入侧边栏 `<details>`，桌面端可隐藏
+- 🎯 **侧边栏导航**：支持左侧或右侧，多级菜单、外链、RSS、友情链接、返回顶部；搜索与明暗图标保持常显，配色、字体与语言收进可折叠的“个性化”面板，默认不占空间；正文目录位置跟随侧边栏
+- 📚 **目录 (TOC)**：Hugo 服务端生成，滚动高亮，桌面端可隐藏且位置跟随侧边栏（左侧栏时目录在左，右侧栏时目录在右），移动端收入侧边栏 `<details>`
 - 📄 **列表页与分页**：section 列表页带摘要和分页；归档 / 精选按月分组；分类、标签的 terms 页与 term 页均可浏览
 - 🔍 **站内搜索**：全局搜索弹层（`⌘K` / `Ctrl+K` 或 `/` 唤起，懒加载索引、键盘上下选择）+ 独立搜索页；分语言索引、多关键词 AND 匹配、拼音与简单模糊匹配、分类 / 标签筛选、排序、摘要高亮；默认只索引摘要与小标题以控制体积，可选全文索引
 - 📝 **Wiki 链接**：`[[文件名]]` 跨文章链接，按语言缓存映射，代码 / HTML 标签内不会误替换
@@ -29,7 +29,7 @@
 - 🧮 **数学公式**：可选加载 MathJax 4
 - 📊 **Mermaid 图表**：按需加载，跟随站点明暗模式并在切换后重绘
 - 🎬 **幻灯片模式**：基于 Reveal.js，支持标题页、分节、MathJax 4 数学公式，并与主站共用同一套代码高亮样式
-- 💬 **评论系统**：支持 Giscus、Utterances、Waline，可配置 CDN / 自托管地址并带加载失败提示
+- 💬 **评论系统**：支持 Giscus、Utterances、Waline，可配置 CDN / 自托管地址并带加载失败提示；Giscus 滚动到评论区附近才按需加载，不拖慢文章首屏
 - 📡 **订阅输出**：完整 RSS 2.0 与 JSON Feed 1.1，包含正文、分类 / 标签；分页页输出 `prev` / `next` 链接
 - 📈 **隐私友好统计**：支持 Google Analytics、Umami、Plausible、GoatCounter，默认尊重 DNT，可一键切换
 - 🔍 **SEO / GEO**：canonical、多语言 hreflang、Open Graph / Twitter Card、JSON-LD（`BlogPosting` + Person `@graph`、`FAQPage`、`HowTo`）、sitemap、robots.txt、`llms.txt`、`llms-full.txt`；附带 IndexNow 推送脚本
@@ -767,7 +767,7 @@ revisions:                              # 标签 → URL，主题只读这个列
 - `tests/visual.spec.js` 对日间 / 夜间 / e-ink 渲染结果做截图采样，校验亮度与单色约束
 - `python3 tools/check_site.py exampleSite/public --base-url http://127.0.0.1:4173/` 检查内部链接、重复 ID、图片 alt、taxonomy term 页、JSON / JSON-LD / XML
 - `python3 tools/check_external_links.py exampleSite/public` 用于外部链接巡检（CI 中每周定时运行）
-- Lighthouse 预算检查首页 / 文章 / 画廊页的 Performance、Accessibility、Best Practices、SEO 分数与脚本 / 样式 / 图片 / 字体 / 总传输体积
+- Lighthouse 预算同时覆盖 Desktop 与 Mobile（Slow 4G 模拟）的首页 / 文章 / 画廊页 Performance、Accessibility、Best Practices、SEO 分数与脚本 / 样式 / 图片 / 字体 / 总传输体积
 
 ```bash
 npm ci

@@ -11,6 +11,7 @@ exampleSite/.hugo_build.lock
 /node_modules/
 /playwright-report/
 /.lighthouseci/
+/.lighthouseci-mobile/
 /test-results/
 
 # OS files

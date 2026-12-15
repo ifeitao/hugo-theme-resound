@@ -434,7 +434,7 @@ The theme ships four palettes, each with a light and a dark half:
 
 | palette | Light | Dark |
 |---|---|---|
-| `resound` (default) | brick-red headings on white | brick-red accents on `#121212` |
+| `resound` (default) | warm terracotta headings on warm paper `#FFFDF9` | warm coral accents on deep brown `#17110F` |
 | `inkandcoin` | Prussian blue `#1C3B57` on cotton paper `#F6F3EC` | mist blue `#9BB6CC` accents on pine-soot ink `#1A1B1E` |
 | `moss` | moss green `#1F4D3A` on paper `#F5F2EA` | moss `#A9C7B4` accents on ink `#1E1E1C` |
 | `eink` | ink on paper, hairlines between | inverted: paper on ink |

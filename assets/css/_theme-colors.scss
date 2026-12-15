@@ -5,7 +5,7 @@
 //
 // Four palettes ship with the theme, each with a light and a dark half:
 //
-//   resound     warm brick red on white — the theme's original look
+//   resound     warm terracotta red on warm paper — the theme's original look
 //   inkandcoin  Prussian ink & brass on cotton paper — the house palette of inkandcoin.com
 //   moss        moss green on paper — the old secevo look
 //   eink        ink on paper, no colour at all — for monochrome displays
@@ -23,42 +23,44 @@
 $palettes: (
   resound: (
     light: (
-      primary: #b82d23,
-      secondary: #941d15,
-      link: #b82d23,
-      on-primary: #ffffff,
-      text: #515151,
-      muted: #9a9a9a,
-      strong: #303030,
-      quote: #7a7a7a,
-      bg: #ffffff,
-      panel: #fcfcfc,
-      border: #eeeeee,
-      border-strong: #e5e5e5,
-      code-bg: #f9f9f9,
-      code-inline-bg: #f8f8f8,
-      code-inline: #bf616a,
-      tag-bg: #fffbf0,
-      selection: #fff159,
+      // 暖陶土红 + 暖纸底：所有中性色都带一点红棕底色
+      primary: #c0462f,
+      secondary: #9c3524,
+      link: #b8402a,
+      on-primary: #fffaf5,
+      text: #4a3b36,
+      muted: #7d6a62,
+      strong: #2f231f,
+      quote: #6f5a52,
+      bg: #fffdf9,
+      panel: #fbf4ec,
+      border: #f0e4da,
+      border-strong: #e4d3c6,
+      code-bg: #fdf6ef,
+      code-inline-bg: #fbeee5,
+      code-inline: #a63c28,
+      tag-bg: #fdeee4,
+      selection: #ffd9a8,
     ),
     dark: (
-      primary: #b82d23,
-      secondary: #941d15,
-      link: #b82d23,
-      on-primary: #ffffff,
-      text: #d0d0d0,
-      muted: #9a9a9a,
-      strong: #f0f0f0,
-      quote: #bdbdbd,
-      bg: #121212,
-      panel: #1b1b1b,
-      border: #2a2a2a,
-      border-strong: #333333,
-      code-bg: #1e1e1e,
-      code-inline-bg: #1a1a1a,
-      code-inline: #ffb4b4,
-      tag-bg: rgba(255, 255, 255, 0.08),
-      selection: #4a3d00,
+      // 深咖啡底 + 暖珊瑚红强调
+      primary: #ff9b7a,
+      secondary: #ffd0bd,
+      link: #ff9e7f,
+      on-primary: #22120d,
+      text: #e7d7cf,
+      muted: #b59c91,
+      strong: #fff3ec,
+      quote: #cdb5aa,
+      bg: #17110f,
+      panel: #211815,
+      border: #352723,
+      border-strong: #48332d,
+      code-bg: #1e1512,
+      code-inline-bg: #281c18,
+      code-inline: #ffb49a,
+      tag-bg: rgba(255, 160, 120, 0.16),
+      selection: #6b3a24,
     ),
   ),
   inkandcoin: (

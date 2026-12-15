@@ -15,3 +15,6 @@
 
 // E-ink refinements, for the monochrome palette only
 @use "eink";
+
+// Print stylesheet (loaded last so it can hide app chrome)
+@use "print";

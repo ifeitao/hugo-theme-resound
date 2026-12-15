@@ -1,0 +1,15 @@
+{{- /* Estimate reading time and length, CJK-aware.
+       Returns dict: Minutes (int, >= 1), Count (CJK chars + Latin words, or words). */ -}}
+{{- $plain := .Plain | plainify | strings.TrimSpace -}}
+{{- $cjk := len (findRE `[\p{Han}\p{Hiragana}\p{Katakana}\p{Hangul}]` $plain) -}}
+{{- $latin := len (findRE `[A-Za-z0-9_]+` $plain) -}}
+{{- $count := $latin -}}
+{{- $minutes := 1 -}}
+{{- if gt $cjk 0 -}}
+  {{- $count = add $cjk $latin -}}
+  {{- $minutes = div (add (add $cjk (mul $latin 2)) 399) 400 -}}
+{{- else -}}
+  {{- $minutes = div (add $latin 199) 200 -}}
+{{- end -}}
+{{- if lt $minutes 1 }}{{ $minutes = 1 }}{{ end -}}
+{{- return (dict "Minutes" $minutes "Count" $count) -}}

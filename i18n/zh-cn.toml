@@ -236,3 +236,15 @@ other = "复制代码"
 
 [copied]
 other = "已复制"
+
+[wordCount]
+other = "{{ .Count }} 字"
+
+[postNavigation]
+other = "文章导航"
+
+[olderPost]
+other = "上一篇"
+
+[newerPost]
+other = "下一篇"

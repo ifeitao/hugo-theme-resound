@@ -236,3 +236,15 @@ other = "コードをコピー"
 
 [copied]
 other = "コピーしました"
+
+[wordCount]
+other = "{{ .Count }} 文字"
+
+[postNavigation]
+other = "記事ナビゲーション"
+
+[olderPost]
+other = "前の記事"
+
+[newerPost]
+other = "次の記事"

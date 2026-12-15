@@ -1,0 +1,114 @@
+// Print styles: clean article output for paper/PDF.
+// Loaded last in main.scss; uses !important to override dark/e-ink variants.
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  html, body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .sidebar,
+  .sidebar-toggle,
+  .sidebar-checkbox,
+  #overlay,
+  .mobile-nav,
+  .toc,
+  .reading-progress,
+  .search-modal,
+  .post-nav,
+  .post-series,
+  .related-posts,
+  .social-share,
+  .pagination,
+  .giscus,
+  iframe.giscus-frame,
+  .gallery-lightbox,
+  .footnote-popup,
+  div#footnote-popup,
+  .code-toolbar {
+    display: none !important;
+  }
+
+  .wrap,
+  .container {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .masthead {
+    padding: 0 0 12px !important;
+    margin-bottom: 20px !important;
+    border-bottom: 1px solid #ccc !important;
+  }
+
+  .post,
+  .page {
+    width: auto !important;
+    float: none !important;
+    margin: 0 !important;
+  }
+
+  a {
+    color: #111 !important;
+    text-decoration: underline !important;
+  }
+
+  .post article a[href^="http"]::after,
+  .page article a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 90%;
+    word-break: break-all;
+  }
+
+  h1, h2, h3, h4, h5, h6,
+  strong,
+  .post-title,
+  .page-title {
+    color: #111 !important;
+  }
+
+  pre,
+  pre code,
+  code,
+  .highlight,
+  .highlight span {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  pre,
+  .highlight pre {
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    overflow: visible !important;
+  }
+
+  .code-block .highlight pre {
+    padding-top: 16px !important;
+  }
+
+  img {
+    max-width: 100% !important;
+    page-break-inside: avoid;
+  }
+
+  blockquote,
+  table,
+  figure,
+  pre {
+    page-break-inside: avoid;
+  }
+
+  h1, h2, h3, h4 {
+    page-break-after: avoid;
+  }
+
+  .post-list-item {
+    page-break-inside: avoid;
+  }
+}

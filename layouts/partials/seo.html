@@ -163,7 +163,8 @@
       "isPartOf" $websiteRef
       "image" (slice $image)
     -}}
-  {{- with .WordCount }}{{ $article = merge $article (dict "wordCount" .) }}{{ end -}}
+  {{- $reading := partial "reading-meta.html" . -}}
+  {{- with $reading.Count }}{{ $article = merge $article (dict "wordCount" .) }}{{ end -}}
   {{- with .Params.categories }}{{ $article = merge $article (dict "articleSection" (index . 0)) }}{{ end -}}
   {{- with .Params.tags }}{{ $article = merge $article (dict "keywords" (delimit . ", ")) }}{{ end -}}
   <script type="application/ld+json">{{ $article | jsonify | safeJS }}</script>

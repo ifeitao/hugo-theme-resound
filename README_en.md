@@ -37,7 +37,8 @@ An elegant, feature-rich Hugo blog theme with multilingual support, seven switch
 - 🗂️ **Revision history**: version picker powered by the optional `tools/revise` tool
 - 🎮 **404 page**: localized in Chinese / English / Japanese, palette-aware dinosaur game
 - 📱 **Mobile experience**: bottom navigation on small screens (optional), TOC tucked into the sidebar, responsive layout
-- 📖 **Reading experience**: article series navigation, reading progress bar, responsive images and galleries
+- 📖 **Reading experience**: reading time and word count, previous / next post navigation, series navigation, reading progress bar, responsive images and galleries
+- 🖨️ **Print styles**: printing or saving as PDF hides sidebar / navigation / TOC / comments and other chrome, prints external link URLs and wraps long code
 - ♿ **Accessibility**: keyboard support, visible focus styles, `prefers-reduced-motion` fallback
 
 ## 🚀 Quick Start
@@ -380,6 +381,12 @@ See [[hugo-guide]] and [[markdown-guide]] for more information.
 - Generates a permalink to the target; missing targets render as a `<span class="wikilink-missing">`
 - The lookup map is cached once per language; text inside `code`, `pre`, `script`, `style` and HTML tags is never replaced
 - Style via `.wikilink` / `.wikilink-missing`
+
+### Reading Meta, Post Navigation & Print
+
+- Post headers and list items show estimated reading time (minimum 1 minute); post headers also show the length, estimated by `partials/reading-meta.html` (CJK characters plus Latin words for mixed text, words for English) with localized Chinese / English / Japanese labels.
+- Posts get previous / next navigation at the bottom, scoped to the `posts` section and ordered by publish date (prev points to the older post, next to the newer one); at the first or last post only the existing direction is shown.
+- The theme includes `@media print` rules in `assets/css/_print.scss`: printing or saving as PDF hides the sidebar, mobile bottom bar, TOC, reading progress, code toolbar, post navigation, series, related posts, comments and search modal; external links print their URL, code blocks wrap, and images/tables avoid page breaks where possible.
 
 ### Code Block Toolbar
 

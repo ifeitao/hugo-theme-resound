@@ -236,3 +236,15 @@ other = "Copy code"
 
 [copied]
 other = "Copied"
+
+[wordCount]
+other = "{{ .Count }} words"
+
+[postNavigation]
+other = "Post navigation"
+
+[olderPost]
+other = "Older post"
+
+[newerPost]
+other = "Newer post"

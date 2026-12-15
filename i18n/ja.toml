@@ -227,3 +227,12 @@ other = "11月"
 
 [month12]
 other = "12月"
+
+[close]
+other = "閉じる"
+
+[copyCode]
+other = "コードをコピー"
+
+[copied]
+other = "コピーしました"

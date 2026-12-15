@@ -1,3 +1,19 @@
-{{/* Default code block render: use built-in highlighter */}}
-{{ $result := transform.HighlightCodeBlock . }}
+{{- $result := transform.HighlightCodeBlock . -}}
+{{- if eq .Page.Layout "slide" -}}
 {{ $result.Wrapped }}
+{{- else -}}
+{{- $lang := .Type | default "text" -}}
+<div class="code-block" data-lang="{{ $lang }}">
+  <div class="code-toolbar">
+    <span class="code-lang">{{ $lang }}</span>
+    <button type="button" class="code-copy" data-copy-code
+            data-copied-label="{{ i18n "copied" | default "Copied" }}"
+            aria-label="{{ i18n "copyCode" | default "Copy code" }}"
+            title="{{ i18n "copyCode" | default "Copy code" }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+      <span class="code-copy-label">{{ i18n "copyCode" | default "Copy code" }}</span>
+    </button>
+  </div>
+  {{ $result.Wrapped }}
+</div>
+{{- end -}}

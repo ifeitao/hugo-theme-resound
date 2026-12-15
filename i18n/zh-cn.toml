@@ -227,3 +227,12 @@ other = "11月"
 
 [month12]
 other = "12月"
+
+[close]
+other = "关闭"
+
+[copyCode]
+other = "复制代码"
+
+[copied]
+other = "已复制"

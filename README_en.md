@@ -22,9 +22,10 @@ An elegant, feature-rich Hugo blog theme with multilingual support, seven switch
 - 🎯 **Sidebar navigation**: left or right placement, multi-level menus, external links, RSS, language picker, palette and theme controls, friend links, back-to-top
 - 📚 **Table of contents**: server-rendered by Hugo, scroll highlighting, collapsible `<details>` in the sidebar on mobile, hide/show on desktop
 - 📄 **List pages & pagination**: section pages show excerpts and pagination; archive and featured pages group by month; category/tag term pages list their posts
-- 🔍 **Site search**: client-side, per-language index, multi-keyword AND matching, highlighted snippets, debounced input; the index stores summaries and headings by default to stay compact, with an optional full-content mode
+- 🔍 **Site search**: global search modal (`⌘K` / `Ctrl+K` or `/`, lazy index loading, keyboard navigation) plus a standalone search page; per-language index, multi-keyword AND matching, highlighted snippets, debounced input; the index stores summaries and headings by default to stay compact, with an optional full-content mode
 - 📝 **Wiki links**: `[[filename]]` cross-references cached per language, safe inside code blocks and HTML attributes
 - 🖼️ **Image handling**: local raster images in articles get `srcset`; galleries generate 480×360 thumbnails and full images capped at 1920px, with focus trap and keyboard support in the lightbox
+- 💻 **Code block toolbar**: language label and one-click copy with localized feedback, styled for light, dark and e-ink palettes
 - 🧮 **Math**: optional MathJax 4 loading
 - 📊 **Mermaid diagrams**: loaded on demand, follows light/dark mode and re-renders when the theme changes
 - 🎬 **Slide mode**: built on Reveal.js with title page, sections, MathJax 4 math, and the same syntax colours as the main site
@@ -244,8 +245,9 @@ Feeds include full article content (`<content:encoded>`), summaries, categories 
 
 ### Site Search
 
-- Use `layout: "search"` for the search page and keep `JSON` in `[outputs] home`.
-- The theme emits one `index.json` per language; the search page loads only the current language's index.
+- Press `⌘K` / `Ctrl+K` (or `/` outside inputs) on any page to open the global search modal; the index is fetched on first open. The sidebar and mobile bottom bar also include search buttons.
+- The standalone search page remains available via `layout: "search"`; keep `JSON` in `[outputs] home`.
+- The theme emits one `index.json` per language; both the modal and the search page load only the current language's index.
 - Space-separated keywords use AND matching across title, categories, tags and content; results highlight matches and show a context snippet.
 - By default the index stores the summary (up to 300 characters) and table-of-contents headings (up to 160 characters) for a much smaller file; set `search_full_content = true` under `[params]` to index body text (up to 2000 characters per page).
 - `?q=keyword` deep links work; the search page automatically outputs `noindex, nofollow`.
@@ -379,6 +381,10 @@ See [[hugo-guide]] and [[markdown-guide]] for more information.
 - The lookup map is cached once per language; text inside `code`, `pre`, `script`, `style` and HTML tags is never replaced
 - Style via `.wikilink` / `.wikilink-missing`
 
+### Code Block Toolbar
+
+Every fenced code block with a language (except Mermaid diagrams) gets a toolbar with a language label and a “Copy code” button that briefly shows “Copied” on success. Colours follow the active palette in light, dark and e-ink modes; code blocks in the slide template omit the toolbar.
+
 ### Video Embeds
 
 **Bilibili:** supports numeric `av` IDs or `BV` IDs.
@@ -416,7 +422,7 @@ Both shortcodes output a responsive 16:9 container with lazy loading; override `
   enable_mobile_nav = true    # bottom navigation below 840px (default true)
 ```
 
-- The bottom bar shows Home plus the first four internal items from `[params.nav.items]`; reorder the nav items to customise it, or set `enable_mobile_nav = false`.
+- The bottom bar shows Home, the first three internal items from `[params.nav.items]`, and a search button; reorder the nav items to customise it, or set `enable_mobile_nav = false`.
 - Article series: add `series: "Series Name"` to a post's front matter; posts sharing the value are listed by publish date ascending, with the current position (e.g. `2 / 5`) shown above related posts.
 - Reading progress: posts show a thin progress bar at the top that follows the article scroll position and respects `prefers-reduced-motion`.
 

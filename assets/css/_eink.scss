@@ -162,9 +162,22 @@
   }
 
   // Cards, popups, panels: borders, never shadows.
-  div#footnote-popup {
+  div#footnote-popup,
+  .search-modal-dialog {
     border: 1px solid $ink;
     box-shadow: none;
+  }
+
+  .search-modal-backdrop {
+    background-color: $paper;
+    opacity: 0.85;
+  }
+
+  .code-copy,
+  .search-modal-close {
+    border-color: $ink;
+    background: $paper;
+    color: $ink;
   }
 
   .revision-history,

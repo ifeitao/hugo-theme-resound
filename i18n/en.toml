@@ -227,3 +227,12 @@ other = "November"
 
 [month12]
 other = "December"
+
+[close]
+other = "Close"
+
+[copyCode]
+other = "Copy code"
+
+[copied]
+other = "Copied"

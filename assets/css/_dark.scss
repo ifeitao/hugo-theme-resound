@@ -1,94 +1,26 @@
-// Dark mode support: system preference and manual override via [data-theme]
+// Dark mode refinements beyond the token swap in _theme-colors.scss.
+//
+// Palette colours are CSS custom properties that flip under
+// [data-theme="dark"] / prefers-color-scheme (see _theme-colors.scss); this
+// file keeps the handful of elements whose dark treatment changes something
+// other than a colour token: surface choice, opacity, shadows, syntax theme.
+
 @use "variables" as *;
 
-// Helper mixin to apply dark colors
 @mixin dark-palette() {
-  body { color: $dark-text-color; background-color: $dark-background-color; }
-  mark, ::selection { color: $dark-text-color; background-color: $dark-selection-background; }
-  a { color: $dark-link-color; }
-  h1, h2, h3, h4, h5, h6 { color: $dark-primary-color; }
+  hr { border-bottom-color: #000; }
 
-  hr { border-top-color: $dark-border-color; border-bottom-color: #000; }
-  .masthead { border-bottom-color: $dark-border-color; color: $dark-primary-color; }
-  .container a { color: $dark-link-color; }
-  .post-date, .tags-expo-section .post-date { color: $dark-muted-color; }
-
-  // Search page: the input has no colour of its own, so it fell back to the
-  // browser default (black) on a dark background.
-  #search { border-color: $dark-border-strong-color; }
-  #search-input { color: $dark-text-color; }
-  #search-input::placeholder { color: $dark-muted-color; }
-
-  // Revision history selector
-  .revision-history { background: $dark-panel-color; border-color: $dark-border-color; }
-  .revision-history-label { color: $dark-muted-color; }
-  .revision-history-select {
-    color: $dark-text-color;
-    background: $dark-panel-color;
-    border-color: $dark-border-color;
-  }
-
-  // Page & post titles
-  .page-title,
-  .post-title,
-  .post-title a { color: $dark-secondary-color; }
-
-  // Emphasis: bold text should be brighter in dark mode
-  b, strong { color: $dark-strong-color; }
-
-  // Search highlight in results preview
-  #results-preview em { color: $dark-secondary-color; }
-
-  // Code blocks
-  pre:not(.chroma) { background-color: $dark-code-background; }
-  code { background-color: $dark-code-inline-background; color: $dark-code-inline-color; }
-
-  // Tables
-  table { border-color: $dark-border-strong-color; }
-  td, th { border-color: $dark-border-strong-color; }
+  // Surfaces that sit on panel instead of code-bg in dark mode.
+  blockquote { background-color: $panel-background; }
   tbody tr:nth-child(odd) td,
-  tbody tr:nth-child(odd) th { background-color: $dark-panel-color; }
+  tbody tr:nth-child(odd) th { background-color: $panel-background; }
+  div#footnote-popup { background-color: $panel-background; box-shadow: 0 2px 15px 0 rgba(0, 0, 0, .6); }
+  .revision-history { background: $panel-background; border-color: $border-color; }
+  .revision-history-select { background: $panel-background; border-color: $border-color; }
+  #markdown-toc { border-color: $border-strong-color; }
 
-  // Blockquote
-  blockquote { background-color: $dark-panel-color; color: $dark-quote-color; border-left-color: $dark-border-strong-color; }
-
-  // TOC
-  #markdown-toc { background-color: $dark-panel-color; border-color: $dark-border-strong-color; }
-  .has-toc .nav li > a { color: $dark-muted-color; border-left-color: $dark-border-color; }
-  .has-toc .nav li > a:hover { color: $dark-secondary-color; border-left-color: $dark-secondary-color; }
-  .has-toc .nav > .active > a { color: $dark-secondary-color; border-left-color: $dark-secondary-color; }
-
-  // Related posts
-  .related-posts { border-top-color: $dark-border-color; border-bottom-color: $dark-border-color; }
-  .related-posts h3 { color: $dark-primary-color; }
-  .related-post-item { border-bottom-color: $dark-border-color; }
-  .related-post-item a { color: $dark-text-color; }
-  .related-post-item a:hover { color: $dark-link-color; }
-  .related-post-date { color: $dark-muted-color; }
-
-  // Tags and buttons
-  .post-tag { background: $dark-tag-background; color: $dark-primary-color; }
-  .post-tag:hover, .post-tag.select { background: $dark-primary-color; color: $dark-on-primary-color; }
-  a.btn-common { color: $dark-link-color; border-color: $dark-link-color; }
-  a.btn-common:hover { background-color: $dark-primary-color; color: $dark-on-primary-color; }
-
-  // Overlay
-  #overlay { background: rgba(0,0,0,0.9); }
-
-  // Gallery
-  .gallery-thumb { background: $dark-panel-color; }
-  .gallery-item { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32); }
-  .gallery-item:hover { box-shadow: 0 16px 32px rgba(0, 0, 0, 0.42); }
-  .gallery-lightbox { background: rgba(0, 0, 0, 0.92); }
-  .gallery-figure figcaption { color: $dark-text-color; }
-  .gallery-figure { align-items: center; }
-  .gallery-close,
-  .gallery-nav { background: rgba(255, 255, 255, 0.1); color: #f7f7f7; }
-  .gallery-close:hover,
-  .gallery-nav:hover { background: rgba(255, 255, 255, 0.18); }
-
-  // Sidebar and toggle
-  .sidebar { background-color: $dark-panel-color; color: rgba(255,255,255,0.85); box-shadow: rgba(0, 0, 0, 0.6) 0 6px 24px; }
+  // Sidebar sits on the panel colour at night; hairlines stay white-based.
+  .sidebar { background-color: $panel-background; color: rgba(255,255,255,0.85); box-shadow: rgba(0, 0, 0, 0.6) 0 6px 24px; }
   .sidebar-nav { border-bottom-color: rgba(255,255,255,0.08); }
   .sidebar-nav-item { border-top-color: rgba(255,255,255,0.08); color: rgba(255,255,255,0.85); }
   a.sidebar-nav-item { color: rgba(255,255,255,0.85); }
@@ -100,21 +32,26 @@
   .language-switcher .sidebar-nav-item:hover { background-color: rgba(255,255,255,0.25); }
   .sidebar-toggle { color: rgba(255,255,255,0.85); }
 
-  // Expired-article banner
-  .article-expiration-warning { border-left-color: $dark-primary-color; background-color: $dark-panel-color; }
-  .expiration-warning { color: $dark-text-color; }
-  .expiration-warning strong { color: $dark-primary-color; }
+  // Overlay
+  #overlay { background: rgba(0,0,0,0.9); }
 
-  // Admonitions: the base rule pins text to the light palette's colour, so
-  // it has to be restated here or callouts become dark-on-dark.
-  .warning, .note, .info, .tip { color: $dark-text-color; }
+  // Gallery
+  .gallery-thumb { background: $panel-background; }
+  .gallery-item { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32); }
+  .gallery-item:hover { box-shadow: 0 16px 32px rgba(0, 0, 0, 0.42); }
+  .gallery-lightbox { background: rgba(0, 0, 0, 0.92); }
+  .gallery-figure figcaption { color: $text-color; }
+  .gallery-figure { align-items: center; }
+  .gallery-close,
+  .gallery-nav { background: rgba(255, 255, 255, 0.1); color: #f7f7f7; }
+  .gallery-close:hover,
+  .gallery-nav:hover { background: rgba(255, 255, 255, 0.18); }
+
+  // Admonitions: dark tinted backgrounds; text colour follows the tokens.
   .warning { background-color: #2a1e1e; }
   .note { background-color: #2a211b; }
   .info { background-color: #1e1e2a; }
   .tip { background-color: #1a2623; }
-
-  // Footnote popup
-  div#footnote-popup { background-color: $dark-panel-color; box-shadow: 0 2px 15px 0 rgba(0, 0, 0, .6); }
 
   // Syntax highlight (Monokai-style)
   .highlight { color: #f8f8f2; background-color: #2d2d2d; }

@@ -1,6 +1,5 @@
 // E-ink refinements — the `eink` palette's second half.
 @use "sass:string";
-@use "variables" as *;
 //
 // _theme-colors.scss strips every hue; this file replaces what the other
 // palettes say with tint. On a monochrome panel a light tint is either
@@ -13,9 +12,8 @@
 //   shadows              -> borders (a soft shadow just dithers)
 //
 // Modelled on Obsidian Minimal's e-ink scheme (white/black, no hue, high
-// contrast). Only the `eink` stylesheet carries these rules. The selectors are
-// prefixed with html[data-palette="eink"] so they also outrank _syntax.css,
-// which the theme loads as its own stylesheet after the palette one.
+// contrast). These rules only apply to the e-ink palette; the selectors are
+// prefixed with html[data-palette="eink"] so they outrank the base rules.
 
 @mixin eink-rules($ink, $paper, $soft, $faint) {
   // Inverted selection and highlights: a block of ink with paper letters.
@@ -364,20 +362,18 @@
   }
 }
 
-@if $palette == "eink" {
-  // Day: ink on paper.
-  html[data-palette="eink"] {
-    @include eink-rules(#000000, #ffffff, #333333, #777777);
-  }
+// Day: ink on paper.
+html[data-palette="eink"] {
+  @include eink-rules(#000000, #ffffff, #333333, #777777);
+}
 
-  // Night: paper on ink, same rules with the ramp reversed.
-  @media (prefers-color-scheme: dark) {
-    html[data-palette="eink"]:not([data-theme="light"]) {
-      @include eink-rules(#ffffff, #000000, #cccccc, #8a8a8a);
-    }
-  }
-
-  html[data-palette="eink"][data-theme="dark"] {
+// Night: paper on ink, same rules with the ramp reversed.
+@media (prefers-color-scheme: dark) {
+  html[data-palette="eink"]:not([data-theme="light"]) {
     @include eink-rules(#ffffff, #000000, #cccccc, #8a8a8a);
   }
+}
+
+html[data-palette="eink"][data-theme="dark"] {
+  @include eink-rules(#ffffff, #000000, #cccccc, #8a8a8a);
 }

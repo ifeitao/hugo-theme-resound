@@ -1,3 +1,6 @@
+@use "sass:map";
+@use "sass:color";
+
 // Colour palettes — every colour the theme paints comes from here.
 //
 // Four palettes ship with the theme, each with a light and a dark half:
@@ -7,16 +10,15 @@
 //   moss        moss green on paper — the old secevo look
 //   eink        ink on paper, no colour at all — for monochrome displays
 //
-// `params.palette` picks one at build time (see README). A site that needs
-// something else can still inject $primary-color & friends through the
-// generated SCSS in baseof.html; the !default below keeps those wins.
+// Every palette is emitted as CSS custom properties scoped by
+// html[data-palette="<name>"], with dark variants for both the system
+// preference and the manual [data-theme="dark"] override. Switching palette or
+// theme only flips those attributes; no second stylesheet is loaded.
 //
 // Keys, per mode: primary (headings/accents), secondary (post & page titles),
 // link, on-primary (text sitting on a primary-coloured surface), text, muted,
 // strong, quote, bg, panel (cards, TOC, popups), border, border-strong,
 // code-bg, code-inline-bg, code-inline, tag-bg, selection.
-
-$palette: "resound" !default;
 
 $palettes: (
   resound: (
@@ -187,58 +189,55 @@ $palettes: (
   ),
 );
 
-@use "sass:map";
-@use "sass:color";
+// Per-site colour overrides, configured from baseof.html through the generated
+// Sass entry (see layouts/partials/main-css.html). Only these six knobs are
+// exposed; everything else comes from the palette maps above.
+$site-primary: null !default;
+$site-secondary: null !default;
+$site-link: null !default;
+$site-primary-dark: null !default;
+$site-secondary-dark: null !default;
+$site-link-dark: null !default;
 
-// Read one key out of the chosen palette; unknown names fall back to resound.
-@function _palette($mode, $key) {
-  $chosen: map.get($palettes, $palette);
-  @if $chosen == null {
-    $chosen: map.get($palettes, "resound");
+@function _tokens($name, $mode) {
+  $tokens: map.get(map.get($palettes, $name), $mode);
+  @if $mode == light {
+    @if $site-primary { $tokens: map.merge($tokens, (primary: $site-primary)); }
+    @if $site-secondary { $tokens: map.merge($tokens, (secondary: $site-secondary)); }
+    @if $site-link { $tokens: map.merge($tokens, (link: $site-link)); }
+  } @else {
+    @if $site-primary-dark { $tokens: map.merge($tokens, (primary: $site-primary-dark)); }
+    @if $site-secondary-dark { $tokens: map.merge($tokens, (secondary: $site-secondary-dark)); }
+    @if $site-link-dark { $tokens: map.merge($tokens, (link: $site-link-dark)); }
   }
-  @return map.get(map.get($chosen, $mode), $key);
+  @return $tokens;
 }
 
-// Light half
-$primary-color: _palette(light, primary) !default;
-$secondary-color: _palette(light, secondary) !default;
-$link-color: _palette(light, link) !default;
-$on-primary-color: _palette(light, on-primary) !default;
-$text-color: _palette(light, text) !default;
-$light-text-color: _palette(light, muted) !default;
-$strong-color: _palette(light, strong) !default;
-$quote-color: _palette(light, quote) !default;
-$background-color: _palette(light, bg) !default;
-$panel-background: _palette(light, panel) !default;
-$border-color: _palette(light, border) !default;
-$border-strong-color: _palette(light, border-strong) !default;
-$code-background: _palette(light, code-bg) !default;
-$code-inline-background: _palette(light, code-inline-bg) !default;
-$code-inline-color: _palette(light, code-inline) !default;
-$tag-background: _palette(light, tag-bg) !default;
-$selection-background: _palette(light, selection) !default;
+@mixin _emit-tokens($tokens) {
+  @each $key, $value in $tokens {
+    --color-#{$key}: #{$value};
+  }
+  --color-primary-soft: #{color.change(map.get($tokens, primary), $alpha: 0.14)};
+}
 
-// Dark half
-$dark-primary-color: _palette(dark, primary) !default;
-$dark-secondary-color: _palette(dark, secondary) !default;
-$dark-link-color: _palette(dark, link) !default;
-$dark-on-primary-color: _palette(dark, on-primary) !default;
-$dark-text-color: _palette(dark, text) !default;
-$dark-muted-color: _palette(dark, muted) !default;
-$dark-strong-color: _palette(dark, strong) !default;
-$dark-quote-color: _palette(dark, quote) !default;
-$dark-background-color: _palette(dark, bg) !default;
-$dark-panel-color: _palette(dark, panel) !default;
-$dark-border-color: _palette(dark, border) !default;
-$dark-border-strong-color: _palette(dark, border-strong) !default;
-$dark-code-background: _palette(dark, code-bg) !default;
-$dark-code-inline-background: _palette(dark, code-inline-bg) !default;
-$dark-code-inline-color: _palette(dark, code-inline) !default;
-$dark-tag-background: _palette(dark, tag-bg) !default;
-$dark-selection-background: _palette(dark, selection) !default;
+@each $name, $_map in $palettes {
+  $light: _tokens($name, light);
+  $dark: _tokens($name, dark);
 
-// Derived tones, kept for the rules that need a lighter/darker step.
-$primary-color-light: color.adjust($primary-color, $lightness: 10%) !default;
-$primary-color-dark: color.adjust($primary-color, $lightness: -10%) !default;
-$secondary-color-light: color.adjust($secondary-color, $lightness: 10%) !default;
-$secondary-color-dark: color.adjust($secondary-color, $lightness: -10%) !default;
+  html[data-palette="#{$name}"] {
+    @include _emit-tokens($light);
+    --color-sidebar-bg: var(--color-primary);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    html[data-palette="#{$name}"]:not([data-theme="light"]) {
+      @include _emit-tokens($dark);
+      --color-sidebar-bg: var(--color-panel);
+    }
+  }
+
+  html[data-palette="#{$name}"][data-theme="dark"] {
+    @include _emit-tokens($dark);
+    --color-sidebar-bg: var(--color-panel);
+  }
+}

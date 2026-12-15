@@ -83,19 +83,15 @@
   sel.addEventListener('change', function(){ if (this.value) window.location.href = this.value; });
 })();
 
-(function(){ // palette toggle: swap the active stylesheet, remember the choice
+(function(){ // palette toggle: flip data-palette, remember the choice
   var root = document.documentElement;
-  var links = [].slice.call(document.querySelectorAll('link[data-palette]'));
-  if (links.length < 2) return;
-  var names = links.map(function(l){ return l.getAttribute('data-palette'); });
   var key = 'resound-palette';
   var chrome = {};
   try { chrome = JSON.parse(document.getElementById('palette-chrome').textContent); } catch (e) { /* noop */ }
-
+  var names = Object.keys(chrome);
   var select = document.getElementById('palette-select');
 
   function apply(name) {
-    links.forEach(function(l){ l.media = (l.getAttribute('data-palette') === name ? 'all' : 'not all'); });
     root.setAttribute('data-palette', name);
     if (select && select.value !== name) select.value = name;
     var lc = document.getElementById('theme-color-light');
@@ -107,7 +103,7 @@
   var saved = null;
   try { saved = localStorage.getItem(key); } catch (e) { /* noop */ }
   if (saved === 'secevo') saved = 'moss';  // 旧配色名
-  if (saved && names.indexOf(saved) < 0) {
+  if (saved && names.length && names.indexOf(saved) < 0) {
     saved = null;
     try { localStorage.removeItem(key); } catch (e) { /* noop */ }
   }

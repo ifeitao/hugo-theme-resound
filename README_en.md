@@ -454,10 +454,10 @@ no large grey field to dither on a 1-bit display.
 Light/dark still follows the system setting, and the "toggle dark mode" item in the
 sidebar overrides it.
 
-Every palette is compiled into its own stylesheet and shipped together (the inactive
-ones sit behind `media="not all"`), so the palette dropdown in the sidebar swaps them in
-place and remembers the choice in localStorage. `palette` is only the default for a
-first visit. To add one, define its light/dark halves in `_theme-colors.scss` and add its
+Every palette is emitted as CSS custom properties in the same stylesheet, keyed by
+`html[data-palette]`; the palette dropdown in the sidebar just switches that attribute
+and remembers the choice in localStorage. `palette` is only the default for a first
+visit. To add one, define its light/dark halves in `_theme-colors.scss` and add its
 name, label and browser chrome colours to `layouts/partials/palettes.html` — the
 dropdown follows. To go beyond the shipped palettes, edit the maps in
 `assets/css/_theme-colors.scss` or override the variables in custom CSS.

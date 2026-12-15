@@ -1,0 +1,23 @@
+{{/*
+  Compile the single stylesheet (all palettes as CSS custom properties) and
+  return the fingerprinted resource.
+
+  Call: partial "main-css.html" (dict "overrides" $overrides)
+
+  Per-site colour overrides are passed as module configuration to theme-colors;
+  the generated entry content changes with the overrides, so Hugo's Sass cache
+  cannot serve a stale stylesheet.
+*/}}
+{{- $overrides := .overrides -}}
+{{- $config := slice -}}
+{{- range $key, $value := $overrides -}}
+  {{- $config = $config | append (printf "$%s: %s" $key $value) -}}
+{{- end -}}
+{{- $entry := "@use \"main\";\n" -}}
+{{- if $config -}}
+  {{- $entry = printf "@use \"theme-colors\" with (\n  %s\n);\n@use \"main\";\n" (delimit $config ",\n  ") -}}
+{{- end -}}
+{{- $sig := md5 $entry -}}
+{{- $generated := resources.FromString (printf "css/_entry-%s.scss" $sig) $entry -}}
+{{- $scssOptions := dict "targetPath" (printf "css/main-%s.css" $sig) "enableSourceMap" false -}}
+{{- return ($generated | css.Sass $scssOptions | resources.Minify | resources.Fingerprint) -}}

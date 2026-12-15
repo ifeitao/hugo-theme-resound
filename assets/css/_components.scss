@@ -288,7 +288,7 @@ a.btn-common:hover {
   box-shadow: rgba(0, 0, 0, 0.1) 0px 3px 10px, rgba(0, 0, 0, 0.2) 0px 3px 10px;
   left: auto;
   right: -$sidebar-width;
-  background-color: $primary-color;
+  background-color: $sidebar-background;
 }
 
 // Language switcher
@@ -609,7 +609,7 @@ a.sidebar-nav-item:focus {
 
 #results-preview blockquote {
   border-left: 4px solid $primary-color;
-  background-color: rgba($primary-color, 0.14);
+  background-color: $primary-soft-background;
 }
 
 #results-preview em {

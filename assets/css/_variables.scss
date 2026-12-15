@@ -1,7 +1,28 @@
 // Variables
-// Colours live in _theme-colors.scss (palette maps); this file re-exports them
-// and keeps the layout/typography variables.
+// Colours live in _theme-colors.scss (palette maps → CSS custom properties).
 @forward "theme-colors";
+
+// Runtime colour aliases: these resolve to the custom properties emitted for
+// the active palette and light/dark mode, so rules never bake in one palette.
+$primary-color: var(--color-primary);
+$secondary-color: var(--color-secondary);
+$link-color: var(--color-link);
+$on-primary-color: var(--color-on-primary);
+$text-color: var(--color-text);
+$light-text-color: var(--color-muted);
+$strong-color: var(--color-strong);
+$quote-color: var(--color-quote);
+$background-color: var(--color-bg);
+$panel-background: var(--color-panel);
+$border-color: var(--color-border);
+$border-strong-color: var(--color-border-strong);
+$code-background: var(--color-code-bg);
+$code-inline-background: var(--color-code-inline-bg);
+$code-inline-color: var(--color-code-inline);
+$tag-background: var(--color-tag-bg);
+$selection-background: var(--color-selection);
+$primary-soft-background: var(--color-primary-soft);
+$sidebar-background: var(--color-sidebar-bg);
 
 $font-family-base: "LXGW WenKai", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
 $font-family-heading: "LXGW WenKai", "Noto Sans CJK SC", "Source Han Sans SC", Helvetica, Arial, sans-serif;

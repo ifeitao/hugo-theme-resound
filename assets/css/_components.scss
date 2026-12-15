@@ -350,6 +350,11 @@ a.btn-common:hover {
   font-size: 13px;
 }
 
+.sidebar-item .sidebar-addition {
+  display: block;
+  white-space: pre-line;
+}
+
 .sidebar-nav {
   border-bottom: 1px solid rgba(255,255,255,.1);
 }
@@ -538,6 +543,22 @@ label.sidebar-nav-item:focus {
 #sidebar-checkbox:checked ~ .sidebar {
   transform: translateX(-$sidebar-width);
   -webkit-transform: translateX(-$sidebar-width);
+}
+
+// Left-side sidebar (html[data-sidebar="left"])
+html[data-sidebar="left"] .sidebar {
+  left: -$sidebar-width;
+  right: auto;
+}
+
+html[data-sidebar="left"] .sidebar-toggle {
+  left: 15px;
+  right: auto;
+}
+
+html[data-sidebar="left"] #sidebar-checkbox:checked ~ .sidebar {
+  transform: translateX($sidebar-width);
+  -webkit-transform: translateX($sidebar-width);
 }
 
 // Tag

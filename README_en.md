@@ -457,7 +457,10 @@ sidebar overrides it.
 Every palette is emitted as CSS custom properties in the same stylesheet, keyed by
 `html[data-palette]`; the palette dropdown in the sidebar just switches that attribute
 and remembers the choice in localStorage. `palette` is only the default for a first
-visit. To add one, define its light/dark halves in `_theme-colors.scss` and add its
+visit. The sidebar sits on the right by default; set `sidebar_position = 'left'` under
+`[params]` to move it to the left.
+
+To add a palette, define its light/dark halves in `_theme-colors.scss` and add its
 name, label and browser chrome colours to `layouts/partials/palettes.html` — the
 dropdown follows. To go beyond the shipped palettes, edit the maps in
 `assets/css/_theme-colors.scss` or override the variables in custom CSS.

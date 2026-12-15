@@ -39,6 +39,9 @@ enableEmoji = true
   # and a dark half; see README.
   palette = 'resound'
 
+  # Sidebar placement: 'right' (default) or 'left'.
+  sidebar_position = 'right'
+
   # Font configuration
   enable_lxgw_wenkai = true
   lxgw_wenkai_cdn = 'https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.min.css'

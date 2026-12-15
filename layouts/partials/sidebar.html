@@ -97,6 +97,11 @@
     {{ end }}
   </nav>
 
-<p class="sidebar-item"> © 2006-{{ now.Format "2006" }} {{ .Site.Params.author }}. {{ .Site.Params.addition | safeHTML }}</p>
+<p class="sidebar-item">
+  <span class="sidebar-copyright">© 2006-{{ now.Format "2006" }} {{ .Site.Params.author }}.</span>
+  {{- with .Site.Params.addition }}
+  <span class="sidebar-addition">{{ . | safeHTML }}</span>
+  {{- end }}
+</p>
 
 </div>

@@ -471,7 +471,10 @@ graph TD
 
 所有调色板的颜色都写进同一份 CSS 的自定义属性，按 `html[data-palette]` 切换，
 侧边栏的「配色」下拉框只改这个属性，选择记在 localStorage，下次打开还是它。
-`palette` 只是首次访问的默认值。再加一套配色，只需在 `_theme-colors.scss` 里写好日夜两半，
+`palette` 只是首次访问的默认值。
+侧边栏默认在右侧，可在 `[params]` 设置 `sidebar_position = 'left'` 挪到左边。
+
+再加一套配色，只需在 `_theme-colors.scss` 里写好日夜两半，
 再把名字、显示名和浏览器 chrome 颜色加进 `layouts/partials/palettes.html`，下拉框会自动多一项。
 想改到配色表以外，改 `assets/css/_theme-colors.scss` 里的调色板，或在自定义 CSS 里覆盖变量。
 

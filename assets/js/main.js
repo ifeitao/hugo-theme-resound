@@ -559,40 +559,6 @@
   }
 })();
 
-(function(){ // lightweight article feedback (helpful / bookmark), stored locally
-  var widgets = document.querySelectorAll('.article-feedback');
-  if (!widgets.length) return;
-  for (var w = 0; w < widgets.length; w++) {
-    (function (root) {
-      var base = 'resound-feedback:' + (root.getAttribute('data-feedback-key') || window.location.pathname);
-      var buttons = root.querySelectorAll('[data-feedback]');
-      function read(action) {
-        try { return localStorage.getItem(base + ':' + action) === '1'; } catch (e) { return false; }
-      }
-      function write(action, on) {
-        try { if (on) localStorage.setItem(base + ':' + action, '1'); else localStorage.removeItem(base + ':' + action); } catch (e) { /* noop */ }
-      }
-      function render(btn, on) {
-        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        btn.classList.toggle('is-active', on);
-        var label = btn.querySelector('.feedback-label');
-        if (label) label.textContent = on ? (btn.getAttribute('data-on-label') || '') : (btn.getAttribute('data-off-label') || '');
-      }
-      for (var i = 0; i < buttons.length; i++) {
-        (function (btn) {
-          var action = btn.getAttribute('data-feedback');
-          render(btn, read(action));
-          btn.addEventListener('click', function () {
-            var on = !read(action);
-            write(action, on);
-            render(btn, on);
-          });
-        })(buttons[i]);
-      }
-    })(widgets[w]);
-  }
-})();
-
 (function(){ // runtime font presets: system by default, web fonts load on demand
   var cfgEl = document.getElementById('font-config');
   if (!cfgEl) return;

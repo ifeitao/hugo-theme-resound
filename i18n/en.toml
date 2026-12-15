@@ -333,21 +333,6 @@ other = "The diagram renderer failed to load; showing the raw diagram source bel
 [revealFailed]
 other = "The slideshow script failed to load. Check your network or CDN configuration."
 
-[articleHelpful]
-other = "Was this article helpful?"
-
-[helpful]
-other = "Helpful"
-
-[helpfulDone]
-other = "Marked helpful"
-
-[bookmark]
-other = "Bookmark"
-
-[bookmarked]
-other = "Bookmarked"
-
 [personalize]
 other = "Personalize"
 

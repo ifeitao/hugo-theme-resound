@@ -198,7 +198,7 @@
 .gallery-locked {
   overflow: hidden;
 }
-// Third-party failure notices, comment fallbacks and article feedback
+// Third-party failure notices and comment fallbacks
 .third-party-fallback {
   display: none;
   margin: $spacing-sm 0;
@@ -241,47 +241,3 @@ html.reveal-failed .reveal-fallback {
   border: 0;
   color-scheme: light dark;
 }
-
-.article-feedback {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin: 28px 0 8px;
-  padding: 12px 14px;
-  border: 1px solid $border-color;
-  border-radius: 6px;
-  background: $panel-background;
-  font-size: 14px;
-}
-
-.article-feedback-prompt {
-  margin-right: 4px;
-  color: $light-text-color;
-}
-
-.feedback-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border: 1px solid $border-color;
-  border-radius: 999px;
-  background: transparent;
-  color: $text-color;
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.feedback-btn:hover,
-.feedback-btn:focus-visible,
-.feedback-btn.is-active {
-  border-color: $primary-color;
-  color: $primary-color;
-}
-
-.feedback-btn.is-active {
-  background: $tag-background;
-}
-

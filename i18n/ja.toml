@@ -333,21 +333,6 @@ other = "図のレンダラーを読み込めませんでした。下に元の�
 [revealFailed]
 other = "スライドスクリプトを読み込めませんでした。ネットワークや CDN 設定を確認してください。"
 
-[articleHelpful]
-other = "この記事は役に立ちましたか？"
-
-[helpful]
-other = "役に立つ"
-
-[helpfulDone]
-other = "役に立ったと記録済み"
-
-[bookmark]
-other = "ブックマーク"
-
-[bookmarked]
-other = "ブックマーク済み"
-
 [personalize]
 other = "カスタマイズ"
 

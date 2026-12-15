@@ -320,21 +320,6 @@ test('code block tools fold, wrap and toggle line numbers', async ({ page }) => 
   await expect(block.locator('.highlight .line').first()).toBeVisible();
 });
 
-test('article feedback persists helpful and bookmark state', async ({ page }) => {
-  await page.goto(POST_WITH_CODE);
-  const helpful = page.locator('.article-feedback [data-feedback="helpful"]');
-  const bookmark = page.locator('.article-feedback [data-feedback="bookmark"]');
-  await expect(helpful).toHaveAttribute('aria-pressed', 'false');
-  await helpful.click();
-  await expect(helpful).toHaveAttribute('aria-pressed', 'true');
-  await expect(helpful.locator('.feedback-label')).toHaveText(/已标记有用/);
-  await bookmark.click();
-  await expect(bookmark).toHaveAttribute('aria-pressed', 'true');
-  await page.reload();
-  await expect(page.locator('.article-feedback [data-feedback="helpful"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.article-feedback [data-feedback="bookmark"]')).toHaveAttribute('aria-pressed', 'true');
-});
-
 test('structured data, JSON Feed, pagination links and docs pages', async ({ page, request }) => {
   await page.goto('/posts/markdown-guide/');
   const postLd = await page.locator('script[type="application/ld+json"]').allTextContents();

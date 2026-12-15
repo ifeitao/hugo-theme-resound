@@ -210,17 +210,10 @@
   }
 
   .third-party-fallback,
-  .comments-fallback,
-  .article-feedback,
-  .feedback-btn {
+  .comments-fallback {
     border: 1px solid $ink;
     background: transparent;
     color: $ink;
-  }
-
-  .feedback-btn.is-active {
-    background: $ink;
-    color: $paper;
   }
 
   // Dimming overlay: fade the page to paper, not to grey. A translucent black

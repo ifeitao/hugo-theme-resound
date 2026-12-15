@@ -333,21 +333,6 @@ other = "图表渲染脚本加载失败，以下显示原始图表代码。"
 [revealFailed]
 other = "幻灯片脚本加载失败，请检查网络或 CDN 配置。"
 
-[articleHelpful]
-other = "这篇文章对你有帮助吗？"
-
-[helpful]
-other = "有用"
-
-[helpfulDone]
-other = "已标记有用"
-
-[bookmark]
-other = "收藏"
-
-[bookmarked]
-other = "已收藏"
-
 [personalize]
 other = "个性化"
 

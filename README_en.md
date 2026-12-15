@@ -29,7 +29,7 @@ An elegant, feature-rich Hugo blog theme with multilingual support, seven switch
 - 🧮 **Math**: optional MathJax 4 loading
 - 📊 **Mermaid diagrams**: loaded on demand, follows light/dark mode and re-renders when the theme changes
 - 🎬 **Slide mode**: built on Reveal.js with title page, sections, MathJax 4 math, and the same syntax colours as the main site
-- 💬 **Comments**: Giscus, Utterances and Waline with configurable CDN/self-hosted URLs and load-failure notices; posts also get lightweight “Helpful / Bookmark” feedback stored locally
+- 💬 **Comments**: Giscus, Utterances and Waline with configurable CDN/self-hosted URLs and load-failure notices
 - 📡 **Feeds**: full RSS 2.0 and JSON Feed 1.1 with content, categories and tags; paginated lists also output `prev` / `next` links
 - 📈 **Privacy-friendly analytics**: Google Analytics, Umami, Plausible and GoatCounter, respecting DNT by default
 - 🔍 **SEO / GEO**: canonical, multilingual hreflang, Open Graph / Twitter Card, JSON-LD (`BlogPosting` + Person `@graph`, `FAQPage`, `HowTo`), sitemap, robots.txt, `llms.txt`, `llms-full.txt`, plus an IndexNow submission script
@@ -300,8 +300,6 @@ Waline (v3):
     # css_url = 'https://unpkg.com/@waline/client@v3/dist/waline.css'
     # js_url = 'https://unpkg.com/@waline/client@v3/dist/waline.js'
 ```
-
-Posts also show lightweight “Helpful / Bookmark” buttons stored in localStorage — no backend needed.
 
 ### Analytics
 
@@ -759,7 +757,7 @@ Pages without a `revisions` field render nothing and need no configuration. Manu
 
 The theme ships Playwright + axe smoke tests (`tests/smoke.spec.js`), screenshot-sampled visual regression checks (`tests/visual.spec.js`), built-output validation and Lighthouse CI budgets (`lighthouserc.json`).
 
-- Smoke tests cover palette/theme switching, search (pinyin + filters), code tools (copy / wrap / lines / fold), responsive images (AVIF / WebP / LQIP), gallery zoom, reading metadata / TOC / post nav / series / progress, mobile bottom nav and back-to-top, mobile TOC expansion, sidebar focus trap, callouts, video facade, article feedback, FAQ/HowTo structured data, JSON Feed, pagination links, generated OG cards, third-party failure fallbacks and WCAG 2 A/AA via axe
+- Smoke tests cover palette/theme switching, search (pinyin + filters), code tools (copy / wrap / lines / fold), responsive images (AVIF / WebP / LQIP), gallery zoom, reading metadata / TOC / post nav / series / progress, mobile bottom nav and back-to-top, mobile TOC expansion, sidebar focus trap, callouts, video facade, FAQ/HowTo structured data, JSON Feed, pagination links, generated OG cards, third-party failure fallbacks and WCAG 2 A/AA via axe
 - `tests/visual.spec.js` screenshots light / dark / e-ink pages and asserts luminance and monochrome constraints
 - `python3 tools/check_site.py exampleSite/public --base-url http://127.0.0.1:4173/` checks internal links, duplicate IDs, image alt text, taxonomy term pages, JSON / JSON-LD / XML
 - `python3 tools/check_external_links.py exampleSite/public` runs external link monitoring (scheduled weekly in CI)

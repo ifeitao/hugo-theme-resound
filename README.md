@@ -29,7 +29,7 @@
 - 🧮 **数学公式**：可选加载 MathJax 4
 - 📊 **Mermaid 图表**：按需加载，跟随站点明暗模式并在切换后重绘
 - 🎬 **幻灯片模式**：基于 Reveal.js，支持标题页、分节、MathJax 4 数学公式，并与主站共用同一套代码高亮样式
-- 💬 **评论系统**：支持 Giscus、Utterances、Waline，可配置 CDN / 自托管地址并带加载失败提示；文章底部提供“有用 / 收藏”轻量反馈（本地保存）
+- 💬 **评论系统**：支持 Giscus、Utterances、Waline，可配置 CDN / 自托管地址并带加载失败提示
 - 📡 **订阅输出**：完整 RSS 2.0 与 JSON Feed 1.1，包含正文、分类 / 标签；分页页输出 `prev` / `next` 链接
 - 📈 **隐私友好统计**：支持 Google Analytics、Umami、Plausible、GoatCounter，默认尊重 DNT，可一键切换
 - 🔍 **SEO / GEO**：canonical、多语言 hreflang、Open Graph / Twitter Card、JSON-LD（`BlogPosting` + Person `@graph`、`FAQPage`、`HowTo`）、sitemap、robots.txt、`llms.txt`、`llms-full.txt`；附带 IndexNow 推送脚本
@@ -301,8 +301,6 @@ Waline 示例（v3）：
     # css_url = 'https://unpkg.com/@waline/client@v3/dist/waline.css'
     # js_url = 'https://unpkg.com/@waline/client@v3/dist/waline.js'
 ```
-
-文章页底部还会显示“有用 / 收藏”轻量反馈按钮，状态保存在浏览器 localStorage，无需后端。
 
 ### 站点统计
 
@@ -765,7 +763,7 @@ revisions:                              # 标签 → URL，主题只读这个列
 
 主题自带 Playwright + axe 冒烟测试（`tests/smoke.spec.js`）、视觉回归采样测试（`tests/visual.spec.js`）、构建产物校验与 Lighthouse CI 性能预算（`lighthouserc.json`）。
 
-- 冒烟测试覆盖配色与明暗切换、搜索（含拼音与筛选）、代码工具（复制 / 折行 / 行号 / 折叠）、响应式图片（AVIF / WebP / LQIP）、画廊缩放、阅读信息/TOC/上下篇/系列/进度条、移动端底部导航与回到顶部、移动端目录展开、侧边栏焦点陷阱、提示框、视频 facade、文章反馈、FAQ/HowTo 结构化数据、JSON Feed、分页链接、自动 OG 分享图、第三方脚本失败降级、axe WCAG 2 A/AA 检查
+- 冒烟测试覆盖配色与明暗切换、搜索（含拼音与筛选）、代码工具（复制 / 折行 / 行号 / 折叠）、响应式图片（AVIF / WebP / LQIP）、画廊缩放、阅读信息/TOC/上下篇/系列/进度条、移动端底部导航与回到顶部、移动端目录展开、侧边栏焦点陷阱、提示框、视频 facade、FAQ/HowTo 结构化数据、JSON Feed、分页链接、自动 OG 分享图、第三方脚本失败降级、axe WCAG 2 A/AA 检查
 - `tests/visual.spec.js` 对日间 / 夜间 / e-ink 渲染结果做截图采样，校验亮度与单色约束
 - `python3 tools/check_site.py exampleSite/public --base-url http://127.0.0.1:4173/` 检查内部链接、重复 ID、图片 alt、taxonomy term 页、JSON / JSON-LD / XML
 - `python3 tools/check_external_links.py exampleSite/public` 用于外部链接巡检（CI 中每周定时运行）

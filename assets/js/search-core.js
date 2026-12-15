@@ -184,7 +184,7 @@
     return values;
   }
 
-  function makeSelect(labelText, options, onChange) {
+  function makeSelect(labelText, options, selected, onChange) {
     var wrap = document.createElement('label');
     wrap.className = 'search-filter';
     var span = document.createElement('span');
@@ -197,32 +197,46 @@
       opt.textContent = options[i].label;
       select.appendChild(opt);
     }
+    if (selected && options.some(function (o) { return o.value === selected; })) {
+      select.value = selected;
+    }
     select.addEventListener('change', function () { onChange(this.value); });
     wrap.appendChild(select);
     return wrap;
   }
 
-  function buildFilters(container, data, labels, onChange) {
-    if (!container) return;
+  function buildFilters(container, data, labels, onChange, initial) {
+    var init = initial || {};
+    var state = {
+      category: init.category || '',
+      tag: init.tag || '',
+      sort: init.sort || 'relevance'
+    };
+    if (!container) return state;
     container.textContent = '';
-    var state = { category: '', tag: '', sort: 'relevance' };
     var categories = collectValues(data, 'category');
     var tags = collectValues(data, 'tag');
+    if (state.category && categories.indexOf(state.category) < 0) state.category = '';
+    if (state.tag && tags.indexOf(state.tag) < 0) state.tag = '';
     if (categories.length) {
       var catOptions = [{ value: '', label: labels.allCategories || 'All categories' }].concat(
         categories.map(function (c) { return { value: c, label: c }; })
       );
-      container.appendChild(makeSelect(labels.category || 'Category', catOptions, function (v) {
+      container.appendChild(makeSelect(labels.category || 'Category', catOptions, state.category, function (v) {
         state.category = v; onChange(state);
       }));
+    } else {
+      state.category = '';
     }
     if (tags.length) {
       var tagOptions = [{ value: '', label: labels.allTags || 'All tags' }].concat(
         tags.map(function (t) { return { value: t, label: t }; })
       );
-      container.appendChild(makeSelect(labels.tag || 'Tag', tagOptions, function (v) {
+      container.appendChild(makeSelect(labels.tag || 'Tag', tagOptions, state.tag, function (v) {
         state.tag = v; onChange(state);
       }));
+    } else {
+      state.tag = '';
     }
     var sortOptions = [
       { value: 'relevance', label: labels.sortRelevance || 'Relevance' },
@@ -230,10 +244,12 @@
       { value: 'newest', label: labels.sortNewest || 'Newest first' },
       { value: 'oldest', label: labels.sortOldest || 'Oldest first' }
     ];
-    container.appendChild(makeSelect(labels.sort || 'Sort', sortOptions, function (v) {
+    if (!sortOptions.some(function (o) { return o.value === state.sort; })) state.sort = 'relevance';
+    container.appendChild(makeSelect(labels.sort || 'Sort', sortOptions, state.sort, function (v) {
       state.sort = v; onChange(state);
     }));
     container.hidden = false;
+    return state;
   }
 
   window.ResoundSearch = {

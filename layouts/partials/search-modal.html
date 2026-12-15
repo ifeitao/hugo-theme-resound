@@ -1,6 +1,8 @@
 {{- $pinyin := resources.Get "js/pinyin-data.js" | resources.Minify | resources.Fingerprint }}
 <div class="search-modal" id="search-modal" hidden
      data-index="{{ "index.json" | relLangURL }}" data-pinyin="{{ $pinyin.RelPermalink }}"
+     data-search-page="{{ "search/" | relLangURL }}"
+     data-view-all="{{ i18n "searchViewAll" | default "View all results" }}"
      data-hint="{{ i18n "searchHint" }}"
      data-empty="{{ i18n "searchEmpty" }}"
      data-failed="{{ i18n "searchFailed" }}"

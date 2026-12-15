@@ -275,6 +275,33 @@ test('search supports pinyin matching and category/tag filters', async ({ page }
   await expect(page.locator('#results-preview a').first()).toBeVisible();
 });
 
+test('search modal passes query and filters to the full search page', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#sidebar-toggle').click();
+  await expect(page.locator('.sidebar a[href="/search/"]')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Control+k');
+  await page.locator('#search-modal-input').fill('Hugo');
+  await expect(page.locator('.search-modal-result').first()).toBeVisible();
+  const modalFilters = page.locator('#search-modal-filters select');
+  await modalFilters.first().selectOption('技术');
+  await modalFilters.last().selectOption('newest');
+  const allLink = page.locator('.search-modal-all');
+  await expect(allLink).toBeVisible();
+  expect(await allLink.getAttribute('href')).toContain('q=Hugo');
+  await allLink.click();
+  await expect(page).toHaveURL(/\/search\/\?/);
+  const url = new URL(page.url());
+  expect(url.searchParams.get('q')).toBe('Hugo');
+  expect(url.searchParams.get('category')).toBe('技术');
+  expect(url.searchParams.get('sort')).toBe('newest');
+  await expect(page.locator('#search-input')).toHaveValue('Hugo');
+  await expect(page.locator('#search-filters select').first()).toHaveValue('技术');
+  await expect(page.locator('#search-filters select').last()).toHaveValue('newest');
+  await expect(page.locator('#results-preview')).toContainText(/Hugo 静态站点生成器入门/);
+  await expect(page.locator('#results-preview a').first()).toBeVisible();
+});
+
 test('code block tools fold, wrap and toggle line numbers', async ({ page }) => {
   await page.goto('/docs/components/');
   const block = page.locator('.code-block').filter({ hasText: 'Resound code block demo' }).first();

@@ -477,9 +477,23 @@
 }
 
 .search-modal-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   margin: 8px 8px 4px;
   color: $light-text-color;
   font-size: 12px;
+}
+
+.search-modal-all {
+  color: $primary-color;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.search-modal-all:hover,
+.search-modal-all:focus-visible {
+  text-decoration: underline;
 }
 
 body.search-modal-open {

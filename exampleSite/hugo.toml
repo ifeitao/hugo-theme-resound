@@ -59,9 +59,6 @@ enableRobotsTXT = true
       name = '标签'
       url = '/tags/'
     [[params.nav.items]]
-      name = '搜索'
-      url = '/search/'
-    [[params.nav.items]]
       name = '关于'
       url = '/about/'
     [[params.nav.items]]
@@ -79,9 +76,6 @@ enableRobotsTXT = true
   [[languages.zh-cn.params.nav.items]]
     name = '标签'
     url = '/tags/'
-  [[languages.zh-cn.params.nav.items]]
-    name = '搜索'
-    url = '/search/'
   [[languages.zh-cn.params.nav.items]]
     name = '关于'
     url = '/about/'
@@ -101,9 +95,6 @@ enableRobotsTXT = true
   [[languages.en.params.nav.items]]
     name = 'Tags'
     url = '/en/tags/'
-  [[languages.en.params.nav.items]]
-    name = 'Search'
-    url = '/en/search/'
   [[languages.en.params.nav.items]]
     name = 'About'
     url = '/en/about/'

@@ -291,6 +291,9 @@ other = "展开代码"
 [collapseCode]
 other = "收起代码"
 
+[searchViewAll]
+other = "查看全部结果"
+
 [searchCategory]
 other = "分类"
 

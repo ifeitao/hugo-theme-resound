@@ -291,6 +291,9 @@ other = "コードを展開"
 [collapseCode]
 other = "コードを折りたたむ"
 
+[searchViewAll]
+other = "すべての結果を見る"
+
 [searchCategory]
 other = "カテゴリ"
 

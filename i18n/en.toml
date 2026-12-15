@@ -291,6 +291,9 @@ other = "Expand code"
 [collapseCode]
 other = "Collapse code"
 
+[searchViewAll]
+other = "View all results"
+
 [searchCategory]
 other = "Category"
 

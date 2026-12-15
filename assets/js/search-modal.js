@@ -37,6 +37,8 @@
   var filtersEl = document.getElementById('search-modal-filters');
   var indexUrl = modal.getAttribute('data-index');
   var pinyinUrl = modal.getAttribute('data-pinyin');
+  var searchPage = modal.getAttribute('data-search-page') || '/search/';
+  var viewAllLabel = modal.getAttribute('data-view-all') || 'View all results';
   if (!input || !resultsEl || !core) return;
 
   var labels = {
@@ -153,7 +155,18 @@
       resultsEl.appendChild(list);
       var status = document.createElement('p');
       status.className = 'search-modal-status';
-      status.textContent = labels.total.replace('{count}', found).replace('{time}', result.elapsed);
+      var meta = document.createElement('span');
+      meta.textContent = labels.total.replace('{count}', found).replace('{time}', result.elapsed);
+      status.appendChild(meta);
+      var sep = document.createElement('span');
+      sep.className = 'search-modal-status-sep';
+      sep.textContent = ' · ';
+      status.appendChild(sep);
+      var allLink = document.createElement('a');
+      allLink.className = 'search-modal-all';
+      allLink.href = allResultsUrl(query);
+      allLink.textContent = viewAllLabel + ' →';
+      status.appendChild(allLink);
       resultsEl.appendChild(status);
       setActive(0);
     } else {
@@ -163,10 +176,20 @@
 
   function setupFilters() {
     if (!filtersEl || !data) return;
-    core.buildFilters(filtersEl, data, labels, function (state) {
+    filters = core.buildFilters(filtersEl, data, labels, function (state) {
       filters = state;
       render();
-    });
+    }, filters);
+  }
+
+  function allResultsUrl(query) {
+    var params = new URLSearchParams();
+    if (query) params.set('q', query);
+    if (filters.category) params.set('category', filters.category);
+    if (filters.tag) params.set('tag', filters.tag);
+    if (filters.sort && filters.sort !== 'relevance') params.set('sort', filters.sort);
+    var qs = params.toString();
+    return searchPage + (qs ? '?' + qs : '');
   }
 
   function loadIndex() {

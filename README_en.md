@@ -248,8 +248,9 @@ Feeds include full article content (`<content:encoded>`), summaries, categories 
 
 ### Site Search
 
-- Press `⌘K` / `Ctrl+K` (or `/` outside inputs) on any page to open the global search modal; the index is fetched on first open. The sidebar and mobile bottom bar also include search buttons.
-- The standalone search page remains available via `layout: "search"`; keep `JSON` in `[outputs] home`.
+- Press `⌘K` / `Ctrl+K` (or `/` outside inputs) on any page to open the global search modal; the index is fetched on first open. The sidebar and mobile bottom bar include search icon buttons.
+- The modal is the quick-search layer: it shows the first 12 results and ends with a “View all results →” link that passes the current query, category, tag and sort to the standalone search page.
+- Create the standalone page with `layout: "search"` (keep `JSON` in `[outputs] home`). It accepts `?q=...&category=...&tag=...&sort=relevance|default|newest|oldest` to initialise the input, filters, sorting and results — useful for full result lists and shareable links, so the sidebar no longer needs a duplicate `/search/` text nav item.
 - The theme emits one `index.json` per language; both the modal and the search page load only the current language's index.
 - Space-separated keywords use AND matching across title, categories, tags and content; results highlight matches and show a context snippet.
 - Category/tag filters, sorting (relevance / default / newest / oldest), Chinese pinyin (full and initials, e.g. `rumen` matches “入门”) and simple subsequence fuzzy matching are supported. The pinyin table loads lazily on first search.

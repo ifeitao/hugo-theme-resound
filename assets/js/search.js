@@ -32,8 +32,14 @@
     sortOldest: searchBox.getAttribute('data-sort-oldest') || 'Oldest first'
   };
 
-  var initial = new URLSearchParams(window.location.search).get('q');
+  var urlParams = new URLSearchParams(window.location.search);
+  var initial = urlParams.get('q');
   if (initial) input.value = initial;
+  var initialFilters = {
+    category: urlParams.get('category') || '',
+    tag: urlParams.get('tag') || '',
+    sort: urlParams.get('sort') || 'relevance'
+  };
 
   function makeMessage(text) {
     var p = document.createElement('p');
@@ -113,10 +119,28 @@
 
   function setupFilters() {
     if (!filtersEl || !data) return;
-    core.buildFilters(filtersEl, data, labels, function (state) {
+    filters = core.buildFilters(filtersEl, data, labels, function (state) {
       filters = state;
+      syncURL();
       render();
-    });
+    }, initialFilters);
+    initialFilters = filters;
+  }
+
+  function syncURL() {
+    var params = new URLSearchParams();
+    var q = input.value.trim();
+    if (q) params.set('q', q);
+    if (filters.category) params.set('category', filters.category);
+    if (filters.tag) params.set('tag', filters.tag);
+    if (filters.sort && filters.sort !== 'relevance') params.set('sort', filters.sort);
+    var qs = params.toString();
+    try {
+      var next = window.location.pathname + (qs ? '?' + qs : '');
+      if (next !== window.location.pathname + window.location.search) {
+        history.replaceState(null, '', next);
+      }
+    } catch (e) { /* noop */ }
   }
 
   function load() {
@@ -129,6 +153,7 @@
           var parsed = JSON.parse(xhr.responseText);
           data = Array.isArray(parsed) ? parsed : [];
           setupFilters();
+          syncURL();
           render();
         } catch (e) {
           showError();
@@ -143,7 +168,7 @@
 
   input.addEventListener('input', function () {
     clearTimeout(timer);
-    timer = setTimeout(render, 150);
+    timer = setTimeout(function () { syncURL(); render(); }, 150);
   });
 
   load();

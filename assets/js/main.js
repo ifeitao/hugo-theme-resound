@@ -191,18 +191,6 @@
   }
 })();
 
-(function(){  // responsive iframe
-  var videos = document.querySelectorAll('.video');
-  for (var i = 0; i < videos.length; i++) {
-    var video_frame = document.createElement('iframe');
-    video_frame.src = videos[i].innerHTML;
-    video_frame.setAttribute('frameborder','0');
-    video_frame.setAttribute('allowfullscreen','');
-    video_frame.setAttribute('loading','lazy');
-    videos[i].appendChild(video_frame);
-  }
-})();
-
 (function(){ // click-to-load video facades (YouTube / Bilibili)
   document.addEventListener('click', function(event){
     var facade = event.target && event.target.closest ? event.target.closest('.video-facade') : null;
@@ -220,49 +208,6 @@
     holder.replaceChild(iframe, facade);
     iframe.focus();
   });
-})();
-
-(function(){ // ensure audio elements expose native controls
-  var audios = document.getElementsByTagName('audio');
-  for (var i = 0; i < audios.length; i++) {
-    audios[i].setAttribute('controls', '');
-  }
-})();
-
-(function() { // foldable
-    var folds = document.querySelectorAll('.fold');
-    var foldLabel = document.documentElement.getAttribute('data-fold-label') || 'Click to expand';
-    for (var i = 0; i < folds.length; i++) {
-      var fold = folds[i];
-      var boxId = 'fold-' + i;
-      var wrapper = document.createElement('div');
-      wrapper.className = 'foldable';
-      var input = document.createElement('input');
-      input.type = 'checkbox';
-      input.id = boxId;
-      input.className = 'fold-check';
-      wrapper.appendChild(input);
-      var label = document.createElement('label');
-      label.htmlFor = boxId;
-      label.className = 'fold-title';
-      var icon = document.createElement('span');
-      icon.className = 'fold-icon';
-      label.appendChild(icon);
-      label.appendChild(document.createTextNode(fold.getAttribute('alt') || foldLabel));
-      wrapper.appendChild(label);
-      var content = document.createElement('div');
-      content.className = 'fold-content';
-      if (fold.tagName === 'P') {
-        var p = document.createElement('p');
-        while (fold.firstChild) p.appendChild(fold.firstChild);
-        content.appendChild(p);
-      } else {
-        while (fold.firstChild) content.appendChild(fold.firstChild);
-      }
-      wrapper.appendChild(content);
-      fold.parentNode.insertBefore(wrapper, fold);
-      fold.parentNode.removeChild(fold);
-    }
 })();
 
 (function(){ // archive / taxonomy filter

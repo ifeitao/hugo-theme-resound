@@ -150,9 +150,6 @@ other = "暂无文章。"
 [pagination]
 other = "分页导航"
 
-[foldDefault]
-other = "点击展开"
-
 [primaryNav]
 other = "主导航"
 

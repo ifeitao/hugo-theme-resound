@@ -1,11 +1,6 @@
 // Split from _components.scss
 @use "variables" as *;
 
-// Music and Video Fix
-.bPlayer, .video {
-  margin: 20px 0;
-}
-
 // Search Page
 #search {
   border: 1px solid $border-strong-color;
@@ -158,51 +153,6 @@ div#footnote-popup {
 
 .callout > .callout-body > :last-child {
   margin-bottom: 0;
-}
-
-// Foldable
-.foldable {
-  margin-bottom: $spacing-md;
-}
-
-.fold-check {
-  display: none;
-}
-
-.fold-title {
-  background-color: $primary-color;
-  color: $on-primary-color;
-  padding: 8px 15px;
-  display: inline-block;
-}
-
-.fold-icon {
-  display: inline-block;
-  width: 0px;
-  height: 0px;
-  margin: 0px 6px 2px 0;
-  border: 6px solid transparent;
-  border-top-color: $on-primary-color;
-  border-bottom-width: 0px;
-  vertical-align: middle;
-}
-
-.fold-check:checked + .fold-title {
-  display: block;
-}
-
-.fold-check:checked + .fold-title .fold-icon {
-  transform: scaleY(-1);
-}
-
-.fold-content {
-  display: none;
-}
-
-.fold-check:checked ~ .fold-content {
-  display: block;
-  border: 1px solid $primary-color;
-  padding: 16px 18px 0 18px;
 }
 
 #show li {

@@ -20,7 +20,7 @@
 {{ range $fontConfig.heading }}{{ if eq .name $fontHeading }}{{ range .css }}{{ $fontInitialCSS = $fontInitialCSS | append . }}{{ end }}{{ end }}{{ end }}
 {{ range $fontConfig.code }}{{ if eq .name $fontCode }}{{ range .css }}{{ $fontInitialCSS = $fontInitialCSS | append . }}{{ end }}{{ end }}{{ end }}
 {{ $fontInitialCSS = uniq $fontInitialCSS }}
-<html lang="{{ .Site.Language.Locale }}" data-palette="{{ $paletteName }}" data-sidebar="{{ $sidebarPosition }}" data-font="{{ $fontBody }}" data-font-heading="{{ $fontHeading }}" data-font-code="{{ $fontCode }}" data-fold-label="{{ i18n "foldDefault" | default "Click to expand" }}">
+<html lang="{{ .Site.Language.Locale }}" data-palette="{{ $paletteName }}" data-sidebar="{{ $sidebarPosition }}" data-font="{{ $fontBody }}" data-font-heading="{{ $fontHeading }}" data-font-code="{{ $fontCode }}">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=Edge">

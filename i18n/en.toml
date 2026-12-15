@@ -150,9 +150,6 @@ other = "No posts yet."
 [pagination]
 other = "Pagination"
 
-[foldDefault]
-other = "Click to expand"
-
 [primaryNav]
 other = "Primary navigation"
 

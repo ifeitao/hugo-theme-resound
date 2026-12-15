@@ -4,9 +4,9 @@
   <article>
   <hr>
 
-  <div id="search">
-    <input type="text" id="search-input" maxlength="50" onkeyup="site_search()" placeholder="Search in articles..." autocomplete="off" autofocus>
-    <span id="search-icon">
+  <div id="search" data-index="{{ "index.json" | relLangURL }}">
+    <input type="search" id="search-input" maxlength="80" placeholder="{{ i18n "searchPlaceholder" }}" autocomplete="off" autofocus aria-label="{{ i18n "searchPlaceholder" }}">
+    <span id="search-icon" aria-hidden="true">
       <svg class="icon" viewBox="0 0 32 32"> 
       <path class="path1" d="M31.008 27.231l-7.58-6.447c-0.784-0.705-1.622-1.029-2.299-0.998 1.789-2.096 2.87-4.815 2.87-7.787 0-6.627-5.373-12-12-12s-12 5.373-12 12 5.373 12 12 12c2.972 0 5.691-1.081 7.787-2.87-0.031 0.677 0.293 1.515 0.998 2.299l6.447 7.58c1.104 1.226 2.907 1.33 4.007 0.23s0.997-2.903-0.23-4.007zM12 20c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8z"></path>
       </svg>
@@ -15,87 +15,187 @@
 
   <hr>
 
-  <div id="search-results">Loading database... (If too slow, please use <a href="javascript:window.open('https://www.google.com/search?q='+document.getElementById('search-input').value+' site:{{ .Site.BaseURL | replaceRE "^https?://" "" }}')">Google</a> instead.)<br></div>
+  <div id="search-results" aria-live="polite">
+    <p>{{ i18n "searchLoading" }}</p>
+  </div>
   </article>
 </div>
 
 <script>
+(function () {
+  'use strict';
 
-var data = new Array;
-var xmlhttp = new XMLHttpRequest();
-var data_length = 0;
+  var input = document.getElementById('search-input');
+  var results = document.getElementById('search-results');
+  var searchBox = document.getElementById('search');
+  if (!input || !results || !searchBox) return;
 
-if (window.location.search.length) {
-    document.getElementById('search-input').value = decodeURIComponent(window.location.search.split('=')[1]);
-}
+  var indexUrl = searchBox.getAttribute('data-index');
+  var data = null;
+  var timer = null;
 
-function site_search() {
-  
-  var query = document.getElementById('search-input').value.replace(/\|/g,' ').replace(/^\s*/g,'').replace(/\s*$/g,'').replace(/\s+/g,'|').split('/').join('\\/');
+  var labels = {
+    hint: {{ i18n "searchHint" | jsonify | safeJS }},
+    results: {{ i18n "searchResults" | jsonify | safeJS }},
+    total: {{ i18n "searchTotal" | jsonify | safeJS }},
+    empty: {{ i18n "searchEmpty" | jsonify | safeJS }},
+    failed: {{ i18n "searchFailed" | jsonify | safeJS }},
+    google: {{ i18n "searchGoogle" | jsonify | safeJS }}
+  };
 
-  if (data_length) {
+  var initial = new URLSearchParams(window.location.search).get('q');
+  if (initial) input.value = initial;
 
-    if (query) { 
-
-      document.getElementById('search-results').innerHTML='<h2>Results:</h2><div id="results-preview" style="word-break:break-all;"></div><hr><p>Searching...<span id="search-percent">0</span>% (If too slow, please use <a href="javascript:window.open(\'https://www.google.com/search?q=\'+document.getElementById(\'search-input\').value+\' site:{{ .Site.BaseURL | replaceRE "^https?://" "" }}\')">Google</a> instead.)</p>';
-    
-      var exec_time = Date.now();
-      var total = 0;
-      var query_i = eval('/' + query + '/i');
-      var query_g = eval('/' + query + '/ig');
-    
-      for (i = 0; i < data_length; i++) {
-
-        document.getElementById('search-percent').innerHTML = Math.round((i+1)/data_length*100);
-
-        if ( data[i].title.match(query_i) || data[i].category.match(query_i) || data[i].tag.match(query_i) || data[i].content.match(query_i) ) {
-
-            total = total + 1;
-            index = data[i].content.search(query_i);
-            if (index === -1) { index = 0; }
-            content_length = data[i].content.length;
-            content_slice = data[i].content.slice(index, Math.min(index + 100, content_length));
-            content_pattern = content_slice.match(query_g);
-
-            if (content_pattern) {
-              var uni_pattern = {};
-              for (j = 0; j < content_pattern.length; j++) {
-                if (!uni_pattern[content_pattern[j]]) {
-                  uni_pattern[content_pattern[j]] = 1;
-                  content_slice = content_slice.split(content_pattern[j]).join('<em>'+content_pattern[j]+'</em>');
-                }
-              }
-            }
-
-            var p = document.createElement('div');
-            p.innerHTML = total + '. <span class="post-date">' + data[i].date +'</span> - '
-            p.innerHTML += '<a href="'+ data[i].url +'">'+ data[i].title +'</a>'
-            p.innerHTML += '<blockquote>' + content_slice + '...</blockquote>';
-            document.getElementById('results-preview').appendChild(p);
-          }
-      }
-      document.getElementById('search-results').innerHTML += '<p>Total: '+ total +' (' + (Date.now()-exec_time)/1000 + ' seconds)</p>';
-    }
-  }  
-}
-
-xmlhttp.onreadystatechange = function() {
-  if (xmlhttp.readyState === XMLHttpRequest.DONE ) {
-    if (xmlhttp.status === 200 || window.location.protocol === "file:") {
-        document.getElementById('search-results').innerHTML += '<p>Success.</p>';
-        data = eval(xmlhttp.responseText);
-        data_length = data.length;
-        if (document.getElementById('search-input').value) {
-          site_search();
-        }
-    } else {
-        document.getElementById('search-results').innerHTML += '<p>Failed. Please reload this page.</p>';
-    }
+  function escapeRegExp(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   }
-}
 
-xmlhttp.open('GET', '{{ "index.json" | relURL }}', true);
-xmlhttp.send();
+  function makeMessage(text) {
+    var p = document.createElement('p');
+    p.textContent = text;
+    return p;
+  }
 
+  function makeGoogleLink() {
+    var a = document.createElement('a');
+    var q = input.value.trim();
+    var site = window.location.host;
+    a.href = 'https://www.google.com/search?q=' + encodeURIComponent((q ? q + ' ' : '') + 'site:' + site);
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = labels.google;
+    return a;
+  }
+
+  function appendHighlighted(parent, text, regex) {
+    if (!regex) {
+      parent.appendChild(document.createTextNode(text));
+      return;
+    }
+    var last = 0;
+    var match;
+    regex.lastIndex = 0;
+    while ((match = regex.exec(text)) !== null) {
+      if (match[0].length === 0) { regex.lastIndex++; continue; }
+      if (match.index > last) {
+        parent.appendChild(document.createTextNode(text.slice(last, match.index)));
+      }
+      var em = document.createElement('em');
+      em.textContent = match[0];
+      parent.appendChild(em);
+      last = match.index + match[0].length;
+    }
+    if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+  }
+
+  function makeSnippet(content, regex) {
+    var index = -1;
+    var probe = new RegExp(regex.source, 'i');
+    var found = probe.exec(content);
+    if (found) index = found.index;
+    var start = index > 40 ? index - 40 : 0;
+    var end = start + 160;
+    return (start > 0 ? '…' : '') + content.slice(start, end) + (end < content.length ? '…' : '');
+  }
+
+  function render() {
+    if (!data) return;
+    var query = input.value.trim();
+    results.textContent = '';
+
+    if (!query) {
+      results.appendChild(makeMessage(labels.hint));
+      var googleHint = makeMessage('');
+      googleHint.appendChild(makeGoogleLink());
+      results.appendChild(googleHint);
+      return;
+    }
+
+    var terms = query.split(/\s+/).filter(Boolean);
+    var escaped = terms.map(escapeRegExp);
+    var matchers = escaped.map(function (t) { return new RegExp(t, 'i'); });
+    var highlighter = new RegExp(escaped.join('|'), 'gi');
+    var started = Date.now();
+    var found = 0;
+
+    var preview = document.createElement('div');
+    preview.id = 'results-preview';
+    preview.style.wordBreak = 'break-word';
+
+    for (var i = 0; i < data.length; i++) {
+      var item = data[i];
+      var haystack = [item.title || '', item.category || '', item.tag || '', item.content || ''].join(' ');
+      var ok = true;
+      for (var t = 0; t < matchers.length; t++) {
+        if (!matchers[t].test(haystack)) { ok = false; break; }
+      }
+      if (!ok) continue;
+
+      found++;
+      var row = document.createElement('div');
+      row.appendChild(document.createTextNode(found + '. '));
+
+      var date = document.createElement('span');
+      date.className = 'post-date';
+      date.textContent = item.date || '';
+      row.appendChild(date);
+      row.appendChild(document.createTextNode(' - '));
+
+      var link = document.createElement('a');
+      link.href = item.url || '#';
+      link.textContent = item.title || '';
+      row.appendChild(link);
+
+      var quote = document.createElement('blockquote');
+      appendHighlighted(quote, makeSnippet(item.content || '', highlighter), highlighter);
+      row.appendChild(quote);
+      preview.appendChild(row);
+    }
+
+    var heading = document.createElement('h2');
+    heading.textContent = labels.results;
+    results.appendChild(heading);
+    if (found) results.appendChild(preview);
+    else results.appendChild(makeMessage(labels.empty));
+
+    var elapsed = ((Date.now() - started) / 1000).toFixed(2);
+    var status = document.createElement('p');
+    status.textContent = labels.total.replace('{count}', found).replace('{time}', elapsed) + ' · ';
+    status.appendChild(makeGoogleLink());
+    results.appendChild(status);
+  }
+
+  function showError() {
+    results.textContent = '';
+    results.appendChild(makeMessage(labels.failed));
+  }
+
+  function load() {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', indexUrl, true);
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== XMLHttpRequest.DONE) return;
+      if (xhr.status === 200 || (xhr.status === 0 && window.location.protocol === 'file:')) {
+        try {
+          var parsed = JSON.parse(xhr.responseText);
+          data = Array.isArray(parsed) ? parsed : [];
+          render();
+        } catch (e) {
+          showError();
+        }
+      } else {
+        showError();
+      }
+    };
+    xhr.send();
+  }
+
+  input.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(render, 150);
+  });
+
+  load();
+})();
 </script>
 {{ end }}

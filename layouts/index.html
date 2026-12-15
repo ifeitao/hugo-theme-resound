@@ -11,11 +11,11 @@
   </ul>
   <h1>{{ i18n "moreArticles" }}</h1>
     <ul id="show">
-        <li><a href="{{ "featured/" | relURL }}">{{ i18n "featured" }}</a></li>
-        <li><a href="{{ "archive/" | relURL }}">{{ i18n "archive" }}</a></li>
-        <li><a href="{{ "categories/" | relURL }}">{{ i18n "categories" }}</a></li>
-        <li><a href="{{ "tags/" | relURL }}">{{ i18n "tags" }}</a></li>
-        <li><a href="{{ "search/" | relURL }}">{{ i18n "search" }}</a></li>
+        <li><a href="{{ "featured/" | relLangURL }}">{{ i18n "featured" }}</a></li>
+        <li><a href="{{ "archive/" | relLangURL }}">{{ i18n "archive" }}</a></li>
+        <li><a href="{{ "categories/" | relLangURL }}">{{ i18n "categories" }}</a></li>
+        <li><a href="{{ "tags/" | relLangURL }}">{{ i18n "tags" }}</a></li>
+        <li><a href="{{ "search/" | relLangURL }}">{{ i18n "search" }}</a></li>
     </ul>
 </div>
 {{ end }}

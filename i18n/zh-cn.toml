@@ -85,3 +85,27 @@ other = "暂无图片，请在正文中使用 Markdown 图片语法（本地相�
 
 [revisionHistory]
 other = "版本"
+
+[searchPlaceholder]
+other = "搜索文章..."
+
+[searchLoading]
+other = "正在加载搜索索引..."
+
+[searchHint]
+other = "输入关键词开始搜索。"
+
+[searchResults]
+other = "搜索结果"
+
+[searchTotal]
+other = "共 {count} 条（{time} 秒）"
+
+[searchEmpty]
+other = "没有找到相关文章。"
+
+[searchFailed]
+other = "搜索索引加载失败，请刷新页面重试。"
+
+[searchGoogle]
+other = "用 Google 搜索本站"

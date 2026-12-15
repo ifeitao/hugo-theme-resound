@@ -8,8 +8,8 @@
     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>
-        {{- if eq .Title "Home" -}}
-            {{ .Site.Title }} - {{ .Site.Params.slogan }}
+        {{- if or .IsHome (eq .Title .Site.Title) -}}
+            {{ .Site.Title }}
         {{- else -}}
             {{ .Title }} - {{ .Site.Title }}
         {{- end -}}
@@ -30,12 +30,17 @@
     <link rel="stylesheet" href="{{ $css.Permalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous" data-palette="{{ . }}"{{ if ne . $paletteName }} media="not all"{{ end }}>
     {{ end }}
     <script>
-    /* Apply the palette the reader picked last time before the body paints. */
+    /* Apply the palette the reader picked last time before the body paints.
+       A saved name that no longer exists (renamed/removed palette) must not
+       switch every stylesheet off: ignore it and fall back to the site default. */
     (function(){try{var s=localStorage.getItem('resound-palette');if(!s)return;
       /* 'secevo' 是 moss 的旧名，老读者存的值要认 */
       if(s==='secevo')s='moss';
       var l=document.querySelectorAll('link[data-palette]');
-      for(var i=0;i<l.length;i++){l[i].media=(l[i].getAttribute('data-palette')===s?'all':'not all');}
+      var ok=false,i;
+      for(i=0;i<l.length;i++){if(l[i].getAttribute('data-palette')===s){ok=true;break;}}
+      if(!ok){localStorage.removeItem('resound-palette');return;}
+      for(i=0;i<l.length;i++){l[i].media=(l[i].getAttribute('data-palette')===s?'all':'not all');}
       document.documentElement.setAttribute('data-palette',s);}catch(e){}})();
     </script>
     {{ $syntax := resources.Get "css/_syntax.scss" | css.Sass | resources.Minify | resources.Fingerprint }}
@@ -70,7 +75,7 @@
     <div class="wrap {{ if .Params.toc }}has-toc{{ end }}">
 
         <div class="masthead">
-            <a href="{{ .Site.BaseURL }}" title="{{ .Site.Title }}-{{ .Site.Params.slogan }}">
+            <a href="{{ .Site.Home.RelPermalink }}" title="{{ .Site.Title }}-{{ .Site.Params.slogan }}">
                 <img class="masthead-logo" src="{{ .Site.Params.logo | relURL }}" alt="{{ .Site.Title }}" loading="lazy"/>
             </a>
             <p>{{ .Site.Title }}</p>

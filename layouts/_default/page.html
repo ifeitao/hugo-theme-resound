@@ -5,13 +5,13 @@
     <div class="post-addition" style="margin-bottom: 1rem;">
     {{ with .Params.categories }}
     {{ range . }}
-    <a href="{{ "categories/" | relURL }}#{{ . | urlize }}" class="post-tag">@{{ . }}</a>
+    <a href="{{ "categories/" | relLangURL }}#{{ . | urlize }}" class="post-tag">@{{ . }}</a>
     {{ end }}
     {{ end }}
 
     {{ with .Params.tags }}
     {{ range . }}
-    <a href="{{ "tags/" | relURL }}#{{ . | urlize }}" class="post-tag">#{{ . }}</a>
+    <a href="{{ "tags/" | relLangURL }}#{{ . | urlize }}" class="post-tag">#{{ . }}</a>
     {{ end }}
     {{ end }}
     </div>

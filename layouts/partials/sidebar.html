@@ -8,13 +8,14 @@
   <nav class="sidebar-nav">
     {{ $currentPage := . }}
     
-    <a class="sidebar-nav-item {{ if eq $currentPage.RelPermalink "/" }}active{{ end }}" href="{{ .Site.BaseURL }}">
+    <a class="sidebar-nav-item {{ if $currentPage.IsHome }}active{{ end }}" href="{{ .Site.Home.RelPermalink }}">
         {{ .Site.Params.nav.name }}
     </a>
 
     {{ range .Site.Params.nav.items }}
-      <a class="sidebar-nav-item {{ if eq $currentPage.RelPermalink .url }}active{{ end }}" href="{{ .url | relURL }}">
-          {{ .name }}
+      {{- $isExternal := or (strings.HasPrefix .url "http://") (strings.HasPrefix .url "https://") -}}
+      <a class="sidebar-nav-item {{ if and (not $isExternal) (eq $currentPage.RelPermalink .url) }}active{{ end }}" href="{{ if $isExternal }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>
+          {{ .name }}{{ if $isExternal }} <span aria-hidden="true" style="opacity: 0.7; font-size: 0.85em;">↗</span>{{ end }}
       </a>
     {{ end }}
 
@@ -62,7 +63,8 @@
     {{ end }}
     
     <!-- RSS Feed -->
-    <a class="sidebar-nav-item" href="{{ .Site.BaseURL }}index.xml" target="_blank">
+    {{ with .Site.Home.OutputFormats.Get "rss" }}
+    <a class="sidebar-nav-item" href="{{ .RelPermalink }}" target="_blank" rel="noopener">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 5px;">
         <path d="M4 11a9 9 0 0 1 9 9"></path>
         <path d="M4 4a16 16 0 0 1 16 16"></path>
@@ -70,6 +72,7 @@
       </svg>
       {{ i18n "rss" }}
     </a>
+    {{ end }}
     
     <!-- Language picker: every site language, falling back to that language's home
          when the current page has no translation. -->

@@ -85,3 +85,27 @@ other = "画像がありません。本文に Markdown の画像（ローカル�
 
 [revisionHistory]
 other = "バージョン"
+
+[searchPlaceholder]
+other = "記事を検索..."
+
+[searchLoading]
+other = "検索インデックスを読み込み中..."
+
+[searchHint]
+other = "キーワードを入力して検索を開始してください。"
+
+[searchResults]
+other = "検索結果"
+
+[searchTotal]
+other = "{count} 件（{time} 秒）"
+
+[searchEmpty]
+other = "該当する記事が見つかりませんでした。"
+
+[searchFailed]
+other = "検索インデックスの読み込みに失敗しました。ページを再読み込みしてください。"
+
+[searchGoogle]
+other = "Google でこのサイトを検索"

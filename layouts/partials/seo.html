@@ -1,6 +1,6 @@
 {{- /* SEO meta tags and structured data */ -}}
 {{- $isHome := .IsHome -}}
-{{- $title := cond (eq .Title "Home") (printf "%s - %s" .Site.Title (.Site.Params.slogan | default "")) (printf "%s - %s" .Title .Site.Title) -}}
+{{- $title := cond (or $isHome (eq .Title .Site.Title)) .Site.Title (printf "%s - %s" .Title .Site.Title) -}}
 
 {{- /* Description: prefer params.description -> .Description -> summary */ -}}
 {{- $desc := or .Params.description .Description -}}
@@ -19,18 +19,21 @@
 {{- /* Canonical */ -}}
 <link rel="canonical" href="{{ .Permalink }}">
 
-{{- /* hreflang alternates including self + x-default */ -}}
-{{- $alts := slice . -}}
-{{- with .AllTranslations -}}
-  {{- $alts = $alts | append . -}}
-{{- end -}}
+{{- /* hreflang alternates: .AllTranslations already includes the current page.
+       x-default points at the default content language translation. */ -}}
+{{- $alts := .AllTranslations -}}
+{{- if not $alts }}{{ $alts = slice . }}{{ end -}}
+{{- $defaultLang := (hugo.Sites.Default).Language.Lang -}}
+{{- $defaultURL := "" -}}
 {{- range $alts -}}
+  {{- if eq .Site.Language.Lang $defaultLang }}{{ $defaultURL = .Permalink }}{{ end -}}
 <link rel="alternate" hreflang="{{ .Site.Language.Lang }}" href="{{ .Permalink }}">
 {{- end -}}
-<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+{{- if not $defaultURL }}{{ $defaultURL = .Permalink }}{{ end -}}
+<link rel="alternate" hreflang="x-default" href="{{ $defaultURL }}">
 
 {{- /* Open Graph & Twitter */ -}}
-{{- $type := cond (or .IsHome .IsSection) "website" "article" -}}
+{{- $type := cond .IsPage "article" "website" -}}
 {{- $image := .Params.featuredImage | default .Params.image | default .Site.Params.og_image | default "/logo.png" -}}
 {{- $image = $image | absURL -}}
 <meta property="og:title" content="{{ $title }}">
@@ -52,22 +55,24 @@
 <meta name="robots" content="noindex, nofollow">
 {{- end -}}
 
-{{- /* JSON-LD */ -}}
+{{- /* JSON-LD: WebSite on the home page, Article for blog posts, WebPage for
+       everything else (about, lists, taxonomies, search). */ -}}
 {{- $orgLogo := "/logo.png" | absURL -}}
+{{- $author := .Site.Params.author | default .Site.Title -}}
 {{- if $isHome -}}
   {{- $website := dict
       "@context" "https://schema.org"
       "@type" "WebSite"
       "name" .Site.Title
-      "url" .Site.BaseURL
+      "url" .Site.Home.Permalink
       "potentialAction" (dict
         "@type" "SearchAction"
-        "target" (printf "%ssearch/?q={search_term_string}" .Site.BaseURL)
+        "target" (printf "%ssearch/?q={search_term_string}" .Site.Home.Permalink)
         "query-input" "required name=search_term_string"
       )
     -}}
   <script type="application/ld+json">{{ $website | jsonify | safeJS }}</script>
-{{- else -}}
+{{- else if and .IsPage (eq .Section "posts") -}}
   {{- $article := dict
       "@context" "https://schema.org"
       "@type" "Article"
@@ -75,10 +80,22 @@
       "description" ($desc | default "")
       "datePublished" (.PublishDate | default .Date | time.Format "2006-01-02T15:04:05Z07:00")
       "dateModified" (.Lastmod | time.Format "2006-01-02T15:04:05Z07:00")
-      "author" (dict "@type" "Person" "name" (.Site.Params.author | default .Site.Title))
+      "inLanguage" .Site.Language.Locale
+      "author" (dict "@type" "Person" "name" $author)
       "publisher" (dict "@type" "Organization" "name" .Site.Title "logo" (dict "@type" "ImageObject" "url" $orgLogo))
       "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
       "image" (slice $image)
     -}}
   <script type="application/ld+json">{{ $article | jsonify | safeJS }}</script>
+{{- else -}}
+  {{- $webpage := dict
+      "@context" "https://schema.org"
+      "@type" "WebPage"
+      "name" .Title
+      "url" .Permalink
+      "description" ($desc | default "")
+      "inLanguage" .Site.Language.Locale
+      "isPartOf" (dict "@type" "WebSite" "name" .Site.Title "url" .Site.Home.Permalink)
+    -}}
+  <script type="application/ld+json">{{ $webpage | jsonify | safeJS }}</script>
 {{- end -}}

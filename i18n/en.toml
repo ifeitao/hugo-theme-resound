@@ -85,3 +85,27 @@ other = "No images. Insert Markdown images in the body (local or external) to bu
 
 [revisionHistory]
 other = "Version"
+
+[searchPlaceholder]
+other = "Search articles..."
+
+[searchLoading]
+other = "Loading search index..."
+
+[searchHint]
+other = "Type a keyword to start searching."
+
+[searchResults]
+other = "Results"
+
+[searchTotal]
+other = "{count} result(s) in {time} s"
+
+[searchEmpty]
+other = "No matching articles found."
+
+[searchFailed]
+other = "Failed to load the search index. Please reload the page."
+
+[searchGoogle]
+other = "Search this site on Google"

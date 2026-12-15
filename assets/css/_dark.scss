@@ -104,7 +104,9 @@
   .expiration-warning { color: $dark-text-color; }
   .expiration-warning strong { color: $dark-primary-color; }
 
-  // Admonitions
+  // Admonitions: the base rule pins text to the light palette's colour, so
+  // it has to be restated here or callouts become dark-on-dark.
+  .warning, .note, .info, .tip { color: $dark-text-color; }
   .warning { background-color: #2a1e1e; }
   .note { background-color: #2a211b; }
   .info { background-color: #1e1e2a; }

@@ -1,4 +1,5 @@
 // Components
+@use "variables" as *;
 
 // Code
 code, pre {
@@ -553,11 +554,11 @@ a.sidebar-nav-item:focus {
   background-color: rgba(255,255,255,.2);
 }
 
-.select ~ .filter-section {
+.tags-expo-section.is-filtered .filter-section {
   display: none;
 }
 
-.select ~ .result {
+.tags-expo-section.is-filtered .filter-section.result {
   display: block;
 }
 

@@ -9,7 +9,7 @@
 
 一个优雅、功能丰富的 Hugo 博客主题，支持幻灯片、归档、搜索等多种功能。
 
-[![Hugo](https://img.shields.io/badge/Hugo-%5E0.100.0-ff4088?style=flat-square&logo=hugo)](https://gohugo.io/)
+[![Hugo](https://img.shields.io/badge/Hugo-%5E0.156.0-ff4088?style=flat-square&logo=hugo)](https://gohugo.io/)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Demo](https://img.shields.io/badge/Demo-Live-success?style=flat-square)](https://hugo-theme-resound.netlify.app/)
 
@@ -60,7 +60,7 @@
 
 ### 前置要求
 
-- Hugo >= 0.100.0 ([安装指南](https://gohugo.io/installation/))
+- Hugo >= 0.156.0（[安装指南](https://gohugo.io/installation/)）与 [Dart Sass](https://sass-lang.com/dart-sass/)
 - Git (可选)
 
 ### 1. 创建 Hugo 站点
@@ -448,17 +448,18 @@ graph TD
 
 ### 主题配色
 
-主题内置三套配色，每套都自带日间与夜间两版：
+主题内置四套配色，每套都自带日间与夜间两版：
 
 | palette | 日间 | 夜间 |
 |---|---|---|
 | `resound`（默认） | 砖红标题，白底 | 砖红强调，`#121212` 底 |
+| `inkandcoin` | 普鲁士蓝 `#1C3B57`，棉纸白 `#F6F3EC` 底 | 雾蓝 `#9BB6CC` 强调，松烟墨 `#1A1B1E` 底 |
 | `moss` | 苔绿 `#1F4D3A`，宣纸白 `#F5F2EA` 底 | 苔绿 `#A9C7B4` 强调，墨黑 `#1E1E1C` 底 |
 | `eink` | 墨黑字，纯白底，墨线分隔 | 反相：白字黑底 |
 
 ```toml
 [params]
-  palette = 'moss'   # resound / moss / eink，缺省为 resound
+  palette = 'moss'   # resound / inkandcoin / moss / eink，缺省为 resound
 ```
 
 `eink` 面向单色屏（墨水屏、电子纸），照 Obsidian Minimal 的 e-ink 配色做的：全站没有色相，
@@ -471,8 +472,8 @@ graph TD
 所有调色板都会编成各自的 CSS 一起发出（未生效的那几份挂在 `media="not all"` 上），
 侧边栏的「配色」下拉框就地换一份，选择记在 localStorage，下次打开还是它。
 `palette` 只是首次访问的默认值。再加一套配色，只需在 `_theme-colors.scss` 里写好日夜两半，
-再把名字加进 `layouts/partials/palette-names.html` 的列表，下拉框会自动多一项。想改到配色表以外，改 `assets/css/_theme-colors.scss`
-里的调色板，或在自定义 CSS 里覆盖变量。
+再把名字、显示名和浏览器 chrome 颜色加进 `layouts/partials/palettes.html`，下拉框会自动多一项。
+想改到配色表以外，改 `assets/css/_theme-colors.scss` 里的调色板，或在自定义 CSS 里覆盖变量。
 
 代码高亮的颜色也来自主题（`_syntax.scss` 管日间，`_dark.scss` 里的 Monokai 管夜间），
 所以站点配置里要写 `[markup.highlight] noClasses = false`。否则 Hugo 会把颜色写成行内样式，

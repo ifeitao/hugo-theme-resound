@@ -1,26 +1,17 @@
-// Fonts
-@import "fonts";
-
-// Base variables and mixins
-@import "variables";
-
-// Base styles
-@import "base";
+// Base styles (pulls in variables/tokens via its own @use)
+@use "base";
 
 // Layout components
-@import "layout";
+@use "layout";
 
 // Components
-@import "components";
-
-// Utilities
-@import "utilities";
+@use "components";
 
 // Syntax highlighting
-@import "syntax";
+@use "syntax";
 
 // Dark mode (must be last to override)
-@import "dark";
+@use "dark";
 
 // E-ink refinements, for the monochrome palette only
-@import "eink";
+@use "eink";

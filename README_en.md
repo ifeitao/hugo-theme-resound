@@ -8,7 +8,7 @@
 
 An elegant and feature-rich Hugo blog theme with support for slides, archives, search, and more.
 
-[![Hugo](https://img.shields.io/badge/Hugo-%5E0.100.0-ff4088?style=flat-square&logo=hugo)](https://gohugo.io/)
+[![Hugo](https://img.shields.io/badge/Hugo-%5E0.156.0-ff4088?style=flat-square&logo=hugo)](https://gohugo.io/)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Demo](https://img.shields.io/badge/Demo-Live-success?style=flat-square)](https://hugo-theme-resound.netlify.app/)
 
@@ -39,7 +39,7 @@ An elegant and feature-rich Hugo blog theme with support for slides, archives, s
 
 ### Prerequisites
 
-- Hugo >= 0.100.0 ([Installation Guide](https://gohugo.io/installation/))
+- Hugo >= 0.156.0 ([Installation Guide](https://gohugo.io/installation/)) and [Dart Sass](https://sass-lang.com/dart-sass/)
 - Git (optional)
 
 ### 1. Create a Hugo Site
@@ -430,17 +430,18 @@ You can override styling via `.video-embed` in custom CSS.
 
 ### Theme Palette
 
-The theme ships three palettes, each with a light and a dark half:
+The theme ships four palettes, each with a light and a dark half:
 
 | palette | Light | Dark |
 |---|---|---|
 | `resound` (default) | brick-red headings on white | brick-red accents on `#121212` |
+| `inkandcoin` | Prussian blue `#1C3B57` on cotton paper `#F6F3EC` | mist blue `#9BB6CC` accents on pine-soot ink `#1A1B1E` |
 | `moss` | moss green `#1F4D3A` on paper `#F5F2EA` | moss `#A9C7B4` accents on ink `#1E1E1C` |
 | `eink` | ink on paper, hairlines between | inverted: paper on ink |
 
 ```toml
 [params]
-  palette = 'moss'   # resound, moss or eink; defaults to resound
+  palette = 'moss'   # resound, inkandcoin, moss or eink; defaults to resound
 ```
 
 `eink` is for monochrome panels, after Obsidian Minimal's e-ink scheme: no hue anywhere,
@@ -456,8 +457,9 @@ sidebar overrides it.
 Every palette is compiled into its own stylesheet and shipped together (the inactive
 ones sit behind `media="not all"`), so the palette dropdown in the sidebar swaps them in
 place and remembers the choice in localStorage. `palette` is only the default for a
-first visit. To add one, define its light/dark halves in `_theme-colors.scss` and append
-the name to the list in `layouts/partials/palette-names.html` — the dropdown follows. To go beyond the shipped palettes, edit the maps in
+first visit. To add one, define its light/dark halves in `_theme-colors.scss` and add its
+name, label and browser chrome colours to `layouts/partials/palettes.html` — the
+dropdown follows. To go beyond the shipped palettes, edit the maps in
 `assets/css/_theme-colors.scss` or override the variables in custom CSS.
 
 Code colours come from the theme too (`_syntax.scss` by day, the Monokai block in

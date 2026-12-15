@@ -1,6 +1,7 @@
 // Variables
-// Colours live in _theme-colors.scss (palette maps); this file keeps the rest.
-@import "theme-colors";
+// Colours live in _theme-colors.scss (palette maps); this file re-exports them
+// and keeps the layout/typography variables.
+@forward "theme-colors";
 
 $font-family-base: "LXGW WenKai", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
 $font-family-heading: "LXGW WenKai", "Noto Sans CJK SC", "Source Han Sans SC", Helvetica, Arial, sans-serif;

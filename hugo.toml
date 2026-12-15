@@ -35,8 +35,8 @@ enableEmoji = true
   # Default content settings
   recent_post = 10
   
-  # Palette: 'resound' (brick red on white) or 'moss' (moss green on paper).
-  # Each ships a light and a dark half; see README.
+  # Palette: 'resound', 'inkandcoin', 'moss' or 'eink'. Each ships a light
+  # and a dark half; see README.
   palette = 'resound'
 
   # Font configuration

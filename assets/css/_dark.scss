@@ -1,4 +1,5 @@
 // Dark mode support: system preference and manual override via [data-theme]
+@use "variables" as *;
 
 // Helper mixin to apply dark colors
 @mixin dark-palette() {

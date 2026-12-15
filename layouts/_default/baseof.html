@@ -1,5 +1,11 @@
 <!DOCTYPE html>
-{{ $paletteNames := partial "palette-names.html" . }}
+{{ $paletteList := partial "palettes.html" . }}
+{{ $paletteNames := slice }}
+{{ $paletteChrome := dict }}
+{{ range $paletteList }}
+  {{ $paletteNames = $paletteNames | append .name }}
+  {{ $paletteChrome = merge $paletteChrome (dict .name (dict "light" .light "dark" .dark)) }}
+{{ end }}
 {{ $paletteName := .Site.Params.palette | default "resound" }}
 {{ if not (in $paletteNames $paletteName) }}{{ $paletteName = "resound" }}{{ end }}
 <html lang="{{ .Site.Language.Locale }}" data-palette="{{ $paletteName }}">
@@ -18,13 +24,13 @@
          The switcher in the sidebar flips that media value, so no rebuild is needed to recolour. -->
     {{/* Per-site colour overrides. Not documented on purpose: a palette is the public way
          to recolour the theme, these six variables are only an escape hatch. */}}
-    {{ $overrides := "" }}
-    {{ with .Site.Params.theme_color }}{{ $overrides = printf "%s$primary-color: %s;\n" $overrides . }}{{ end }}
-    {{ with .Site.Params.secondary_color }}{{ $overrides = printf "%s$secondary-color: %s;\n" $overrides . }}{{ end }}
-    {{ with .Site.Params.link_color }}{{ $overrides = printf "%s$link-color: %s;\n" $overrides . }}{{ end }}
-    {{ with .Site.Params.theme_color_dark }}{{ $overrides = printf "%s$dark-primary-color: %s;\n" $overrides . }}{{ end }}
-    {{ with .Site.Params.secondary_color_dark }}{{ $overrides = printf "%s$dark-secondary-color: %s;\n" $overrides . }}{{ end }}
-    {{ with .Site.Params.link_color_dark }}{{ $overrides = printf "%s$dark-link-color: %s;\n" $overrides . }}{{ end }}
+    {{ $overrides := dict }}
+    {{ with .Site.Params.theme_color }}{{ $overrides = merge $overrides (dict "primary-color" .) }}{{ end }}
+    {{ with .Site.Params.secondary_color }}{{ $overrides = merge $overrides (dict "secondary-color" .) }}{{ end }}
+    {{ with .Site.Params.link_color }}{{ $overrides = merge $overrides (dict "link-color" .) }}{{ end }}
+    {{ with .Site.Params.theme_color_dark }}{{ $overrides = merge $overrides (dict "dark-primary-color" .) }}{{ end }}
+    {{ with .Site.Params.secondary_color_dark }}{{ $overrides = merge $overrides (dict "dark-secondary-color" .) }}{{ end }}
+    {{ with .Site.Params.link_color_dark }}{{ $overrides = merge $overrides (dict "dark-link-color" .) }}{{ end }}
     {{ range $paletteNames }}
     {{ $css := partial "palette-css.html" (dict "name" . "overrides" $overrides) }}
     <link rel="stylesheet" href="{{ $css.Permalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous" data-palette="{{ . }}"{{ if ne . $paletteName }} media="not all"{{ end }}>
@@ -56,11 +62,10 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="shortcut icon" href="/favicon.ico">
     <link rel="manifest" href="/site.webmanifest">
-    {{ $chromeColors := dict "resound" (dict "light" "#b82d23" "dark" "#121212") "inkandcoin" (dict "light" "#f6f3ec" "dark" "#1a1b1e") "moss" (dict "light" "#f5f2ea" "dark" "#1e1e1c") "eink" (dict "light" "#ffffff" "dark" "#000000") }}
-    {{ $chrome := or (index $chromeColors $paletteName) (index $chromeColors "resound") }}
+    {{ $chrome := or (index $paletteChrome $paletteName) (index $paletteChrome "resound") }}
     <meta name="theme-color" id="theme-color-light" content="{{ .Site.Params.theme_color | default $chrome.light }}" media="(prefers-color-scheme: light)">
     <meta name="theme-color" id="theme-color-dark" content="{{ .Site.Params.theme_color_dark | default $chrome.dark }}" media="(prefers-color-scheme: dark)">
-    <script type="application/json" id="palette-chrome">{{ $chromeColors | jsonify | safeJS }}</script>
+    <script type="application/json" id="palette-chrome">{{ $paletteChrome | jsonify | safeJS }}</script>
     {{ partial "seo.html" . }}
     <!-- RSS Feed -->
     {{ with .OutputFormats.Get "rss" -}}

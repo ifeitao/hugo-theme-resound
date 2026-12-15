@@ -1,0 +1,14 @@
+{{/*
+  Single registry for the palettes the theme ships. Each entry has:
+    name  — map key in assets/css/_theme-colors.scss
+    label — shown in the sidebar palette dropdown
+    light / dark — browser chrome colour (theme-color meta) for each mode
+
+  Add a palette here after defining its light/dark halves in _theme-colors.scss.
+*/}}
+{{- return (slice
+  (dict "name" "resound" "label" "Resound" "light" "#b82d23" "dark" "#121212")
+  (dict "name" "inkandcoin" "label" "Ink & Coin" "light" "#f6f3ec" "dark" "#1a1b1e")
+  (dict "name" "moss" "label" "Moss" "light" "#f5f2ea" "dark" "#1e1e1c")
+  (dict "name" "eink" "label" "E-ink" "light" "#ffffff" "dark" "#000000")
+) -}}

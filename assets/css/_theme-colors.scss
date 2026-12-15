@@ -187,13 +187,16 @@ $palettes: (
   ),
 );
 
+@use "sass:map";
+@use "sass:color";
+
 // Read one key out of the chosen palette; unknown names fall back to resound.
 @function _palette($mode, $key) {
-  $chosen: map-get($palettes, $palette);
+  $chosen: map.get($palettes, $palette);
   @if $chosen == null {
-    $chosen: map-get($palettes, "resound");
+    $chosen: map.get($palettes, "resound");
   }
-  @return map-get(map-get($chosen, $mode), $key);
+  @return map.get(map.get($chosen, $mode), $key);
 }
 
 // Light half
@@ -235,7 +238,7 @@ $dark-tag-background: _palette(dark, tag-bg) !default;
 $dark-selection-background: _palette(dark, selection) !default;
 
 // Derived tones, kept for the rules that need a lighter/darker step.
-$primary-color-light: lighten($primary-color, 10%) !default;
-$primary-color-dark: darken($primary-color, 10%) !default;
-$secondary-color-light: lighten($secondary-color, 10%) !default;
-$secondary-color-dark: darken($secondary-color, 10%) !default;
+$primary-color-light: color.adjust($primary-color, $lightness: 10%) !default;
+$primary-color-dark: color.adjust($primary-color, $lightness: -10%) !default;
+$secondary-color-light: color.adjust($secondary-color, $lightness: 10%) !default;
+$secondary-color-dark: color.adjust($secondary-color, $lightness: -10%) !default;

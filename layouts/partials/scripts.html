@@ -173,4 +173,60 @@
       f[i].parentNode.removeChild(f[i]);
     }
 })();
+
+(function(){ // archive / taxonomy filter
+  var container = document.querySelector('.tags-expo-section');
+  if (!container) return;
+  var links = container.querySelectorAll('a.post-tag');
+  if (!links.length) return;
+
+  function sectionFor(link) {
+    var href = link.getAttribute('href') || '';
+    if (href.charAt(0) !== '#') return null;
+    var id = href.slice(1);
+    try { id = decodeURIComponent(id); } catch (e) { /* noop */ }
+    return document.getElementById(id);
+  }
+
+  function clearFilter() {
+    container.classList.remove('is-filtered');
+    for (var i = 0; i < links.length; i++) {
+      links[i].classList.remove('select');
+      var section = sectionFor(links[i]);
+      if (section) section.classList.remove('result');
+    }
+  }
+
+  function applyFilter(link) {
+    var section = sectionFor(link);
+    if (!section) return;
+    clearFilter();
+    link.classList.add('select');
+    section.classList.add('result');
+    container.classList.add('is-filtered');
+  }
+
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function (event) {
+      event.preventDefault();
+      if (this.classList.contains('select')) {
+        clearFilter();
+        try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) { /* noop */ }
+      } else {
+        applyFilter(this);
+        try { history.replaceState(null, '', this.getAttribute('href')); } catch (e) { /* noop */ }
+      }
+    });
+  }
+
+  if (window.location.hash) {
+    var hash = window.location.hash;
+    var decoded = hash;
+    try { decoded = decodeURIComponent(hash); } catch (e) { /* noop */ }
+    for (var j = 0; j < links.length; j++) {
+      var href = links[j].getAttribute('href');
+      if (href === hash || href === decoded) { applyFilter(links[j]); break; }
+    }
+  }
+})();
 </script>

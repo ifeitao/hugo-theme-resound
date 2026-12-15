@@ -1,0 +1,13 @@
+{{- /* Localized month name for a time value: partial "month-name.html" $date */ -}}
+{{- $date := . -}}
+{{- $lang := site.Language.Lang -}}
+{{- $months := dict
+  "en" (slice "January" "February" "March" "April" "May" "June" "July" "August" "September" "October" "November" "December")
+  "zh-cn" (slice "1月" "2月" "3月" "4月" "5月" "6月" "7月" "8月" "9月" "10月" "11月" "12月")
+  "ja" (slice "1月" "2月" "3月" "4月" "5月" "6月" "7月" "8月" "9月" "10月" "11月" "12月")
+-}}
+{{- $month := $date.Format "January" -}}
+{{- with index $months $lang -}}
+  {{- $month = index . (sub (int $date.Month) 1) -}}
+{{- end -}}
+{{- return $month -}}

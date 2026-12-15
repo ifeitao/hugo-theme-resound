@@ -1,7 +1,15 @@
+{{- $full := eq .Site.Params.search_full_content true -}}
 {{- $pages := slice -}}
 {{- range .Site.RegularPages -}}
   {{- if not .Params.noSearch -}}
-    {{- $content := .Plain | replaceRE `\s+` " " | strings.TrimSpace | truncate 2000 -}}
+    {{- $content := "" -}}
+    {{- if $full -}}
+      {{- $content = .Plain | replaceRE `\s+` " " | strings.TrimSpace | truncate 2000 -}}
+    {{- else -}}
+      {{- $summary := .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 300 -}}
+      {{- $toc := .TableOfContents | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 160 -}}
+      {{- $content = strings.TrimSpace (printf "%s %s" $summary $toc) -}}
+    {{- end -}}
     {{- $categories := "" -}}
     {{- with .Params.categories }}{{ $categories = delimit . "," }}{{ end -}}
     {{- $tags := "" -}}

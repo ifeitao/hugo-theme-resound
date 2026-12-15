@@ -151,3 +151,9 @@ other = "ページ送り"
 
 [foldDefault]
 other = "クリックして展開"
+
+[primaryNav]
+other = "メインナビゲーション"
+
+[series]
+other = "シリーズ"

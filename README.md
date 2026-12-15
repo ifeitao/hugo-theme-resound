@@ -4,7 +4,7 @@
 
 [English Version](README_en.md)
 
-一个优雅、功能丰富的 Hugo 博客主题：多语言、四套可切换配色（含 e-ink）、幻灯片、归档、站内搜索、画廊、Wiki 链接、文章修订历史，以及完整的 SEO / GEO 输出。
+一个优雅、功能丰富的 Hugo 博客主题：多语言、七套可切换配色（含 e-ink）、幻灯片、归档、站内搜索、画廊、Wiki 链接、文章系列、文章修订历史，以及完整的 SEO / GEO 输出。
 
 [![Hugo](https://img.shields.io/badge/Hugo-%5E0.156.0-ff4088?style=flat-square&logo=hugo)](https://gohugo.io/)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
@@ -17,17 +17,17 @@
 
 ## ✨ 特性
 
-- 🎨 **四套配色，日夜两版**：`resound`（暖陶土红）、`inkandcoin`（普鲁士蓝与棉纸）、`moss`（苔绿）、`eink`（墨水屏单色）；全部通过 CSS 自定义属性切换，无需刷新，选择保存在 localStorage
+- 🎨 **七套配色，日夜两版**：`resound`（暖陶土红）、`inkandcoin`（普鲁士蓝与棉纸）、`moss`（苔绿）、`eink`（墨水屏单色）、`ocean`（科技蓝）、`forest`（森林绿）、`violet`（紫罗兰）；全部通过 CSS 自定义属性切换，无需刷新，选择保存在 localStorage
 - 🌓 **明暗模式**：跟随系统，也可在侧边栏手动切换；首屏前应用，避免闪烁
 - 🎯 **侧边栏导航**：支持左侧或右侧，多级菜单、外链、RSS、语言切换、配色与明暗控制、友情链接、返回顶部
 - 📚 **目录 (TOC)**：Hugo 服务端生成，滚动高亮，移动端收入侧边栏 `<details>`，桌面端可隐藏
 - 📄 **列表页与分页**：section 列表页带摘要和分页；归档 / 精选按月分组；分类、标签的 terms 页与 term 页均可浏览
-- 🔍 **站内搜索**：纯前端、分语言索引、多关键词 AND 匹配、摘要高亮、输入防抖；索引正文截断以控制体积
+- 🔍 **站内搜索**：纯前端、分语言索引、多关键词 AND 匹配、摘要高亮、输入防抖；默认只索引摘要与小标题以控制体积，可选全文索引
 - 📝 **Wiki 链接**：`[[文件名]]` 跨文章链接，按语言缓存映射，代码 / HTML 标签内不会误替换
 - 🖼️ **图片处理**：正文本地栅格图自动生成 `srcset`；画廊生成 480×360 缩略图、灯箱大图限宽 1920，支持焦点陷阱与键盘操作
 - 🧮 **数学公式**：可选加载 MathJax 4
 - 📊 **Mermaid 图表**：按需加载，跟随站点明暗模式并在切换后重绘
-- 🎬 **幻灯片模式**：基于 Reveal.js，支持标题页、分节、数学公式与代码高亮
+- 🎬 **幻灯片模式**：基于 Reveal.js，支持标题页、分节、MathJax 4 数学公式，并与主站共用同一套代码高亮样式
 - 💬 **评论系统**：Giscus 集成，自动同步明暗主题
 - 📡 **RSS 订阅**：完整 RSS 2.0，包含正文与分类 / 标签
 - 📈 **Google Analytics**：支持 `disable` 与 `respectDoNotTrack`，DNT 生效时不加载脚本
@@ -35,6 +35,8 @@
 - ✨ **字体**：可选霞鹜文楷，非阻塞加载
 - 🗂️ **文章修订历史**：配合可选的 `tools/revise` 工具在版本间切换
 - 🎮 **404 页面**：中英日文案、跟随配色的恐龙小游戏
+- 📱 **移动端体验**：小屏底部导航（可关）、目录收入侧边栏、响应式布局
+- 📖 **阅读体验**：文章系列导航、文章阅读进度条、响应式图片与画廊
 - ♿ **可访问性**：键盘操作、可见焦点样式、`prefers-reduced-motion` 降级
 
 ## 🚀 快速开始
@@ -209,6 +211,7 @@ description: "文章摘要"     # 可选；用于 SEO description 与 llms.txt
 categories: ["分类1"]
 tags: ["标签1", "标签2"]
 toc: true                  # 启用目录
+series: "系列名"           # 可选；同系列多篇文章自动生成系列导航
 mathjax: true              # 启用 MathJax 4
 mermaid: true              # 启用 Mermaid（正文有 ```mermaid 代码块时会自动检测）
 featured: true             # 在 /featured/ 页面展示
@@ -245,7 +248,7 @@ RSS feed 包含文章完整内容（`<content:encoded>`）、摘要、分类与�
 - 搜索页使用 `layout: "search"`，并保持 `[outputs] home` 中包含 `JSON`。
 - 主题为每种语言生成独立的 `index.json`；搜索页只加载当前语言的索引。
 - 支持空格分隔的多关键词 AND 匹配，标题、分类、标签和正文都会参与匹配；结果高亮关键词并显示上下文片段。
-- 为控制体积，索引中的正文截断为每页 2000 字符；需要全文搜索可修改 `layouts/_default/index.json`。
+- 默认索引只包含摘要（最多 300 字符）和目录小标题（最多 160 字符），体积更小；在 `[params]` 设置 `search_full_content = true` 可切换为正文全文索引（每页最多 2000 字符）。
 - 支持 `?q=关键词` 直达搜索；搜索页自动输出 `noindex, nofollow`。
 
 ### 评论系统 (Giscus)
@@ -334,7 +337,7 @@ mathjax: true
 ---
 ```
 
-正文使用 `$E = mc^2$` 行内公式和 `$$ ... $$` 块级公式。主站加载 MathJax 4；幻灯片模板通过 Reveal 的 Math 插件使用 MathJax 3。
+正文使用 `$E = mc^2$` 行内公式和 `$$ ... $$` 块级公式。主站与幻灯片模板都直接使用 MathJax 4，幻灯片按当前幻灯片增量排版；代码高亮也统一使用主题的语法样式而不是 Reveal 的 Monokai 插件。
 
 ### Mermaid 图表
 
@@ -407,9 +410,24 @@ Mermaid 按需加载，`autoDark = true`（默认）时会跟随系统或手动 
 - `addition` 会自动显示在版权行下方，无需在配置中写 `<br>` / `</br>`；支持多行文本（`pre-line`）
 - 侧边栏展开按钮和抽屉方向会随 `sidebar_position` 自动切换
 
+### 移动端导航、文章系列与阅读进度
+
+```toml
+[params]
+  enable_mobile_nav = true    # 840px 以下显示底部导航（默认 true）
+```
+
+- 底部导航固定显示在移动端底部：首页 + 导航配置中的前 4 个站内条目；在 `[params.nav.items]` 中调整顺序即可定制，设 `enable_mobile_nav = false` 关闭。
+- 文章系列：在文章 front matter 中写 `series: "系列名"`，同系列文章按发布日期升序排列；文章页会在相关文章前显示系列列表与当前进度（如 `2 / 5`）。
+- 阅读进度：文章页顶部显示细进度条，按文章滚动位置更新，并自动尊重 `prefers-reduced-motion`。
+
+### 配置生成器
+
+打开 `tools/config-builder.html`（浏览器直接打开即可）可以可视化选择配色、侧边栏位置、移动端导航、搜索索引模式和字体开关，并复制生成的 `hugo.toml` 配置片段。
+
 ### 主题配色
 
-主题内置四套配色，每套都自带日间与夜间两版：
+主题内置七套配色，每套都自带日间与夜间两版：
 
 | palette | 日间 | 夜间 |
 |---|---|---|
@@ -417,10 +435,13 @@ Mermaid 按需加载，`autoDark = true`（默认）时会跟随系统或手动 
 | `inkandcoin` | 普鲁士蓝 `#1C3B57`，棉纸白 `#F6F3EC` 底 | 雾蓝 `#9BB6CC` 强调，松烟墨 `#1A1B1E` 底 |
 | `moss` | 苔绿 `#1F4D3A`，宣纸白 `#F5F2EA` 底 | 苔绿 `#A9C7B4` 强调，墨黑 `#1E1E1C` 底 |
 | `eink` | 墨黑字，纯白底，墨线分隔 | 反相：白字黑底 |
+| `ocean` | 科技蓝 `#1F5FA8`，`#F7FBFF` 底 | 浅蓝 `#79B8FF`，`#0D141D` 底 |
+| `forest` | 森林绿 `#2F6B4F`，`#F8FBF7` 底 | 浅绿 `#8FD3A8`，`#0E1712` 底 |
+| `violet` | 紫罗兰 `#7B3FA0`，`#FDF9FF` 底 | 浅紫 `#CFA6F5`，`#140E1B` 底 |
 
 ```toml
 [params]
-  palette = 'moss'   # resound / inkandcoin / moss / eink，缺省为 resound
+  palette = 'moss'   # resound / inkandcoin / moss / eink / ocean / forest / violet
 ```
 
 `eink` 面向单色屏：没有色相，靠 1px 墨线、字重和边框形状区分标签、代码与提示框；选中文字反相，阴影换成描边。
@@ -586,17 +607,6 @@ Copyright (c) 2024 ifeitao
 ## ❤️ 贡献
 
 欢迎提交 Issue 和 Pull Request！
-
-## 📋 TODO
-
-后续计划（按优先级）：
-
-- 统一幻灯片模板与主站的 MathJax / 代码高亮方案（等待 Reveal 插件对 MathJax 4 的支持）
-- 进一步优化搜索索引体积（摘要索引、分片或 Pagefind 方案）
-- 移动端底部导航、文章系列、阅读进度指示器
-- 更多预设配色与可视化配置辅助工具
-
-欢迎在 [Issues](https://github.com/ifeitao/hugo-theme-resound/issues) 提出建议！
 
 ## 🔗 链接
 

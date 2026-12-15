@@ -286,3 +286,32 @@
   sync();
 })();
 
+
+
+(function(){ // reading progress bar on posts
+  var bar = document.querySelector('.reading-progress-bar');
+  var article = document.querySelector('.post');
+  if (!bar || !article) return;
+  var ticking = false;
+  function update(){
+    ticking = false;
+    var scrollY = window.pageYOffset || document.documentElement.scrollTop;
+    var rect = article.getBoundingClientRect();
+    var top = rect.top + scrollY;
+    var max = article.offsetHeight - window.innerHeight;
+    var progress;
+    if (max > 0) progress = (scrollY - top) / max;
+    else progress = scrollY >= top ? 1 : 0;
+    progress = Math.max(0, Math.min(1, progress));
+    bar.style.transform = 'scaleX(' + progress + ')';
+    bar.parentNode.classList.toggle('is-visible', scrollY > top);
+  }
+  window.addEventListener('scroll', function(){
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();

@@ -4,7 +4,7 @@
 
 [中文版](README.md)
 
-An elegant, feature-rich Hugo blog theme with multilingual support, four switchable palettes (including e-ink), slides, archives, site search, galleries, wiki links, article revision history, and complete SEO / GEO output.
+An elegant, feature-rich Hugo blog theme with multilingual support, seven switchable palettes (including e-ink), slides, archives, site search, galleries, wiki links, article series, article revision history, and complete SEO / GEO output.
 
 [![Hugo](https://img.shields.io/badge/Hugo-%5E0.156.0-ff4088?style=flat-square&logo=hugo)](https://gohugo.io/)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
@@ -17,17 +17,17 @@ An elegant, feature-rich Hugo blog theme with multilingual support, four switcha
 
 ## ✨ Features
 
-- 🎨 **Four palettes, light & dark**: `resound` (warm terracotta), `inkandcoin` (Prussian blue on cotton paper), `moss` (moss green), `eink` (monochrome e-ink). All tokens are CSS custom properties, swapped without reload and remembered in localStorage
+- 🎨 **Seven palettes, light & dark**: `resound` (warm terracotta), `inkandcoin` (Prussian blue on cotton paper), `moss` (moss green), `eink` (monochrome e-ink), `ocean` (tech blue), `forest` (deep green), `violet` (violet). All tokens are CSS custom properties, swapped without reload and remembered in localStorage
 - 🌓 **Light / dark mode**: follows the system, with a manual toggle in the sidebar; applied before first paint to avoid flashing
 - 🎯 **Sidebar navigation**: left or right placement, multi-level menus, external links, RSS, language picker, palette and theme controls, friend links, back-to-top
 - 📚 **Table of contents**: server-rendered by Hugo, scroll highlighting, collapsible `<details>` in the sidebar on mobile, hide/show on desktop
 - 📄 **List pages & pagination**: section pages show excerpts and pagination; archive and featured pages group by month; category/tag term pages list their posts
-- 🔍 **Site search**: client-side, per-language index, multi-keyword AND matching, highlighted snippets, debounced input; indexed content is truncated to keep the index small
+- 🔍 **Site search**: client-side, per-language index, multi-keyword AND matching, highlighted snippets, debounced input; the index stores summaries and headings by default to stay compact, with an optional full-content mode
 - 📝 **Wiki links**: `[[filename]]` cross-references cached per language, safe inside code blocks and HTML attributes
 - 🖼️ **Image handling**: local raster images in articles get `srcset`; galleries generate 480×360 thumbnails and full images capped at 1920px, with focus trap and keyboard support in the lightbox
 - 🧮 **Math**: optional MathJax 4 loading
 - 📊 **Mermaid diagrams**: loaded on demand, follows light/dark mode and re-renders when the theme changes
-- 🎬 **Slide mode**: built on Reveal.js with title page, sections, math and syntax highlighting
+- 🎬 **Slide mode**: built on Reveal.js with title page, sections, MathJax 4 math, and the same syntax colours as the main site
 - 💬 **Comments**: Giscus integration, synced with the light/dark theme
 - 📡 **RSS**: full RSS 2.0 with content, categories and tags
 - 📈 **Google Analytics**: supports `disable` and `respectDoNotTrack`; the script is not loaded when DNT is enabled
@@ -35,6 +35,8 @@ An elegant, feature-rich Hugo blog theme with multilingual support, four switcha
 - ✨ **Fonts**: optional LXGW WenKai loaded non-blockingly
 - 🗂️ **Revision history**: version picker powered by the optional `tools/revise` tool
 - 🎮 **404 page**: localized in Chinese / English / Japanese, palette-aware dinosaur game
+- 📱 **Mobile experience**: bottom navigation on small screens (optional), TOC tucked into the sidebar, responsive layout
+- 📖 **Reading experience**: article series navigation, reading progress bar, responsive images and galleries
 - ♿ **Accessibility**: keyboard support, visible focus styles, `prefers-reduced-motion` fallback
 
 ## 🚀 Quick Start
@@ -208,6 +210,7 @@ description: "Article summary"  # optional; used for SEO description and llms.tx
 categories: ["Category1"]
 tags: ["Tag1", "Tag2"]
 toc: true                  # enable table of contents
+series: "Series Name"      # optional; series navigation for posts sharing the same value
 mathjax: true              # enable MathJax 4
 mermaid: true              # enable Mermaid (auto-detected from ```mermaid blocks)
 featured: true             # show on /featured/
@@ -244,7 +247,7 @@ Feeds include full article content (`<content:encoded>`), summaries, categories 
 - Use `layout: "search"` for the search page and keep `JSON` in `[outputs] home`.
 - The theme emits one `index.json` per language; the search page loads only the current language's index.
 - Space-separated keywords use AND matching across title, categories, tags and content; results highlight matches and show a context snippet.
-- Indexed content is truncated to 2000 characters per page to control size; edit `layouts/_default/index.json` if you need deeper content.
+- By default the index stores the summary (up to 300 characters) and table-of-contents headings (up to 160 characters) for a much smaller file; set `search_full_content = true` under `[params]` to index body text (up to 2000 characters per page).
 - `?q=keyword` deep links work; the search page automatically outputs `noindex, nofollow`.
 
 ### Comment System (Giscus)
@@ -333,7 +336,7 @@ mathjax: true
 ---
 ```
 
-Use `$E = mc^2$` inline and `$$ ... $$` for display formulas. The main site loads MathJax 4; the slide template uses MathJax 3 through Reveal's Math plugin.
+Use `$E = mc^2$` inline and `$$ ... $$` for display formulas. Both the main site and slide template load MathJax 4 directly, with incremental typesetting on slide changes; slide code highlighting uses the theme syntax stylesheet instead of Reveal's Monokai plugin.
 
 ### Mermaid Charts
 
@@ -406,9 +409,24 @@ Both shortcodes output a responsive 16:9 container with lazy loading; override `
 - `addition` is rendered on its own line below the copyright automatically — no `<br>` / `</br>` in config; multi-line text is supported (`pre-line`)
 - The drawer direction and toggle button follow `sidebar_position`
 
+### Mobile Navigation, Article Series & Reading Progress
+
+```toml
+[params]
+  enable_mobile_nav = true    # bottom navigation below 840px (default true)
+```
+
+- The bottom bar shows Home plus the first four internal items from `[params.nav.items]`; reorder the nav items to customise it, or set `enable_mobile_nav = false`.
+- Article series: add `series: "Series Name"` to a post's front matter; posts sharing the value are listed by publish date ascending, with the current position (e.g. `2 / 5`) shown above related posts.
+- Reading progress: posts show a thin progress bar at the top that follows the article scroll position and respects `prefers-reduced-motion`.
+
+### Configuration Builder
+
+Open `tools/config-builder.html` in a browser to visually pick a palette, sidebar position, mobile navigation, search index mode and font switch, then copy the generated `hugo.toml` snippet.
+
 ### Theme Palette
 
-The theme ships four palettes, each with a light and a dark half:
+The theme ships seven palettes, each with a light and a dark half:
 
 | palette | Light | Dark |
 |---|---|---|
@@ -416,10 +434,13 @@ The theme ships four palettes, each with a light and a dark half:
 | `inkandcoin` | Prussian blue `#1C3B57` on cotton paper `#F6F3EC` | mist blue `#9BB6CC` accents on pine-soot ink `#1A1B1E` |
 | `moss` | moss green `#1F4D3A` on paper `#F5F2EA` | moss `#A9C7B4` accents on ink `#1E1E1C` |
 | `eink` | ink on paper, hairlines between | inverted: paper on ink |
+| `ocean` | tech blue `#1F5FA8` on `#F7FBFF` | light blue `#79B8FF` on `#0D141D` |
+| `forest` | deep green `#2F6B4F` on `#F8FBF7` | light green `#8FD3A8` on `#0E1712` |
+| `violet` | violet `#7B3FA0` on `#FDF9FF` | light violet `#CFA6F5` on `#140E1B` |
 
 ```toml
 [params]
-  palette = 'moss'   # resound, inkandcoin, moss or eink; defaults to resound
+  palette = 'moss'   # resound, inkandcoin, moss, eink, ocean, forest or violet
 ```
 
 `eink` is for monochrome panels: no hue, using 1px ink rules, weight and border shapes for tags, code and callouts; selection is inverted and shadows become borders.
@@ -585,17 +606,6 @@ The theme also works on Vercel, Cloudflare Pages or self-hosted setups; make sur
 ## ❤️ Contribution
 
 Issues and Pull Requests are welcome!
-
-## 📋 TODO
-
-Planned next steps:
-
-- Unify slide template MathJax / syntax highlighting with the main site (waiting for Reveal's MathJax 4 support)
-- Further shrink the search index (summary index, sharding or Pagefind)
-- Mobile bottom navigation, article series, reading progress indicator
-- More preset palettes and configuration helper tooling
-
-Feel free to suggest more ideas in [Issues](https://github.com/ifeitao/hugo-theme-resound/issues)!
 
 ## 🔗 Links
 

@@ -3,12 +3,15 @@
 
 // Colour palettes — every colour the theme paints comes from here.
 //
-// Four palettes ship with the theme, each with a light and a dark half:
+// Seven palettes ship with the theme, each with a light and a dark half:
 //
 //   resound     warm terracotta red on warm paper — the theme's original look
 //   inkandcoin  Prussian ink & brass on cotton paper — the house palette of inkandcoin.com
 //   moss        moss green on paper — the old secevo look
 //   eink        ink on paper, no colour at all — for monochrome displays
+//   ocean       tech blue on cool paper
+//   forest      deep green on pale paper
+//   violet      violet on lavender paper
 //
 // Every palette is emitted as CSS custom properties scoped by
 // html[data-palette="<name>"], with dark variants for both the system
@@ -187,6 +190,126 @@ $palettes: (
       code-inline: #ffffff,
       tag-bg: transparent,
       selection: #ffffff,
+    ),
+  ),
+  ocean: (
+    light: (
+      primary: #1f5fa8,
+      secondary: #143f73,
+      link: #1f5fa8,
+      on-primary: #f7fbff,
+      text: #1c2a3a,
+      muted: #5f7187,
+      strong: #102033,
+      quote: #465a70,
+      bg: #f7fbff,
+      panel: #edf4fb,
+      border: #d9e6f3,
+      border-strong: #c6d8ea,
+      code-bg: #eef5fc,
+      code-inline-bg: #e3eef9,
+      code-inline: #1f5fa8,
+      tag-bg: #e2eefb,
+      selection: #b9d9ff,
+    ),
+    dark: (
+      primary: #79b8ff,
+      secondary: #cfe4ff,
+      link: #79b8ff,
+      on-primary: #0b1a2b,
+      text: #dce7f5,
+      muted: #93a7bd,
+      strong: #ffffff,
+      quote: #b9cbdf,
+      bg: #0d141d,
+      panel: #131e2b,
+      border: #223246,
+      border-strong: #2f435a,
+      code-bg: #101923,
+      code-inline-bg: #172434,
+      code-inline: #9ecbff,
+      tag-bg: rgba(121, 184, 255, 0.16),
+      selection: #1f3a5c,
+    ),
+  ),
+  forest: (
+    light: (
+      primary: #2f6b4f,
+      secondary: #1d4735,
+      link: #2f6b4f,
+      on-primary: #f7fbf7,
+      text: #22312a,
+      muted: #5f7568,
+      strong: #14231b,
+      quote: #4b6153,
+      bg: #f8fbf7,
+      panel: #eef5ec,
+      border: #d9e6d6,
+      border-strong: #c5d8c1,
+      code-bg: #f0f6ee,
+      code-inline-bg: #e6f0e3,
+      code-inline: #2f6b4f,
+      tag-bg: #e0efe1,
+      selection: #bfe3c7,
+    ),
+    dark: (
+      primary: #8fd3a8,
+      secondary: #d4f2dc,
+      link: #8fd3a8,
+      on-primary: #0d2016,
+      text: #dceadf,
+      muted: #9cb5a5,
+      strong: #ffffff,
+      quote: #bcd3c3,
+      bg: #0e1712,
+      panel: #152219,
+      border: #26392b,
+      border-strong: #354d3b,
+      code-bg: #111b14,
+      code-inline-bg: #18271d,
+      code-inline: #a9e5bd,
+      tag-bg: rgba(143, 211, 168, 0.16),
+      selection: #244a33,
+    ),
+  ),
+  "violet": (
+    light: (
+      primary: #7b3fa0,
+      secondary: #55276f,
+      link: #7b3fa0,
+      on-primary: #fdf8ff,
+      text: #2f2438,
+      muted: #74627f,
+      strong: #1e1427,
+      quote: #5e4c6a,
+      bg: #fdf9ff,
+      panel: #f6effb,
+      border: #e9ddf1,
+      border-strong: #dacbe5,
+      code-bg: #f8f1fc,
+      code-inline-bg: #f1e6f8,
+      code-inline: #7b3fa0,
+      tag-bg: #f0e3f9,
+      selection: #e3c7f7,
+    ),
+    dark: (
+      primary: #cfa6f5,
+      secondary: #eedfff,
+      link: #cfa6f5,
+      on-primary: #1f102b,
+      text: #e9dff2,
+      muted: #b3a2c2,
+      strong: #ffffff,
+      quote: #d2c1e0,
+      bg: #140e1b,
+      panel: #1d1526,
+      border: #322640,
+      border-strong: #463556,
+      code-bg: #180f20,
+      code-inline-bg: #23182e,
+      code-inline: #d7b6f7,
+      tag-bg: rgba(207, 166, 245, 0.16),
+      selection: #4b2d63,
     ),
   ),
 );

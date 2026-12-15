@@ -151,3 +151,9 @@ other = "分页导航"
 
 [foldDefault]
 other = "点击展开"
+
+[primaryNav]
+other = "主导航"
+
+[series]
+other = "系列文章"

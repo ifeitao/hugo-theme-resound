@@ -1,0 +1,27 @@
+{{- with .Params.series -}}
+{{- $series := . -}}
+{{- $pages := (where $.Site.RegularPages "Params.series" $series).ByDate -}}
+{{- if gt (len $pages) 1 -}}
+{{- $idx := 0 -}}
+{{- $total := len $pages -}}
+{{- range $i, $p := $pages -}}
+  {{- if eq $p.RelPermalink $.RelPermalink -}}{{- $idx = add $i 1 -}}{{- end -}}
+{{- end -}}
+<nav class="post-series" aria-label="{{ i18n "series" | default "Series" }}: {{ $series }}">
+  <div class="post-series-header">
+    <span class="post-series-label">{{ i18n "series" | default "Series" }}</span>
+    <strong class="post-series-name">{{ $series }}</strong>
+    {{- if gt $idx 0 }}
+    <span class="post-series-progress">{{ $idx }} / {{ $total }}</span>
+    {{- end }}
+  </div>
+  <ol class="post-series-list">
+    {{- range $i, $p := $pages }}
+    <li class="post-series-item{{ if eq $p.RelPermalink $.RelPermalink }} is-current{{ end }}">
+      <a href="{{ $p.RelPermalink }}"{{ if eq $p.RelPermalink $.RelPermalink }} aria-current="page"{{ end }}>{{ $p.Title }}</a>
+    </li>
+    {{- end }}
+  </ol>
+</nav>
+{{- end -}}
+{{- end -}}

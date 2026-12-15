@@ -151,3 +151,9 @@ other = "Pagination"
 
 [foldDefault]
 other = "Click Here"
+
+[primaryNav]
+other = "Primary navigation"
+
+[series]
+other = "Series"

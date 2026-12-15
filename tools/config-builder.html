@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resound 主题配置生成器</title>
+<style>
+  :root { color-scheme: light dark; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", sans-serif; }
+  body { margin: 0; padding: 24px; max-width: 980px; margin-inline: auto; line-height: 1.5; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { opacity: .7; margin: 0 0 20px; font-size: 14px; }
+  .layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  fieldset { border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: 10px; padding: 14px; margin: 0 0 16px; }
+  legend { padding: 0 6px; font-weight: 600; }
+  label { display: block; font-size: 13px; margin: 10px 0 4px; }
+  input[type=text], select, textarea { width: 100%; box-sizing: border-box; padding: 7px 9px; border-radius: 6px; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); background: transparent; color: inherit; font: inherit; }
+  .row { display: flex; gap: 10px; }
+  .row > div { flex: 1; }
+  .check { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; }
+  .palette-preview { display: flex; gap: 6px; margin-top: 8px; }
+  .palette-preview span { width: 34px; height: 22px; border-radius: 4px; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+  pre { margin: 0; padding: 14px; border-radius: 10px; background: #111; color: #eee; overflow: auto; font-size: 13px; line-height: 1.45; min-height: 260px; }
+  button { margin-top: 12px; padding: 8px 14px; border-radius: 6px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); background: transparent; color: inherit; cursor: pointer; font: inherit; }
+  button:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+  #status { font-size: 13px; margin-left: 10px; opacity: .75; }
+  .hint { font-size: 12px; opacity: .65; margin-top: 5px; }
+</style>
+</head>
+<body>
+<h1>Resound 主题配置生成器</h1>
+<p class="sub">选择配色与常用选项，复制生成的 TOML 到站点 <code>hugo.toml</code> 即可。所有字段对应主题当前支持的参数。</p>
+
+<div class="layout">
+  <div>
+    <fieldset>
+      <legend>站点信息</legend>
+      <label for="baseURL">baseURL</label>
+      <input type="text" id="baseURL" value="https://example.com/" list="baseURLs">
+      <datalist id="baseURLs"><option value="https://example.com/"></option></datalist>
+      <label for="locale">locale</label>
+      <input type="text" id="locale" value="zh-CN">
+      <label for="title">站点标题</label>
+      <input type="text" id="title" value="我的博客">
+      <label for="author">作者</label>
+      <input type="text" id="author" value="Your Name">
+      <label for="slogan">slogan</label>
+      <input type="text" id="slogan" value="记录生活，分享知识">
+      <label for="description">description（首页描述 / SEO / llms.txt）</label>
+      <textarea id="description" rows="2">一句话介绍你的站点</textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>外观与功能</legend>
+      <label for="palette">配色</label>
+      <select id="palette"></select>
+      <div class="palette-preview" id="preview"></div>
+      <div class="row">
+        <div>
+          <label for="sidebar">侧边栏位置</label>
+          <select id="sidebar">
+            <option value="right">right（默认）</option>
+            <option value="left">left</option>
+          </select>
+        </div>
+        <div>
+          <label for="lxgw">霞鹜文楷</label>
+          <select id="lxgw">
+            <option value="true">启用（CDN）</option>
+            <option value="false">禁用</option>
+          </select>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="mobileNav" checked> 移动端底部导航</label>
+      <label class="check"><input type="checkbox" id="robots" checked> 生成 robots.txt / llms.txt</label>
+      <label class="check"><input type="checkbox" id="fullSearch"> 搜索索引包含正文（默认只索引摘要与小标题）</label>
+    </fieldset>
+  </div>
+
+  <div>
+    <fieldset>
+      <legend>生成的配置片段</legend>
+      <pre><code id="output"></code></pre>
+      <button type="button" id="copy">复制配置</button>
+      <span id="status"></span>
+    </fieldset>
+    <fieldset>
+      <legend>说明</legend>
+      <p class="hint">主题自带的 <code>themes/resound/hugo.toml</code> 已提供全部默认值（分页、outputs、taxonomies、Mermaid 等）；生成的片段可以合并进站点配置。更多参数见主题 README。</p>
+    </fieldset>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var palettes = {
+    resound:  { label: 'Resound（暖陶土红）', light: ['#fffdf9', '#c0462f', '#9c3524'], dark: ['#17110f', '#ff9b7a', '#ffd0bd'] },
+    inkandcoin: { label: 'Ink & Coin（普鲁士蓝）', light: ['#f6f3ec', '#1c3b57', '#1a1b1e'], dark: ['#1a1b1e', '#9bb6cc', '#f6f3ec'] },
+    moss:     { label: 'Moss（苔绿）', light: ['#f5f2ea', '#1f4d3a', '#1e1e1c'], dark: ['#1e1e1c', '#a9c7b4', '#f5f2ea'] },
+    eink:     { label: 'E-ink（墨水屏）', light: ['#ffffff', '#000000', '#555555'], dark: ['#000000', '#ffffff', '#b3b3b3'] },
+    ocean:    { label: 'Ocean（科技蓝）', light: ['#f7fbff', '#1f5fa8', '#143f73'], dark: ['#0d141d', '#79b8ff', '#cfe4ff'] },
+    forest:   { label: 'Forest（森林绿）', light: ['#f8fbf7', '#2f6b4f', '#1d4735'], dark: ['#0e1712', '#8fd3a8', '#d4f2dc'] },
+    violet:   { label: 'Violet（紫罗兰）', light: ['#fdf9ff', '#7b3fa0', '#55276f'], dark: ['#140e1b', '#cfa6f5', '#eedfff'] }
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var select = $('palette');
+  Object.keys(palettes).forEach(function (name) {
+    var opt = document.createElement('option');
+    opt.value = name;
+    opt.textContent = palettes[name].label;
+    if (name === 'resound') opt.selected = true;
+    select.appendChild(opt);
+  });
+
+  function updatePreview() {
+    var p = palettes[select.value];
+    var box = $('preview');
+    box.textContent = '';
+    p.light.concat(p.dark).forEach(function (color) {
+      var sw = document.createElement('span');
+      sw.style.background = color;
+      sw.title = color;
+      box.appendChild(sw);
+    });
+  }
+
+  function tomlString(value) {
+    return "'" + String(value).replace(/'/g, "\\'") + "'";
+  }
+
+  function render() {
+    var lines = [];
+    lines.push('baseURL = ' + tomlString($('baseURL').value.trim() || 'https://example.com/'));
+    lines.push('locale = ' + tomlString($('locale').value.trim() || 'zh-CN'));
+    lines.push('title = ' + tomlString($('title').value.trim() || 'My Blog'));
+    lines.push("theme = 'resound'");
+    if ($('robots').checked) lines.push('enableRobotsTXT = true');
+    lines.push('');
+    lines.push('[outputs]');
+    if ($('robots').checked) {
+      lines.push("  home = ['HTML', 'RSS', 'JSON', 'LLMS', 'LLMSFull']");
+    } else {
+      lines.push("  home = ['HTML', 'RSS', 'JSON']");
+    }
+    lines.push("  section = ['HTML', 'RSS']");
+    lines.push('');
+    lines.push('[markup.highlight]');
+    lines.push('  noClasses = false');
+    lines.push("  style = 'github'");
+    lines.push('');
+    lines.push('[params]');
+    lines.push('  slogan = ' + tomlString($('slogan').value.trim()));
+    lines.push('  description = ' + tomlString($('description').value.trim()));
+    lines.push('  author = ' + tomlString($('author').value.trim() || 'Your Name'));
+    lines.push("  logo = '/logo.png'");
+    lines.push('  palette = ' + tomlString(select.value));
+    lines.push('  sidebar_position = ' + tomlString($('sidebar').value));
+    lines.push('  enable_mobile_nav = ' + $('mobileNav').checked);
+    lines.push('  enable_lxgw_wenkai = ' + ($('lxgw').value === 'true'));
+    if ($('fullSearch').checked) lines.push('  search_full_content = true');
+    lines.push('');
+    lines.push('  [params.nav]');
+    lines.push("    name = '首页'");
+    lines.push("    url = '/'");
+    [['归档', '/archive/'], ['分类', '/categories/'], ['标签', '/tags/'], ['搜索', '/search/'], ['关于', '/about/']].forEach(function (item) {
+      lines.push('    [[params.nav.items]]');
+      lines.push('      name = ' + tomlString(item[0]));
+      lines.push('      url = ' + tomlString(item[1]));
+    });
+    $('output').textContent = lines.join('\n') + '\n';
+  }
+
+  select.addEventListener('change', function () { updatePreview(); render(); });
+  ['baseURL', 'locale', 'title', 'author', 'slogan', 'description'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+  });
+  ['sidebar', 'lxgw', 'mobileNav', 'robots', 'fullSearch'].forEach(function (id) {
+    $(id).addEventListener('change', render);
+  });
+  $('copy').addEventListener('click', function () {
+    var text = $('output').textContent;
+    var status = $('status');
+    function done(ok) { status.textContent = ok ? '已复制' : '复制失败，请手动选择'; setTimeout(function () { status.textContent = ''; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+  });
+
+  updatePreview();
+  render();
+})();
+</script>
+</body>
+</html>

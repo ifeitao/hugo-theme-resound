@@ -33,7 +33,7 @@ enableRobotsTXT = true
   slogan = 'Make Your Content Resound - 让你的内容产生回响'
   author = 'Resound Theme'
   logo = '/logo.png'
-  # 'resound'（默认）、'inkandcoin'、'moss' 或 'eink'，各自带日夜两套
+  # 'resound'（默认）、'inkandcoin'、'moss'、'eink'、'ocean'、'forest' 或 'violet'
   palette = 'resound'
   # 侧边栏位置：'right'（默认）或 'left'
   sidebar_position = 'right'

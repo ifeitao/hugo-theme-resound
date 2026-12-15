@@ -52,12 +52,16 @@ enableEmoji = true
   # Default content settings
   recent_post = 10
   
-  # Palette: 'resound', 'inkandcoin', 'moss' or 'eink'. Each ships a light
-  # and a dark half; see README.
+  # Palette: 'resound', 'inkandcoin', 'moss', 'eink', 'ocean', 'forest' or
+  # 'violet'. Each ships a light and a dark half; see README.
   palette = 'resound'
 
   # Sidebar placement: 'right' (default) or 'left'.
   sidebar_position = 'right'
+
+  # Mobile bottom navigation (shown under 840px) and search index mode
+  enable_mobile_nav = true
+  search_full_content = false
 
   # Font configuration
   enable_lxgw_wenkai = true

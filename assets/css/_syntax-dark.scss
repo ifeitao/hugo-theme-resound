@@ -1,0 +1,121 @@
+// Monokai-style syntax colours shared by the main stylesheet (dark mode)
+// and the dark-theme slide stylesheet.
+@mixin dark-syntax() {
+  .highlight { color: #f8f8f2; background-color: #2d2d2d; }
+  .highlight .c,
+  .highlight .cd,
+  .highlight .cm,
+  .highlight .c1,
+  .highlight .cs {
+    color: #75715e;
+    font-style: italic;
+  }
+  .highlight .cp {
+    color: #75715e;
+    font-weight: bold;
+  }
+  .highlight .err {
+    color: #960050;
+    background-color: #1e0010;
+  }
+  .highlight .gi {
+    color: #ffffff;
+    background-color: #324932;
+  }
+  .highlight .gd {
+    color: #ffffff;
+    background-color: #493131;
+  }
+  .highlight .ge {
+    color: #f8f8f2;
+    font-style: italic;
+  }
+  .highlight .gr,
+  .highlight .gt {
+    color: #ff5c57;
+  }
+  .highlight .gh {
+    color: #999999;
+  }
+  .highlight .go {
+    color: #888888;
+  }
+  .highlight .gp {
+    color: #555555;
+  }
+  .highlight .gs {
+    font-weight: bold;
+  }
+  .highlight .gu {
+    color: #aaaaaa;
+  }
+  .highlight .k,
+  .highlight .kv,
+  .highlight .kc,
+  .highlight .kd,
+  .highlight .kp,
+  .highlight .kr,
+  .highlight .kt {
+    color: #66d9ef;
+    font-weight: bold;
+  }
+  .highlight .kn,
+  .highlight .ow,
+  .highlight .o {
+    color: #f92672;
+    font-weight: bold;
+  }
+  .highlight .m,
+  .highlight .mb,
+  .highlight .mx,
+  .highlight .mf,
+  .highlight .mh,
+  .highlight .mi,
+  .highlight .il,
+  .highlight .mo {
+    color: #ae81ff;
+  }
+  .highlight .se,
+  .highlight .sb,
+  .highlight .sc,
+  .highlight .sd,
+  .highlight .s2,
+  .highlight .sh,
+  .highlight .si,
+  .highlight .sx,
+  .highlight .sr,
+  .highlight .s1,
+  .highlight .ss,
+  .highlight .s {
+    color: #e6db74;
+  }
+  .highlight .na,
+  .highlight .nc,
+  .highlight .nd,
+  .highlight .ne,
+  .highlight .nf {
+    color: #a6e22e;
+    font-weight: bold;
+  }
+  .highlight .no {
+    color: #66d9ef;
+  }
+  .highlight .bp,
+  .highlight .nb,
+  .highlight .ni,
+  .highlight .nn,
+  .highlight .vc,
+  .highlight .vg,
+  .highlight .vi,
+  .highlight .nv,
+  .highlight .w {
+    color: #f8f8f2;
+  }
+  .highlight .nl {
+    color: #f8f8f2;
+    font-weight: bold;
+  }
+  .highlight .nt {
+    color: #f92672;
+  }
+}

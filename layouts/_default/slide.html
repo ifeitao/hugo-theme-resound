@@ -5,14 +5,19 @@
     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ .Title }} - {{ .Site.Title }}</title>
-    
+
     <!-- Reveal.js CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/theme/{{ .Params.theme | default "black" }}.css">
-    
-    <!-- Theme used for syntax highlighted code -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/monokai.css">
-    
+    {{- $slideTheme := .Params.theme | default "black" }}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/theme/{{ $slideTheme }}.css">
+
+    <!-- Same syntax colours as the main site (light or dark slide themes) -->
+    {{- $darkThemes := slice "black" "league" "night" "moon" "dracula" "blood" }}
+    {{- $syntaxPath := "css/_syntax.scss" }}
+    {{- if in $darkThemes $slideTheme }}{{ $syntaxPath = "css/slide-syntax-dark.scss" }}{{ end }}
+    {{- $syntax := resources.Get $syntaxPath | css.Sass | resources.Minify | resources.Fingerprint }}
+    <link rel="stylesheet" href="{{ $syntax.Permalink }}" integrity="{{ $syntax.Data.Integrity }}" crossorigin="anonymous">
+
     <style>
         .reveal .slides {
             text-align: left;
@@ -20,7 +25,36 @@
         .reveal h1, .reveal h2, .reveal h3 {
             text-align: center;
         }
+        .reveal pre {
+            width: 100%;
+            box-shadow: none;
+        }
+        .reveal pre code {
+            max-height: 500px;
+        }
     </style>
+
+    {{ if .Params.mathjax }}
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                packages: {'[+]': ['ams']},
+                tags: 'ams'
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/ams']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    {{ end }}
 </head>
 <body>
     <div class="reveal">
@@ -29,7 +63,7 @@
             {{ $content = replace $content "<p>..</p>" "</section><section>" }}
             {{ $content = replace $content "<p>...</p>" "</section></section><section><section>" }}
             {{ $content = replace $content "<p>…</p>" "</section></section><section><section>" }}
-            
+
             <section><section>
             {{ if .Params.titlepage }}
                 <h1>{{ .Title }}</h1>
@@ -41,46 +75,42 @@
                 {{ end }}
             </section><section>
             {{ end }}
-            
+
             {{ $content | safeHTML }}
-            
+
             </section></section>
         </div>
     </div>
 
-    <!-- Reveal.js Scripts -->
+    <!-- Reveal.js Scripts (code highlighting is done by Hugo/theme CSS) -->
     <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/notes/notes.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/markdown/markdown.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/highlight.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/zoom/zoom.js"></script>
-    
-    {{ if .Params.mathjax }}
-    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/math/math.js"></script>
-    {{ end }}
 
     <script>
-        // More info about initialization & config:
-        // - https://revealjs.com/initialization/
-        // - https://revealjs.com/config/
         Reveal.initialize({
             hash: true,
             transition: '{{ .Params.transition | default "slide" }}',
-            {{ if .Params.mathjax }}
-            math: {
-                mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js',
-                config: 'TeX-AMS_HTML-full',
-            },
-            {{ end }}
-            // Learn about plugins: https://revealjs.com/plugins/
-            plugins: [ 
-                RevealMarkdown, 
-                RevealHighlight, 
+            plugins: [
+                RevealMarkdown,
                 RevealNotes,
                 RevealZoom
-                {{ if .Params.mathjax }}, RevealMath.MathJax3{{ end }}
             ]
         });
+        {{ if .Params.mathjax }}
+        (function () {
+            function typeset(slide) {
+                if (window.MathJax && MathJax.typesetPromise) {
+                    var nodes = slide ? [slide] : undefined;
+                    MathJax.typesetPromise(nodes).catch(function () { /* noop */ });
+                }
+            }
+            Reveal.on('ready', function () { typeset(); });
+            Reveal.on('slidechanged', function (event) { typeset(event.currentSlide); });
+            window.addEventListener('load', function () { typeset(); });
+        })();
+        {{ end }}
     </script>
 </body>
 </html>

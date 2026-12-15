@@ -1,0 +1,37 @@
+{{- $page := . -}}
+{{- $navItems := slice -}}
+{{- range .Site.Params.nav.items -}}
+  {{- if lt (len $navItems) 4 -}}
+    {{- $url := printf "%v" .url -}}
+    {{- if not (or (hasPrefix $url "http://") (hasPrefix $url "https://")) -}}
+      {{- $navItems = $navItems | append . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<nav class="mobile-nav" aria-label="{{ i18n "primaryNav" | default "Primary navigation" }}">
+  <a class="mobile-nav-item{{ if $page.IsHome }} active{{ end }}" href="{{ .Site.Home.RelPermalink }}"{{ if $page.IsHome }} aria-current="page"{{ end }}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+    <span>{{ i18n "home" | default (.Site.Params.nav.name | default "Home") }}</span>
+  </a>
+  {{- range $navItems }}
+  {{- $url := printf "%v" .url -}}
+  {{- $lower := lower $url -}}
+  {{- $active := eq $page.RelPermalink $url -}}
+  <a class="mobile-nav-item{{ if $active }} active{{ end }}" href="{{ $url | relURL }}"{{ if $active }} aria-current="page"{{ end }}>
+    {{- if in $lower "archive" }}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8"/><path d="M9 12h6"/></svg>
+    {{- else if in $lower "categor" }}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>
+    {{- else if in $lower "tag" }}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.2"/></svg>
+    {{- else if in $lower "search" }}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    {{- else if in $lower "about" }}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+    {{- else }}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>
+    {{- end }}
+    <span>{{ .name }}</span>
+  </a>
+  {{- end }}
+</nav>

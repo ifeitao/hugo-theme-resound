@@ -1239,3 +1239,180 @@ div#footnote-popup {
   color: $on-primary-color !important;
   text-decoration: none;
 }
+
+
+// Mobile bottom navigation
+.mobile-nav {
+  display: none;
+}
+
+@media (max-width: 839px) {
+  .mobile-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 8;
+    display: flex;
+    background-color: $panel-background;
+    border-top: 1px solid $border-color;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  .mobile-nav-item {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 8px 4px 7px;
+    color: $light-text-color;
+    font-size: 12px;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-nav-item svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+  }
+
+  .mobile-nav-item span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-nav-item.active {
+    color: $primary-color;
+    font-weight: 600;
+  }
+
+  .mobile-nav-item:hover,
+  .mobile-nav-item:focus {
+    color: $primary-color;
+    text-decoration: none;
+  }
+
+  .has-mobile-nav .wrap {
+    padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+// Reading progress indicator
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.reading-progress.is-visible {
+  opacity: 1;
+}
+
+.reading-progress-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: $primary-color;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.1s linear;
+}
+
+// Article series navigation
+.post-series {
+  margin: 30px 0;
+  padding: 16px 20px;
+  background-color: $panel-background;
+  border: 1px solid $border-color;
+  border-left: 4px solid $primary-color;
+  border-radius: 6px;
+}
+
+.post-series-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.post-series-label {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: $light-text-color;
+}
+
+.post-series-name {
+  color: $text-color;
+}
+
+.post-series-progress {
+  margin-left: auto;
+  font-size: 13px;
+  color: $light-text-color;
+}
+
+.post-series-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: series;
+}
+
+.post-series-item {
+  border-top: 1px dashed $border-color;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.post-series-item:first-child {
+  border-top: 0;
+}
+
+.post-series-item a {
+  display: flex;
+  gap: 8px;
+  padding: 8px 0;
+  color: $text-color;
+  text-decoration: none;
+}
+
+.post-series-item a::before {
+  counter-increment: series;
+  content: counter(series, decimal-leading-zero);
+  flex: none;
+  padding-top: 2px;
+  font-size: 13px;
+  color: $light-text-color;
+}
+
+.post-series-item.is-current a {
+  color: $primary-color;
+  font-weight: 600;
+}
+
+.post-series-item.is-current a::before {
+  color: $primary-color;
+}
+
+.post-series-item a:hover {
+  color: $link-color;
+  text-decoration: underline;
+}

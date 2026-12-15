@@ -37,6 +37,25 @@
   white-space: pre-line;
 }
 
+.sidebar-theme-credit {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  opacity: 0.78;
+}
+
+.sidebar-theme-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sidebar-theme-credit a:hover,
+.sidebar-theme-credit a:focus {
+  color: #ffffff;
+  opacity: 1;
+}
+
 .sidebar-nav {
   border-bottom: 1px solid rgba(255,255,255,.1);
 }

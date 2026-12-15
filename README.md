@@ -555,6 +555,7 @@ MathJax、Mermaid、Reveal、Giscus 的地址均可配置为自托管或镜像�
 - `addition` 会自动显示在版权行下方，无需在配置中写 `<br>` / `</br>`；支持多行文本（`pre-line`）
 - 侧边栏展开按钮和抽屉方向会随 `sidebar_position` 自动切换
 - 侧边栏抽屉支持 `Esc` 关闭、Tab 焦点陷阱与关闭后焦点恢复，打开时键盘焦点会移入抽屉
+- 侧边栏底部默认显示 Resound 主题推广链接，可通过 `enable_theme_credit = false` 关闭，或用 `theme_url` / `theme_name` 自定义
 
 ### 移动端导航、文章系列与阅读进度
 

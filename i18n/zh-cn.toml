@@ -374,3 +374,6 @@ other = "霞鹜文楷 Mono"
 
 [fontCustom]
 other = "自定义字体"
+
+[themeCredit]
+other = "主题"

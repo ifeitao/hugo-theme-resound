@@ -21,6 +21,7 @@ test('home renders with palette and theme controls', async ({ page }) => {
   // Open the sidebar and switch palette.
   await page.locator('#sidebar-toggle').click();
   await expect(page.locator('#sidebar-checkbox')).toBeChecked();
+  await expect(page.locator('.sidebar-theme-credit a')).toHaveAttribute('href', 'https://github.com/ifeitao/hugo-theme-resound');
   await expect(page.locator('.sidebar-settings')).not.toHaveAttribute('open', '');
   await page.locator('.sidebar-settings-summary').click();
   await page.locator('#palette-select').selectOption('ocean');

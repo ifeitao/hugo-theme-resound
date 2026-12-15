@@ -133,6 +133,13 @@
   {{- with .Site.Params.addition }}
   <span class="sidebar-addition">{{ . | safeHTML }}</span>
   {{- end }}
+  {{- if ne .Site.Params.enable_theme_credit false }}
+  {{- $themeURL := .Site.Params.theme_url | default "https://github.com/ifeitao/hugo-theme-resound" }}
+  {{- $themeName := .Site.Params.theme_name | default "Resound" }}
+  {{- with $themeURL }}
+  <span class="sidebar-theme-credit">{{ i18n "themeCredit" | default "Theme" }}: <a href="{{ . }}" target="_blank" rel="noopener">{{ $themeName }}</a></span>
+  {{- end }}
+  {{- end }}
 </p>
 
 </div>

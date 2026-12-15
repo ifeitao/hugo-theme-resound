@@ -549,6 +549,7 @@ The gallery lightbox supports arrow-key navigation, `Esc` close, Tab focus trapp
 - `addition` is rendered on its own line below the copyright automatically — no `<br>` / `</br>` in config; multi-line text is supported (`pre-line`)
 - The drawer direction and toggle button follow `sidebar_position`
 - The sidebar drawer closes on `Esc`, traps Tab focus while open and restores focus on close; opening it moves keyboard focus into the drawer
+- A subtle Resound theme credit link is shown in the sidebar footer; disable it with `enable_theme_credit = false` or customise it with `theme_url` / `theme_name`
 
 ### Mobile Navigation, Article Series & Reading Progress
 

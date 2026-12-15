@@ -4,6 +4,7 @@ date: 2024-01-11T09:00:00+08:00
 categories: ["Tutorial"]
 tags: ["Markdown", "Writing", "Syntax"]
 toc: true
+featured: true
 ---
 
 Complete Markdown syntax reference guide.

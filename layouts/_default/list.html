@@ -1,9 +1,33 @@
 {{ define "main" }}
 <div class="page">
   <h1 class="page-title">{{ .Title }}</h1>
-  <article>{{ partial "wikilinks.html" (dict "Page" . "Content" .Content) }}</article>
-  <div class="social-share"></div>
-  
+  {{ with .Content }}
+  <div class="page-intro">{{ partial "wikilinks.html" (dict "Page" $ "Content" .) }}</div>
+  {{ end }}
+
+  {{ if .Pages }}
+  {{ $paginator := .Paginate .Pages }}
+  <div class="post-list">
+    {{ range $paginator.Pages }}
+    <article class="post-list-item">
+      <h2 class="post-list-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <div class="post-list-meta">
+        <span class="post-date">{{ .Date.Format "2006-01-02" }}</span>
+        {{ with .Params.categories }}
+        {{ range . }}<a href="{{ "categories/" | relLangURL }}#{{ . | urlize }}" class="post-tag">@{{ . }}</a>{{ end }}
+        {{ end }}
+      </div>
+      {{ with .Summary }}
+      <p class="post-list-summary">{{ . | plainify | htmlUnescape | replaceRE "\\s+" " " | trim " " | truncate 160 }}</p>
+      {{ end }}
+    </article>
+    {{ end }}
+  </div>
+  {{ partial "pagination.html" $paginator }}
+  {{ else }}
+  <p class="post-list-empty">{{ i18n "noPosts" | default "No posts yet." }}</p>
+  {{ end }}
+
   {{ if and .Params.comment .Site.Params.comments_provider }}
   <hr>
   {{ partial "comments.html" . }}

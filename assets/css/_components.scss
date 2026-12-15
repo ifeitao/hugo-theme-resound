@@ -229,10 +229,66 @@ tbody tr:nth-child(odd) th {
   }
 }
 
+// Section post list
+.post-list {
+  margin: 0 0 $spacing-xl;
+}
+
+.post-list-item {
+  padding: $spacing-md 0;
+  border-bottom: 1px solid $border-color;
+}
+
+.post-list-item:last-child {
+  border-bottom: 0;
+}
+
+.post-list-title {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.post-list-title a {
+  color: $secondary-color;
+  text-decoration: none;
+}
+
+.post-list-title a:hover {
+  text-decoration: underline;
+}
+
+.post-list-meta {
+  margin-bottom: 6px;
+}
+
+.post-list-meta .post-date {
+  float: none;
+  margin-right: 8px;
+}
+
+.post-list-summary {
+  margin: 0;
+  color: $light-text-color;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.post-list-empty {
+  color: $light-text-color;
+}
+
 // Pagination
 .pagination {
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-md;
   margin-bottom: 36px;
+}
+
+.pagination-info {
+  color: $light-text-color;
+  font-size: 14px;
 }
 
 a.btn-common {

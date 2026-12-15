@@ -5,6 +5,8 @@ categories: ["示例"]
 tags: ["MathJax", "数学", "公式"]
 mathjax: true
 toc: true
+url: "/posts/math-example/"
+featured: true
 ---
 
 本文展示 Resound 主题中 MathJax 数学公式的渲染效果。

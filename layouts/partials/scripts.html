@@ -1,10 +1,45 @@
 <script>
-(function(){ // todo list
+(function(){ // todo list: replace [ ] / [*] markers in text nodes with checkboxes
   var lists = document.querySelectorAll('.tdl');
+  function inCode(node, stop) {
+    var p = node.parentNode;
+    while (p && p !== stop) {
+      if (p.nodeName === 'CODE' || p.nodeName === 'PRE') return true;
+      p = p.parentNode;
+    }
+    return false;
+  }
   for (var i = 0; i < lists.length; i++) {
     var items = lists[i].getElementsByTagName('li');
     for (var j = 0; j < items.length; j++) {
-      items[j].innerHTML = items[j].innerHTML.replace('[ ]', '<input type="checkbox">').replace('[*]', '<input type="checkbox" checked>');
+      var item = items[j];
+      var textNodes = [];
+      var walker = document.createTreeWalker(item, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        if (!inCode(node, item)) textNodes.push(node);
+      }
+      for (var k = 0; k < textNodes.length; k++) {
+        var current = textNodes[k];
+        var text = current.nodeValue;
+        var idx = text.indexOf('[ ]');
+        var checked = false;
+        if (idx === -1) {
+          idx = text.indexOf('[*]');
+          if (idx !== -1) checked = true;
+        }
+        if (idx === -1) continue;
+        var frag = document.createDocumentFragment();
+        if (idx > 0) frag.appendChild(document.createTextNode(text.slice(0, idx)));
+        var box = document.createElement('input');
+        box.type = 'checkbox';
+        if (checked) box.checked = true;
+        frag.appendChild(box);
+        var after = text.slice(idx + 3);
+        if (after) frag.appendChild(document.createTextNode(after));
+        current.parentNode.replaceChild(frag, current);
+        break;
+      }
     }
   }
 })();
@@ -117,23 +152,38 @@
 })();
 
 (function() { // foldable
-    var f = document.querySelectorAll('.fold');
-    for (var i = 0; i < f.length; i++) {
-      var s = document.createElement('div');
-      s.className = 'foldable';
-      s.innerHTML = '<input type="checkbox" id="fold-' + i + '" class="fold-check"></input>';
-      if (f[i].getAttribute('alt')) {
-        s.innerHTML += '<label for="fold-' + i + '" class="fold-title">' + '<span class="fold-icon"></span>' + f[i].getAttribute('alt') + '</label>';
+    var folds = document.querySelectorAll('.fold');
+    var foldLabel = {{ i18n "foldDefault" | default "Click Here" | jsonify | safeJS }};
+    for (var i = 0; i < folds.length; i++) {
+      var fold = folds[i];
+      var boxId = 'fold-' + i;
+      var wrapper = document.createElement('div');
+      wrapper.className = 'foldable';
+      var input = document.createElement('input');
+      input.type = 'checkbox';
+      input.id = boxId;
+      input.className = 'fold-check';
+      wrapper.appendChild(input);
+      var label = document.createElement('label');
+      label.htmlFor = boxId;
+      label.className = 'fold-title';
+      var icon = document.createElement('span');
+      icon.className = 'fold-icon';
+      label.appendChild(icon);
+      label.appendChild(document.createTextNode(fold.getAttribute('alt') || foldLabel));
+      wrapper.appendChild(label);
+      var content = document.createElement('div');
+      content.className = 'fold-content';
+      if (fold.tagName === 'P') {
+        var p = document.createElement('p');
+        while (fold.firstChild) p.appendChild(fold.firstChild);
+        content.appendChild(p);
       } else {
-        s.innerHTML += '<label for="fold-' + i + '" class="fold-title">' + '<span class="fold-icon"></span>' + 'Click Here' + '</label>';
+        while (fold.firstChild) content.appendChild(fold.firstChild);
       }
-      if (f[i].tagName === 'P') {
-        s.innerHTML += '<div class="fold-content"><p>' + f[i].innerHTML + '</p></div>';
-      } else {
-        s.innerHTML += '<div class="fold-content">' + f[i].innerHTML + '</div>';
-      }
-      f[i].parentNode.insertBefore(s, f[i]);
-      f[i].parentNode.removeChild(f[i]);
+      wrapper.appendChild(content);
+      fold.parentNode.insertBefore(wrapper, fold);
+      fold.parentNode.removeChild(fold);
     }
 })();
 

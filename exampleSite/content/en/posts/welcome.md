@@ -4,6 +4,7 @@ date: 2024-01-15T10:00:00+08:00
 categories: ["Tutorial"]
 tags: ["Hugo", "Resound", "Getting Started"]
 toc: true
+featured: true
 ---
 
 Welcome to Resound - a Hugo theme that makes your content resound!

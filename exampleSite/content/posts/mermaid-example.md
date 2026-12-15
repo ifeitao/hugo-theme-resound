@@ -5,6 +5,8 @@ categories: ["示例"]
 tags: ["Mermaid", "图表", "可视化"]
 mermaid: true
 toc: true
+url: "/posts/mermaid-example/"
+featured: true
 ---
 
 本文展示 Resound 主题中 Mermaid 图表的渲染效果。

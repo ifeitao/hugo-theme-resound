@@ -7,6 +7,8 @@ layout: "slide"
 theme: "black"
 transition: "slide"
 titlepage: true
+url: "/posts/slide-demo/"
+featured: true
 mathjax: true
 ---
 

@@ -11,6 +11,7 @@
   'use strict';
   var tocnav = document.querySelector('.toc .toc-nav');
   if (!tocnav) return;
+  var tocRoot = tocnav.parentNode;
   var wrap = document.querySelector('.wrap');
   var sidebarNav = document.querySelector('.sidebar-nav');
   var checkbox = document.getElementById('sidebar-checkbox');
@@ -30,40 +31,14 @@
   }
 
   var desktop = window.matchMedia ? window.matchMedia('(min-width: 1101px)') : null;
-  if (!desktop || !desktop.matches) {
-    // Mobile: tuck the server-rendered TOC into a native <details> in the sidebar.
-    if (!sidebarNav) return;
-    var details = document.createElement('details');
-    details.className = 'toc-mobile';
-    var summary = document.createElement('summary');
-    summary.className = 'sidebar-nav-item';
-    summary.textContent = labels.toc;
-    details.appendChild(summary);
-    sidebarNav.appendChild(details);
-    details.appendChild(tocnav);
-    return;
-  }
-
-  // Desktop: hide/show control.
-  if (sidebarNav) {
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'sidebar-nav-item toggle-toc-desktop';
-    btn.textContent = labels.hide;
-    btn.addEventListener('click', function () {
-      var has = wrap.classList.toggle('has-toc');
-      btn.textContent = has ? labels.hide : labels.show;
-      if (checkbox) checkbox.checked = false;
-    });
-    sidebarNav.appendChild(btn);
-  }
-
-  // Desktop: scroll spy + affix transition.
+  var mobileDetails = null;
+  var desktopBtn = null;
   var ticking = false;
   var lastLi = null;
 
   function update() {
     ticking = false;
+    if (desktop && !desktop.matches) return;
     var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
     var post = document.querySelector('.post, .page');
     var tocTop = post ? post.offsetTop : 0;
@@ -101,13 +76,68 @@
   }
 
   function onResize() {
+    if (desktop && desktop.matches) {
+      tocnav.style.maxHeight = Math.max(120, window.innerHeight - 40) + 'px';
+    }
+    onScroll();
+  }
+
+  function setupDesktop() {
+    if (mobileDetails) {
+      if (tocnav.parentNode !== tocRoot) tocRoot.appendChild(tocnav);
+      if (mobileDetails.parentNode) mobileDetails.parentNode.removeChild(mobileDetails);
+      mobileDetails = null;
+    }
+    if (sidebarNav && !desktopBtn) {
+      desktopBtn = document.createElement('button');
+      desktopBtn.type = 'button';
+      desktopBtn.className = 'sidebar-nav-item toggle-toc-desktop';
+      desktopBtn.addEventListener('click', function () {
+        var has = wrap.classList.toggle('has-toc');
+        desktopBtn.textContent = has ? labels.hide : labels.show;
+        if (checkbox) checkbox.checked = false;
+      });
+      sidebarNav.appendChild(desktopBtn);
+    }
+    if (desktopBtn) {
+      desktopBtn.textContent = wrap.classList.contains('has-toc') ? labels.hide : labels.show;
+    }
+    if (tocnav.parentNode !== tocRoot) tocRoot.appendChild(tocnav);
     tocnav.style.maxHeight = Math.max(120, window.innerHeight - 40) + 'px';
     onScroll();
   }
 
+  function setupMobile() {
+    if (desktopBtn && desktopBtn.parentNode) desktopBtn.parentNode.removeChild(desktopBtn);
+    desktopBtn = null;
+    if (!sidebarNav) return;
+    if (!mobileDetails) {
+      mobileDetails = document.createElement('details');
+      mobileDetails.className = 'toc-mobile';
+      var summary = document.createElement('summary');
+      summary.className = 'sidebar-nav-item';
+      summary.textContent = labels.toc;
+      mobileDetails.appendChild(summary);
+      sidebarNav.appendChild(mobileDetails);
+    }
+    if (tocnav.parentNode !== mobileDetails) mobileDetails.appendChild(tocnav);
+    tocnav.style.maxHeight = '';
+    tocnav.classList.remove('affix');
+    tocnav.classList.add('affix-top');
+  }
+
+  function applyLayout() {
+    if (!desktop || desktop.matches) setupDesktop();
+    else setupMobile();
+  }
+
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onResize);
-  onResize();
+  if (desktop) {
+    if (desktop.addEventListener) desktop.addEventListener('change', applyLayout);
+    else if (desktop.addListener) desktop.addListener(applyLayout);
+  }
+  applyLayout();
 })();
 </script>
 {{- end -}}

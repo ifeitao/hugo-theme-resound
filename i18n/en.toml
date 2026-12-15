@@ -142,3 +142,12 @@ other = "Score"
 
 [backHome]
 other = "Back to home"
+
+[noPosts]
+other = "No posts yet."
+
+[pagination]
+other = "Pagination"
+
+[foldDefault]
+other = "Click Here"

@@ -117,19 +117,58 @@
             {{ if $hasMermaid }}
             <script type="module">
                 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-                const siteCfg = {
-                    startOnLoad: {{ if or (eq .Site.Params.mermaid.startOnLoad false) (eq .Site.Params.mermaid.startOnLoad true) }}{{ .Site.Params.mermaid.startOnLoad }}{{ else }}true{{ end }},
+                const autoDark = {{ if .Site.Params.mermaid.autoDark }}true{{ else }}false{{ end }};
+                const startOnLoad = {{ if or (eq .Site.Params.mermaid.startOnLoad false) (eq .Site.Params.mermaid.startOnLoad true) }}{{ .Site.Params.mermaid.startOnLoad }}{{ else }}true{{ end }};
+                const baseCfg = {
+                    startOnLoad: false,
                     securityLevel: {{ default "loose" .Site.Params.mermaid.securityLevel | jsonify | safeJS }},
-                    theme: {{ default "default" .Site.Params.mermaid.theme | jsonify | safeJS }},
                     flowchart: { htmlLabels: true }
                 };
-                if ({{ if .Site.Params.mermaid.autoDark }}true{{ else }}false{{ end }}) {
+                const baseTheme = {{ default "default" .Site.Params.mermaid.theme | jsonify | safeJS }};
+
+                function currentTheme() {
+                    if (!autoDark) return baseTheme;
                     const manual = document.documentElement.getAttribute('data-theme');
                     const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-                    const isDark = manual === 'dark' || (!manual && prefersDark);
-                    if (isDark && siteCfg.theme !== 'dark') siteCfg.theme = 'dark';
+                    const dark = manual === 'dark' || (!manual && prefersDark);
+                    return dark ? 'dark' : baseTheme;
                 }
-                mermaid.initialize(siteCfg);
+
+                const sources = Array.prototype.slice.call(document.querySelectorAll('.mermaid')).map(function (el) {
+                    return el.textContent;
+                });
+
+                let renderedTheme = null;
+                function renderDiagrams() {
+                    if (!sources.length) return;
+                    const theme = currentTheme();
+                    if (theme === renderedTheme) return;
+                    renderedTheme = theme;
+                    mermaid.initialize(Object.assign({}, baseCfg, { theme: theme }));
+                    const currentNodes = Array.prototype.slice.call(document.querySelectorAll('.mermaid'));
+                    currentNodes.forEach(function (el, index) {
+                        el.removeAttribute('data-processed');
+                        el.textContent = sources[index] !== undefined ? sources[index] : el.textContent;
+                    });
+                    const run = mermaid.run ? mermaid.run({ nodes: currentNodes }) : null;
+                    if (run && run.catch) run.catch(function () { /* leave source text on error */ });
+                }
+
+                if (startOnLoad) {
+                    renderDiagrams();
+                    if (autoDark) {
+                        new MutationObserver(renderDiagrams).observe(document.documentElement, {
+                            attributes: true,
+                            attributeFilter: ['data-theme']
+                        });
+                        if (window.matchMedia) {
+                            const mq = window.matchMedia('(prefers-color-scheme: dark)');
+                            if (mq.addEventListener) mq.addEventListener('change', renderDiagrams);
+                        }
+                    }
+                } else {
+                    mermaid.initialize(Object.assign({}, baseCfg, { startOnLoad: false, theme: currentTheme() }));
+                }
             </script>
             {{ end }}
 

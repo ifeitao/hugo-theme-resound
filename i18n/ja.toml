@@ -142,3 +142,12 @@ other = "スコア"
 
 [backHome]
 other = "ホームへ戻る"
+
+[noPosts]
+other = "まだ記事がありません。"
+
+[pagination]
+other = "ページ送り"
+
+[foldDefault]
+other = "クリックして展開"

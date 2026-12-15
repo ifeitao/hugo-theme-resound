@@ -142,3 +142,12 @@ other = "分数"
 
 [backHome]
 other = "返回首页"
+
+[noPosts]
+other = "暂无文章。"
+
+[pagination]
+other = "分页导航"
+
+[foldDefault]
+other = "点击展开"

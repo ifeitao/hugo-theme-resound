@@ -251,3 +251,30 @@ other = "下一篇"
 
 [skipToContent]
 other = "跳到正文"
+
+[playVideo]
+other = "播放视频"
+
+[expandTOC]
+other = "展开子目录"
+
+[collapseTOC]
+other = "收起子目录"
+
+[calloutNote]
+other = "注意"
+
+[calloutTip]
+other = "提示"
+
+[calloutInfo]
+other = "信息"
+
+[calloutWarning]
+other = "警告"
+
+[calloutImportant]
+other = "重要"
+
+[calloutCaution]
+other = "小心"

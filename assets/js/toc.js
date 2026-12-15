@@ -9,7 +9,9 @@
   var labels = {
     hide: tocRoot.getAttribute('data-hide-label') || 'Hide TOC',
     show: tocRoot.getAttribute('data-show-label') || 'Show TOC',
-    toc: tocRoot.getAttribute('data-toc-label') || 'Table of Contents'
+    toc: tocRoot.getAttribute('data-toc-label') || 'Table of Contents',
+    expand: tocRoot.getAttribute('data-expand-label') || 'Expand subsection',
+    collapse: tocRoot.getAttribute('data-collapse-label') || 'Collapse subsection'
   };
 
   var links = Array.prototype.slice.call(tocnav.querySelectorAll('a[href^="#"]'));
@@ -27,15 +29,36 @@
   var ticking = false;
   var lastLi = null;
 
+  function setExpanded(li, expanded) {
+    li.classList.toggle('toc-collapsed', !expanded);
+    var toggle = li.querySelector(':scope > .toc-toggle');
+    if (toggle) {
+      toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      toggle.setAttribute('aria-label', expanded ? labels.collapse : labels.expand);
+    }
+  }
+
+  function expandActivePath(link) {
+    var node = link.parentNode;
+    while (node && node !== tocnav) {
+      if (node.tagName === 'LI' && node.classList.contains('toc-has-children')) {
+        setExpanded(node, true);
+      }
+      node = node.parentNode;
+    }
+  }
+
   function update() {
     ticking = false;
-    if (desktop && !desktop.matches) return;
-    var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    var post = document.querySelector('.post, .page');
-    var tocTop = post ? post.offsetTop : 0;
-    var isAffix = scrollTop > tocTop - 20;
-    tocnav.classList.toggle('affix', isAffix);
-    tocnav.classList.toggle('affix-top', !isAffix);
+    var isDesktop = !desktop || desktop.matches;
+    if (isDesktop) {
+      var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      var post = document.querySelector('.post, .page');
+      var tocTop = post ? post.offsetTop : 0;
+      var isAffix = scrollTop > tocTop - 20;
+      tocnav.classList.toggle('affix', isAffix);
+      tocnav.classList.toggle('affix-top', !isAffix);
+    }
 
     if (!items.length) return;
     var active = items[0];
@@ -57,6 +80,7 @@
       if (node.tagName === 'LI') node.classList.add('active');
       node = node.parentNode;
     }
+    if (!isDesktop) expandActivePath(active.link);
   }
 
   function onScroll() {
@@ -73,12 +97,49 @@
     onScroll();
   }
 
+  function clearMobileCollapse() {
+    var toggles = tocnav.querySelectorAll('.toc-toggle');
+    for (var i = 0; i < toggles.length; i++) toggles[i].parentNode.removeChild(toggles[i]);
+    var lis = tocnav.querySelectorAll('li');
+    for (var j = 0; j < lis.length; j++) {
+      lis[j].classList.remove('toc-has-children', 'toc-collapsed');
+    }
+  }
+
+  function setupMobileCollapse() {
+    var lis = tocnav.querySelectorAll('li');
+    for (var i = 0; i < lis.length; i++) {
+      var li = lis[i];
+      var hasChildList = false;
+      for (var c = 0; c < li.children.length; c++) {
+        if (li.children[c].tagName === 'UL') { hasChildList = true; break; }
+      }
+      if (!hasChildList) continue;
+      li.classList.add('toc-has-children', 'toc-collapsed');
+      if (li.querySelector(':scope > .toc-toggle')) continue;
+      var toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'toc-toggle';
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', labels.expand);
+      (function (item, btn) {
+        btn.addEventListener('click', function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+          setExpanded(item, item.classList.contains('toc-collapsed'));
+        });
+      })(li, toggle);
+      li.insertBefore(toggle, li.children[0]);
+    }
+  }
+
   function setupDesktop() {
     if (mobileDetails) {
       if (tocnav.parentNode !== tocRoot) tocRoot.appendChild(tocnav);
       if (mobileDetails.parentNode) mobileDetails.parentNode.removeChild(mobileDetails);
       mobileDetails = null;
     }
+    clearMobileCollapse();
     if (sidebarNav && !desktopBtn) {
       desktopBtn = document.createElement('button');
       desktopBtn.type = 'button';
@@ -115,6 +176,9 @@
     tocnav.style.maxHeight = '';
     tocnav.classList.remove('affix');
     tocnav.classList.add('affix-top');
+    setupMobileCollapse();
+    lastLi = null;
+    update();
   }
 
   function applyLayout() {

@@ -192,6 +192,11 @@
     box-shadow: none;
   }
 
+  .back-to-top-fab {
+    border-color: $ink;
+    box-shadow: none;
+  }
+
   // Dimming overlay: fade the page to paper, not to grey. A translucent black
   // veil over white type is exactly the dithering e-ink cannot draw.
   #overlay {

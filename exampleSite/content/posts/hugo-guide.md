@@ -1,5 +1,6 @@
 ---
 title: "Hugo 静态站点生成器入门"
+url: "/posts/hugo-guide/"
 date: 2024-01-10T11:00:00+08:00
 categories: ["技术"]
 tags: ["Hugo", "静态站点", "JAMStack"]
@@ -352,6 +353,12 @@ jobs:
 3. **图片优化** - 使用 Hugo 的图片处理功能
 4. **缓存优化** - 启用资源指纹
 5. **SEO优化** - 设置完整的 meta 标签
+
+## 视频嵌入
+
+点击封面后才加载播放器：
+
+{{< youtube dQw4w9WgXcQ >}}
 
 ## 学习资源
 

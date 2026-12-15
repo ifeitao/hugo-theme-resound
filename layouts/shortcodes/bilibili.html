@@ -9,6 +9,15 @@
 {{- else -}}
   {{- $aid = $raw -}}
 {{- end -}}
-<div class="video-embed bilibili">
-  <iframe title="{{ i18n "bilibiliVideo" | default "Bilibili video" }}" src="//player.bilibili.com/player.html?{{ if $bvid }}bvid={{ $bvid }}{{ else }}aid={{ $aid }}{{ end }}&autoplay=0" allowfullscreen="true" scrolling="no" frameborder="0" loading="lazy"></iframe>
+{{- $query := printf "bvid=%s" $bvid -}}
+{{- if not $bvid }}{{ $query = printf "aid=%s" $aid }}{{ end -}}
+{{- $poster := .Get 1 -}}
+{{- $label := .Get "title" | default (i18n "bilibiliVideo" | default "Bilibili video") -}}
+<div class="video-embed bilibili" data-video-provider="bilibili">
+  <button type="button" class="video-facade" data-video-src="https://player.bilibili.com/player.html?{{ $query }}&autoplay=1" data-video-title="{{ $label }}" aria-label="{{ i18n "playVideo" | default "Play video" }}: {{ $label }}">
+    {{- with $poster }}
+    <img class="video-poster" src="{{ . }}" alt="" loading="lazy" decoding="async" width="480" height="360">
+    {{- end }}
+    <span class="video-play" aria-hidden="true"></span>
+  </button>
 </div>

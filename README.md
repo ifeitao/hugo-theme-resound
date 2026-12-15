@@ -6,7 +6,7 @@
 
 一个优雅、功能丰富的 Hugo 博客主题：多语言、七套可切换配色（含 e-ink）、幻灯片、归档、站内搜索、画廊、Wiki 链接、文章系列、文章修订历史，以及完整的 SEO / GEO 输出。
 
-[![Hugo](https://img.shields.io/badge/Hugo-%5E0.156.0-ff4088?style=flat-square&logo=hugo)](https://gohugo.io/)
+[![Hugo](https://img.shields.io/badge/Hugo-%5E0.172.0-ff4088?style=flat-square&logo=hugo)](https://gohugo.io/)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Demo](https://img.shields.io/badge/Demo-Live-success?style=flat-square)](https://hugo-theme-resound.netlify.app/)
 
@@ -47,7 +47,7 @@
 
 ### 前置要求
 
-- Hugo >= 0.156.0（[安装指南](https://gohugo.io/installation/)）
+- Hugo >= 0.172.0（[安装指南](https://gohugo.io/installation/)）
 - [Dart Sass](https://sass-lang.com/dart-sass/)（主题使用 `css.Sass`，需要 `sass` 在 PATH 中）
 - Git（可选）
 
@@ -395,6 +395,37 @@ Mermaid 按需加载，`autoDark = true`（默认）时会跟随系统或手动 
 
 主题为所有带语言标记的 fenced 代码块（Mermaid 图表除外）自动添加顶部工具栏：左侧显示语言标签，右侧提供“复制代码”按钮，复制成功后短暂显示“已复制”。工具栏颜色使用当前配色 token，在日间、夜间与 e-ink 下保持一致；幻灯片模板中的代码块不显示工具栏。
 
+### 提示框与标注
+
+支持 GitHub 风格的 alert 语法：
+
+```markdown
+> [!NOTE]
+> 这是一条提示信息。
+
+> [!TIP]
+> 小技巧。
+
+> [!IMPORTANT]
+> 重要信息。
+
+> [!WARNING]
+> 警告信息。
+
+> [!CAUTION]
+> 请谨慎操作。
+```
+
+也可以使用 `callout` shortcode 自定义类型与标题，内容支持 Markdown：
+
+```markdown
+{{</* callout type="warning" title="自定义标题" */>}}
+这里是 **Markdown** 内容。
+{{</* /callout */>}}
+```
+
+支持类型：`note`、`tip`、`info`、`warning`、`important`、`caution`；样式跟随当前配色，并在 e-ink 模式下使用不同的左边框形状区分。
+
 ### 视频嵌入
 
 **Bilibili：** 支持 `av` 数字 ID 或 `BV` ID。
@@ -410,7 +441,7 @@ Mermaid 按需加载，`autoDark = true`（默认）时会跟随系统或手动 
 {{< youtube dQw4w9WgXcQ >}}
 ```
 
-两个 shortcode 都输出 16:9 响应式容器并启用懒加载；可在自定义 CSS 中覆盖 `.video-embed`。
+两个 shortcode 都输出 16:9 响应式容器，默认先显示封面和播放按钮，**点击后才加载第三方播放器 iframe**（YouTube 使用 `youtube-nocookie.com` 域名）。YouTube 可通过第二个参数自定义封面图，Bilibili 也可以传入封面图 URL；`title` 参数可用于自定义无障碍标题。可在自定义 CSS 中覆盖 `.video-embed`。
 
 ## 🛠️ 自定义配置
 
@@ -424,6 +455,7 @@ Mermaid 按需加载，`autoDark = true`（默认）时会跟随系统或手动 
 
 - `addition` 会自动显示在版权行下方，无需在配置中写 `<br>` / `</br>`；支持多行文本（`pre-line`）
 - 侧边栏展开按钮和抽屉方向会随 `sidebar_position` 自动切换
+- 侧边栏抽屉支持 `Esc` 关闭、Tab 焦点陷阱与关闭后焦点恢复，打开时键盘焦点会移入抽屉
 
 ### 移动端导航、文章系列与阅读进度
 
@@ -433,6 +465,8 @@ Mermaid 按需加载，`autoDark = true`（默认）时会跟随系统或手动 
 ```
 
 - 底部导航固定显示在移动端底部：首页 + 导航配置中的前 3 个站内条目 + 搜索按钮；在 `[params.nav.items]` 中调整顺序即可定制，设 `enable_mobile_nav = false` 关闭。
+- 移动端滚动超过 600px 后右下角显示悬浮“回到顶部”按钮，点击平滑返回顶部并尊重 `prefers-reduced-motion`。
+- 移动端目录为可折叠的嵌套列表，会自动展开当前阅读章节所在的父级目录，也可手动展开 / 收起任意层级。
 - 文章系列：在文章 front matter 中写 `series: "系列名"`，同系列文章按发布日期升序排列；文章页会在相关文章前显示系列列表与当前进度（如 `2 / 5`）。
 - 阅读进度：文章页顶部显示细进度条，按文章滚动位置更新，并自动尊重 `prefers-reduced-motion`。
 
@@ -594,7 +628,7 @@ revisions:                              # 标签 → URL，主题只读这个列
 
 ## 🧪 测试
 
-主题自带 Playwright + axe 冒烟测试（`tests/smoke.spec.js`）和 Lighthouse CI 性能预算（`lighthouserc.json`），覆盖配色与明暗切换、全局搜索弹层、独立搜索页、代码工具栏、阅读信息/TOC/上下篇/系列/进度条、移动端底部导航、画廊灯箱焦点管理、自动 OG 分享图、axe WCAG 2 A/AA 检查，以及首页/文章/画廊页的 Performance、Accessibility、Best Practices、SEO 分数与脚本 / 样式 / 图片 / 字体 / 总传输体积预算。
+主题自带 Playwright + axe 冒烟测试（`tests/smoke.spec.js`）和 Lighthouse CI 性能预算（`lighthouserc.json`），覆盖配色与明暗切换、全局搜索弹层、独立搜索页、代码工具栏、阅读信息/TOC/上下篇/系列/进度条、移动端底部导航、移动端底部导航与回到顶部、移动端目录展开、侧边栏焦点陷阱、提示框标注、视频 facade、画廊灯箱焦点管理、自动 OG 分享图、axe WCAG 2 A/AA 检查，以及首页/文章/画廊页的 Performance、Accessibility、Best Practices、SEO 分数与脚本 / 样式 / 图片 / 字体 / 总传输体积预算。
 
 ```bash
 npm ci
@@ -631,7 +665,7 @@ Copyright (c) 2024 ifeitao
 
 ### 其他平台
 
-主题也支持 Vercel、Cloudflare Pages 或自托管；需确保构建环境为 Hugo >= 0.156.0 且可执行 `sass`。
+主题也支持 Vercel、Cloudflare Pages 或自托管；需确保构建环境为 Hugo >= 0.172.0 且可执行 `sass`。
 
 ## ❤️ 贡献
 

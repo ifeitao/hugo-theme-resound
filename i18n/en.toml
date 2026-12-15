@@ -251,3 +251,30 @@ other = "Newer post"
 
 [skipToContent]
 other = "Skip to content"
+
+[playVideo]
+other = "Play video"
+
+[expandTOC]
+other = "Expand subsection"
+
+[collapseTOC]
+other = "Collapse subsection"
+
+[calloutNote]
+other = "Note"
+
+[calloutTip]
+other = "Tip"
+
+[calloutInfo]
+other = "Info"
+
+[calloutWarning]
+other = "Warning"
+
+[calloutImportant]
+other = "Important"
+
+[calloutCaution]
+other = "Caution"

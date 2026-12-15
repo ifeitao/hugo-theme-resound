@@ -251,3 +251,30 @@ other = "次の記事"
 
 [skipToContent]
 other = "本文へスキップ"
+
+[playVideo]
+other = "動画を再生"
+
+[expandTOC]
+other = "サブ項目を展開"
+
+[collapseTOC]
+other = "サブ項目を折りたたむ"
+
+[calloutNote]
+other = "注意"
+
+[calloutTip]
+other = "ヒント"
+
+[calloutInfo]
+other = "情報"
+
+[calloutWarning]
+other = "警告"
+
+[calloutImportant]
+other = "重要"
+
+[calloutCaution]
+other = "注意喚起"

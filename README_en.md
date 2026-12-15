@@ -6,7 +6,7 @@
 
 An elegant, feature-rich Hugo blog theme with multilingual support, seven switchable palettes (including e-ink), slides, archives, site search, galleries, wiki links, article series, article revision history, and complete SEO / GEO output.
 
-[![Hugo](https://img.shields.io/badge/Hugo-%5E0.156.0-ff4088?style=flat-square&logo=hugo)](https://gohugo.io/)
+[![Hugo](https://img.shields.io/badge/Hugo-%5E0.172.0-ff4088?style=flat-square&logo=hugo)](https://gohugo.io/)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Demo](https://img.shields.io/badge/Demo-Live-success?style=flat-square)](https://hugo-theme-resound.netlify.app/)
 
@@ -47,7 +47,7 @@ An elegant, feature-rich Hugo blog theme with multilingual support, seven switch
 
 ### Prerequisites
 
-- Hugo >= 0.156.0 ([Installation Guide](https://gohugo.io/installation/))
+- Hugo >= 0.172.0 ([Installation Guide](https://gohugo.io/installation/))
 - [Dart Sass](https://sass-lang.com/dart-sass/) (`sass` must be on PATH; the theme uses `css.Sass`)
 - Git (optional)
 
@@ -394,6 +394,37 @@ See [[hugo-guide]] and [[markdown-guide]] for more information.
 
 Every fenced code block with a language (except Mermaid diagrams) gets a toolbar with a language label and a “Copy code” button that briefly shows “Copied” on success. Colours follow the active palette in light, dark and e-ink modes; code blocks in the slide template omit the toolbar.
 
+### Callouts
+
+GitHub-style alert syntax is supported:
+
+```markdown
+> [!NOTE]
+> A note.
+
+> [!TIP]
+> A helpful tip.
+
+> [!IMPORTANT]
+> Important information.
+
+> [!WARNING]
+> A warning.
+
+> [!CAUTION]
+> Proceed with care.
+```
+
+You can also use the `callout` shortcode with a custom type and title; the body supports Markdown:
+
+```markdown
+{{</* callout type="warning" title="Custom title" */>}}
+Some **Markdown** content.
+{{</* /callout */>}}
+```
+
+Supported types: `note`, `tip`, `info`, `warning`, `important`, `caution`. Colours follow the active palette, and e-ink mode distinguishes callouts by their left border shape.
+
 ### Video Embeds
 
 **Bilibili:** supports numeric `av` IDs or `BV` IDs.
@@ -409,7 +440,7 @@ Every fenced code block with a language (except Mermaid diagrams) gets a toolbar
 {{< youtube dQw4w9WgXcQ >}}
 ```
 
-Both shortcodes output a responsive 16:9 container with lazy loading; override `.video-embed` in custom CSS if needed.
+Both shortcodes output a responsive 16:9 container that shows a poster with a play button first and **only loads the third-party player iframe after a click** (YouTube uses `youtube-nocookie.com`). YouTube accepts an optional second argument for a custom poster image, and Bilibili accepts a poster URL as well; pass `title` to customise the accessible title. Override `.video-embed` in custom CSS if needed.
 
 ## 🛠️ Custom Configuration
 
@@ -423,6 +454,7 @@ Both shortcodes output a responsive 16:9 container with lazy loading; override `
 
 - `addition` is rendered on its own line below the copyright automatically — no `<br>` / `</br>` in config; multi-line text is supported (`pre-line`)
 - The drawer direction and toggle button follow `sidebar_position`
+- The sidebar drawer closes on `Esc`, traps Tab focus while open and restores focus on close; opening it moves keyboard focus into the drawer
 
 ### Mobile Navigation, Article Series & Reading Progress
 
@@ -432,6 +464,8 @@ Both shortcodes output a responsive 16:9 container with lazy loading; override `
 ```
 
 - The bottom bar shows Home, the first three internal items from `[params.nav.items]`, and a search button; reorder the nav items to customise it, or set `enable_mobile_nav = false`.
+- On mobile, a floating back-to-top button appears in the bottom-right corner after 600px of scrolling; clicking it scrolls smoothly to the top and respects `prefers-reduced-motion`.
+- The mobile TOC is a collapsible nested list that automatically expands the parent sections of the section currently being read, while any level can still be expanded or collapsed manually.
 - Article series: add `series: "Series Name"` to a post's front matter; posts sharing the value are listed by publish date ascending, with the current position (e.g. `2 / 5`) shown above related posts.
 - Reading progress: posts show a thin progress bar at the top that follows the article scroll position and respects `prefers-reduced-motion`.
 
@@ -593,7 +627,7 @@ Pages without a `revisions` field render nothing and need no configuration. Manu
 
 ## 🧪 Testing
 
-The theme ships Playwright + axe smoke tests (`tests/smoke.spec.js`) and Lighthouse CI performance budgets (`lighthouserc.json`), covering palette and theme switching, the global search modal, the standalone search page, code toolbar, reading metadata / TOC / post nav / series / progress bar, mobile bottom navigation, gallery lightbox focus management, generated OG share cards, axe WCAG 2 A/AA checks, and Lighthouse Performance / Accessibility / Best Practices / SEO scores plus script, stylesheet, image, font and total transfer-size budgets on the home, article and gallery pages.
+The theme ships Playwright + axe smoke tests (`tests/smoke.spec.js`) and Lighthouse CI performance budgets (`lighthouserc.json`), covering palette and theme switching, the global search modal, the standalone search page, code toolbar, reading metadata / TOC / post nav / series / progress bar, mobile bottom navigation, mobile bottom navigation and back-to-top, mobile TOC expansion, sidebar focus trapping, callouts, video facades, gallery lightbox focus management, generated OG share cards, axe WCAG 2 A/AA checks, and Lighthouse Performance / Accessibility / Best Practices / SEO scores plus script, stylesheet, image, font and total transfer-size budgets on the home, article and gallery pages.
 
 ```bash
 npm ci
@@ -630,7 +664,7 @@ The included `netlify.toml` builds `exampleSite` (installs Dart Sass automatical
 
 ### Other platforms
 
-The theme also works on Vercel, Cloudflare Pages or self-hosted setups; make sure the build environment has Hugo >= 0.156.0 and a working `sass` binary.
+The theme also works on Vercel, Cloudflare Pages or self-hosted setups; make sure the build environment has Hugo >= 0.172.0 and a working `sass` binary.
 
 ## ❤️ Contribution
 

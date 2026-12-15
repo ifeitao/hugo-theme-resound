@@ -206,17 +206,34 @@ X^2^ (上标)
 
 ## 提示框
 
-> **提示**
-> 
+支持 GitHub 风格的 alert 语法：
+
+> [!NOTE]
 > 这是一个提示信息。
 
-> **警告**
-> 
+> [!TIP]
+> 这是一个小技巧。
+
+> [!IMPORTANT]
+> 这是重要信息。
+
+> [!WARNING]
 > 这是一个警告信息。
 
-> **注意**
-> 
-> 这是一个注意事项。
+> [!CAUTION]
+> 请谨慎操作。
+
+也可以使用 `callout` shortcode 自定义标题：
+
+```markdown
+{{</* callout type="warning" title="自定义标题" */>}}
+这里是 **Markdown** 内容。
+{{</* /callout */>}}
+```
+
+{{< callout type="warning" title="自定义标题" >}}
+这里是 **Markdown** 内容。
+{{< /callout >}}
 
 ## 总结
 

@@ -153,6 +153,75 @@ test('pages expose generated OG share cards', async ({ page, request }) => {
   }
 });
 
+test('callouts render from GitHub alerts and the callout shortcode', async ({ page }) => {
+  await page.goto(POST_WITH_CODE);
+  const callouts = page.locator('.callout');
+  expect(await callouts.count()).toBeGreaterThanOrEqual(6);
+  await expect(page.locator('.callout.callout-note')).toHaveCount(1);
+  await expect(page.locator('.callout.callout-tip')).toHaveCount(1);
+  await expect(page.locator('.callout.callout-warning')).toHaveCount(2);
+  await expect(page.locator('.callout.callout-warning .callout-title').last()).toHaveText('自定义标题');
+  await expect(page.locator('.callout.callout-note .callout-title')).toHaveText(/注意|Note|注意/);
+});
+
+test('video shortcodes use a click-to-load facade', async ({ page }) => {
+  await page.goto('/posts/hugo-guide/');
+  const facade = page.locator('.video-facade').first();
+  await expect(facade).toBeVisible();
+  await expect(page.locator('.video-embed iframe')).toHaveCount(0);
+  await facade.click();
+  const iframe = page.locator('.video-embed iframe').first();
+  await expect(iframe).toHaveCount(1);
+  await expect(iframe).toHaveAttribute('src', /youtube-nocookie\.com\/embed\//);
+  await expect(page.locator('.video-embed .video-facade')).toHaveCount(0);
+});
+
+test('sidebar drawer closes on Escape, traps focus and restores focus', async ({ page }) => {
+  await page.goto('/');
+  const toggle = page.locator('#sidebar-toggle');
+  await toggle.click();
+  await expect(page.locator('#sidebar-checkbox')).toBeChecked();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  for (let i = 0; i < 20; i++) {
+    await page.keyboard.press('Tab');
+    const inside = await page.evaluate(() => document.getElementById('sidebar').contains(document.activeElement));
+    expect(inside).toBe(true);
+  }
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#sidebar-checkbox')).not.toBeChecked();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(toggle).toBeFocused();
+});
+
+test('mobile back-to-top button and TOC active-path expansion', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(POST_WITH_CODE);
+  const fab = page.locator('#back-to-top-mobile');
+  await expect(fab).not.toHaveClass(/is-visible/);
+  await page.evaluate(() => window.scrollTo(0, 1500));
+  await expect(fab).toHaveClass(/is-visible/);
+  await fab.click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(60);
+
+  await page.evaluate(() => {
+    const el = document.getElementById('无序列表');
+    window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 40);
+  });
+  await page.locator('#sidebar-toggle').click();
+  await expect(page.locator('.sidebar .toc-mobile')).toBeVisible();
+  await page.locator('.sidebar .toc-mobile summary').click();
+  const group = page.locator('.toc-mobile .toc-nav li.toc-has-children', {
+    has: page.locator('a[href="#无序列表"]')
+  });
+  await expect(group).not.toHaveClass(/toc-collapsed/);
+  const other = page.locator('.toc-mobile .toc-nav li.toc-has-children').first();
+  if (await other.getAttribute('class').then((c) => /toc-collapsed/.test(c || ''))) {
+    await other.locator(':scope > .toc-toggle').click();
+    await expect(other).not.toHaveClass(/toc-collapsed/);
+  }
+  await page.keyboard.press('Escape');
+});
+
 test('axe accessibility smoke: home, article and search pages', async ({ page }) => {
   for (const url of ['/', '/posts/markdown-guide/', '/search/']) {
     await page.goto(url);

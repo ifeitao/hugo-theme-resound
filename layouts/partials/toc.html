@@ -3,7 +3,9 @@
 <div class="toc" aria-label="{{ $tocLabel }}"
      data-hide-label="{{ i18n "hideTOC" | default "Hide TOC" }}"
      data-show-label="{{ i18n "showTOC" | default "Show TOC" }}"
-     data-toc-label="{{ $tocLabel }}">
+     data-toc-label="{{ $tocLabel }}"
+     data-expand-label="{{ i18n "expandTOC" | default "Expand subsection" }}"
+     data-collapse-label="{{ i18n "collapseTOC" | default "Collapse subsection" }}">
   <div class="toc-nav affix-top">
     {{ . }}
   </div>

@@ -144,6 +144,48 @@ tbody tr:nth-child(odd) th {
 
 .toc-mobile .toc-nav a:hover { color: #fff; }
 
+.toc-mobile .toc-nav li.toc-has-children {
+  position: relative;
+}
+
+.toc-mobile .toc-nav li.toc-collapsed > ul {
+  display: none;
+}
+
+.toc-mobile .toc-nav a {
+  padding-right: 28px;
+}
+
+.toc-mobile .toc-toggle {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, .75);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.toc-mobile .toc-toggle::before {
+  content: "▾";
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+
+.toc-mobile .toc-nav li.toc-collapsed > .toc-toggle::before {
+  transform: rotate(-90deg);
+}
+
+.toc-mobile .toc-toggle:hover,
+.toc-mobile .toc-toggle:focus {
+  color: #fff;
+}
+
 @media (min-width: $breakpoint-xl) {
   .has-toc .container {
     max-width: 1100px;
@@ -326,8 +368,8 @@ a.btn-common:hover {
   font-size: 16px;
   line-height: 1.5;
   color: rgba(255,255,255,.6);
-  transition: all 0.3s ease;
-  -webkit-transition: all 0.3s ease;
+  transition: transform 0.3s ease, visibility 0s linear 0.3s;
+  -webkit-transition: transform 0.3s ease, visibility 0s linear 0.3s;
   box-shadow: rgba(0, 0, 0, 0.1) 0px 3px 10px, rgba(0, 0, 0, 0.2) 0px 3px 10px;
   left: auto;
   right: -$sidebar-width;
@@ -542,6 +584,8 @@ label.sidebar-nav-item:focus {
 // Slide effect
 #sidebar-checkbox:checked + .sidebar {
   visibility: visible;
+  transition: transform 0.3s ease, visibility 0s linear 0s;
+  -webkit-transition: transform 0.3s ease, visibility 0s linear 0s;
 }
 
 #overlay {
@@ -844,6 +888,16 @@ div#footnote-popup {
 .tip:before {
   background-color: var(--color-tip);
   content: "✓";
+}
+
+// Callouts rendered by the callout shortcode / GitHub alerts
+.callout > .callout-title {
+  margin: 0 0 4px;
+  font-weight: 600;
+}
+
+.callout > .callout-body > :last-child {
+  margin-bottom: 0;
 }
 
 // Foldable
@@ -1266,6 +1320,10 @@ div#footnote-popup {
   display: none;
 }
 
+.back-to-top-fab {
+  display: none;
+}
+
 @media (max-width: 839px) {
   .mobile-nav {
     position: fixed;
@@ -1327,6 +1385,40 @@ div#footnote-popup {
 
   .has-mobile-nav .wrap {
     padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .back-to-top-fab {
+    display: flex;
+    position: fixed;
+    right: 14px;
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+    z-index: 7;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid $border-color;
+    border-radius: 999px;
+    background-color: $panel-background;
+    color: $primary-color;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  }
+
+  .back-to-top-fab.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .back-to-top-fab svg {
+    width: 20px;
+    height: 20px;
   }
 }
 

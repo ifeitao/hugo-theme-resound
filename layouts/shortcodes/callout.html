@@ -1,0 +1,13 @@
+{{- /* callout shortcode: usage {{< callout type="warning" title="..." >}}markdown{{< /callout >}} */ -}}
+{{- $raw := lower (string (.Get "type" | default "note")) -}}
+{{- $map := dict "note" "note" "tip" "tip" "info" "info" "warning" "warning" "important" "info" "caution" "warning" -}}
+{{- $class := index $map $raw | default "note" -}}
+{{- $type := $raw -}}
+{{- if not (index $map $raw) }}{{ $type = "note" }}{{ end -}}
+{{- $labelKey := printf "callout%s" (title $type) -}}
+{{- $defaultTitle := i18n $labelKey | default (title $type) -}}
+{{- $title := .Get "title" | default $defaultTitle -}}
+<div class="callout callout-{{ $type }} {{ $class }}" role="note">
+  <p class="callout-title">{{ $title }}</p>
+  <div class="callout-body">{{ .Inner | .Page.RenderString }}</div>
+</div>

@@ -77,24 +77,78 @@
   });
 })();
 
-(function(){ // sidebar toggle button + overlay
+(function(){ // sidebar drawer: toggle, overlay, Esc, focus trap
   var btn = document.getElementById('sidebar-toggle');
   var checkbox = document.getElementById('sidebar-checkbox');
   var overlay = document.getElementById('overlay');
-  if (!btn || !checkbox) return;
-  function sync() {
-    btn.setAttribute('aria-expanded', checkbox.checked ? 'true' : 'false');
+  var sidebar = document.getElementById('sidebar');
+  if (!btn || !checkbox || !sidebar) return;
+  var focusSel = 'a[href], button:not([disabled]), select:not([disabled]), input:not([disabled]):not([type="hidden"]), [tabindex]:not([tabindex="-1"])';
+
+  function focusables() {
+    var nodes = sidebar.querySelectorAll(focusSel);
+    var list = [];
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].offsetParent !== null) list.push(nodes[i]);
+    }
+    return list;
   }
+
+  function sync(opened) {
+    var open = checkbox.checked;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (opened && open) {
+      var items = focusables();
+      if (items.length) items[0].focus();
+    }
+  }
+
+  function close(restoreFocus) {
+    if (!checkbox.checked) return;
+    var inside = sidebar.contains(document.activeElement);
+    checkbox.checked = false;
+    btn.setAttribute('aria-expanded', 'false');
+    if (restoreFocus || inside) btn.focus();
+  }
+
   btn.addEventListener('click', function(){
+    var wasOpen = checkbox.checked;
     checkbox.checked = !checkbox.checked;
+    sync(!wasOpen);
   });
   if (overlay) {
     overlay.addEventListener('click', function(){
-      checkbox.checked = false;
+      close(true);
     });
   }
-  checkbox.addEventListener('change', sync);
-  sync();
+  checkbox.addEventListener('change', function(){
+    sync(true);
+  });
+  document.addEventListener('keydown', function(e){
+    if (!checkbox.checked) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      close(true);
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    var items = focusables();
+    if (!items.length) return;
+    var first = items[0];
+    var last = items[items.length - 1];
+    var active = document.activeElement;
+    if (!sidebar.contains(active)) {
+      e.preventDefault();
+      first.focus();
+    } else if (e.shiftKey && active === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && active === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+  sync(false);
 })();
 
 (function(){ // language picker: plain navigation, the target is baked into the option
@@ -147,6 +201,25 @@
     video_frame.setAttribute('loading','lazy');
     videos[i].appendChild(video_frame);
   }
+})();
+
+(function(){ // click-to-load video facades (YouTube / Bilibili)
+  document.addEventListener('click', function(event){
+    var facade = event.target && event.target.closest ? event.target.closest('.video-facade') : null;
+    if (!facade) return;
+    var src = facade.getAttribute('data-video-src');
+    if (!src) return;
+    var holder = facade.parentNode;
+    var iframe = document.createElement('iframe');
+    iframe.src = src;
+    iframe.title = facade.getAttribute('data-video-title') || 'Video';
+    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+    iframe.setAttribute('allowfullscreen', '');
+    iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    iframe.setAttribute('loading', 'eager');
+    holder.replaceChild(iframe, facade);
+    iframe.focus();
+  });
 })();
 
 (function(){ // ensure audio elements expose native controls
@@ -256,6 +329,32 @@
     if (checkbox) checkbox.checked = false;
     window.scrollTo(0, 0);
   });
+})();
+
+(function(){ // mobile floating back-to-top button
+  var fab = document.getElementById('back-to-top-mobile');
+  if (!fab) return;
+  var ticking = false;
+  function update(){
+    ticking = false;
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    fab.classList.toggle('is-visible', y > 600);
+  }
+  fab.addEventListener('click', function(){
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try {
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    } catch (e) {
+      window.scrollTo(0, 0);
+    }
+  });
+  window.addEventListener('scroll', function(){
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  }, { passive: true });
+  update();
 })();
 
 (function(){ // revision history selector

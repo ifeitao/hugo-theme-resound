@@ -1,5 +1,10 @@
 {{- /* youtube shortcode: usage {{< youtube VIDEO_ID >}} */ -}}
 {{- $id := .Get 0 -}}
-<div class="video-embed youtube">
-  <iframe src="https://www.youtube.com/embed/{{ $id }}" title="{{ i18n "youtubeVideo" | default "YouTube video" }}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+{{- $poster := .Get 1 | default (printf "https://i.ytimg.com/vi/%s/hqdefault.jpg" $id) -}}
+{{- $label := .Get "title" | default (i18n "youtubeVideo" | default "YouTube video") -}}
+<div class="video-embed youtube" data-video-provider="youtube">
+  <button type="button" class="video-facade" data-video-src="https://www.youtube-nocookie.com/embed/{{ $id }}?autoplay=1" data-video-title="{{ $label }}" aria-label="{{ i18n "playVideo" | default "Play video" }}: {{ $label }}">
+    <img class="video-poster" src="{{ $poster }}" alt="" loading="lazy" decoding="async" width="480" height="360">
+    <span class="video-play" aria-hidden="true"></span>
+  </button>
 </div>

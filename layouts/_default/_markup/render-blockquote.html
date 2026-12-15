@@ -1,0 +1,15 @@
+{{- if eq .Type "alert" -}}
+  {{- $raw := lower (string .AlertType) -}}
+  {{- $map := dict "note" "note" "tip" "tip" "info" "info" "important" "info" "warning" "warning" "caution" "warning" -}}
+  {{- $class := index $map $raw | default "note" -}}
+  {{- $labelKey := printf "callout%s" (title $raw) -}}
+  {{- $title := .AlertTitle | default (i18n $labelKey | default (title $raw)) -}}
+<div class="callout callout-{{ $raw }} {{ $class }}" role="note">
+  <p class="callout-title">{{ $title }}</p>
+  <div class="callout-body">{{ .Text | safeHTML }}</div>
+</div>
+{{- else -}}
+<blockquote>
+  {{ .Text | safeHTML }}
+</blockquote>
+{{- end -}}

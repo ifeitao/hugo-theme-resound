@@ -1,12 +1,10 @@
-# Resound - Hugo Theme  
-[![Netlify Status](https://api.netlify.com/api/v1/badges/YOUR-SITE-ID/deploy-status)](https://app.netlify.com/sites/hugo-theme-resound/deploys)
+# Resound - Hugo Theme
 
 > **Make Your Content Resound**
 
-> [!WARNING]  
-> This theme is still under active development, please use with caution! Suggestions and feedback are welcome.
+[中文版](README.md)
 
-An elegant and feature-rich Hugo blog theme with support for slides, archives, search, and more.
+An elegant, feature-rich Hugo blog theme with multilingual support, four switchable palettes (including e-ink), slides, archives, site search, galleries, wiki links, article revision history, and complete SEO / GEO output.
 
 [![Hugo](https://img.shields.io/badge/Hugo-%5E0.156.0-ff4088?style=flat-square&logo=hugo)](https://gohugo.io/)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
@@ -14,32 +12,37 @@ An elegant and feature-rich Hugo blog theme with support for slides, archives, s
 
 ## 📸 Live Demo
 
-- **Live Demo**: [https://hugo-theme-resound.netlify.app/](https://hugo-theme-resound.netlify.app/)
-- **Build Status**: [![Netlify Status](https://api.netlify.com/api/v1/badges/03f43471-68d3-4eb0-9eae-861dff7a3bcc/deploy-status)](https://app.netlify.com/projects/hugo-theme-resound/deploys)
+- **Demo site**: [https://hugo-theme-resound.netlify.app/](https://hugo-theme-resound.netlify.app/)
+- **Build status**: [![Netlify Status](https://api.netlify.com/api/v1/badges/03f43471-68d3-4eb0-9eae-861dff7a3bcc/deploy-status)](https://app.netlify.com/projects/hugo-theme-resound/deploys)
 
 ## ✨ Features
 
-- 📱 **Responsive Design** - Perfectly adapted for mobile, tablet, and desktop
-- 🌓 **Dark Mode** - Auto-follows system, supports manual toggle
-- 🎯 **Sidebar Navigation** - Drawer-style design with multi-level menus
-- 📚 **Table of Contents (TOC)** - Auto-generated with scroll highlighting
-- 📅 **Archives/Categories/Tags** - Grouped by year/month for easy browsing
-- 🔍 **Site Search** - Front-end search with fast response
-- 📡 **RSS Feed** - Full RSS 2.0 support
-- 🎬 **Slide Support** - PPT mode based on Reveal.js
-- 💬 **Comment System** - Supports Giscus with theme sync
-- 📊 **Math Formulas** - MathJax support
-- 📊 **Chart Support** - Mermaid support
-- 🎨 **Code Highlighting** - Syntax highlighting with multiple themes
-- 📊 **Google Analytics** - Analytics support
-- ✨ **Custom Fonts** - Supports LXGW WenKai and other Chinese fonts
-- 🎮 **404 Game Page** - Chrome dinosaur jump game
+- 🎨 **Four palettes, light & dark**: `resound` (warm terracotta), `inkandcoin` (Prussian blue on cotton paper), `moss` (moss green), `eink` (monochrome e-ink). All tokens are CSS custom properties, swapped without reload and remembered in localStorage
+- 🌓 **Light / dark mode**: follows the system, with a manual toggle in the sidebar; applied before first paint to avoid flashing
+- 🎯 **Sidebar navigation**: left or right placement, multi-level menus, external links, RSS, language picker, palette and theme controls, friend links, back-to-top
+- 📚 **Table of contents**: server-rendered by Hugo, scroll highlighting, collapsible `<details>` in the sidebar on mobile, hide/show on desktop
+- 📄 **List pages & pagination**: section pages show excerpts and pagination; archive and featured pages group by month; category/tag term pages list their posts
+- 🔍 **Site search**: client-side, per-language index, multi-keyword AND matching, highlighted snippets, debounced input; indexed content is truncated to keep the index small
+- 📝 **Wiki links**: `[[filename]]` cross-references cached per language, safe inside code blocks and HTML attributes
+- 🖼️ **Image handling**: local raster images in articles get `srcset`; galleries generate 480×360 thumbnails and full images capped at 1920px, with focus trap and keyboard support in the lightbox
+- 🧮 **Math**: optional MathJax 4 loading
+- 📊 **Mermaid diagrams**: loaded on demand, follows light/dark mode and re-renders when the theme changes
+- 🎬 **Slide mode**: built on Reveal.js with title page, sections, math and syntax highlighting
+- 💬 **Comments**: Giscus integration, synced with the light/dark theme
+- 📡 **RSS**: full RSS 2.0 with content, categories and tags
+- 📈 **Google Analytics**: supports `disable` and `respectDoNotTrack`; the script is not loaded when DNT is enabled
+- 🔍 **SEO / GEO**: canonical, multilingual hreflang, Open Graph / Twitter Card, JSON-LD, sitemap, robots.txt, `llms.txt` and `llms-full.txt`
+- ✨ **Fonts**: optional LXGW WenKai loaded non-blockingly
+- 🗂️ **Revision history**: version picker powered by the optional `tools/revise` tool
+- 🎮 **404 page**: localized in Chinese / English / Japanese, palette-aware dinosaur game
+- ♿ **Accessibility**: keyboard support, visible focus styles, `prefers-reduced-motion` fallback
 
 ## 🚀 Quick Start
 
 ### Prerequisites
 
-- Hugo >= 0.156.0 ([Installation Guide](https://gohugo.io/installation/)) and [Dart Sass](https://sass-lang.com/dart-sass/)
+- Hugo >= 0.156.0 ([Installation Guide](https://gohugo.io/installation/))
+- [Dart Sass](https://sass-lang.com/dart-sass/) (`sass` must be on PATH; the theme uses `css.Sass`)
 - Git (optional)
 
 ### 1. Create a Hugo Site
@@ -51,46 +54,56 @@ cd my-blog
 
 ### 2. Install the Theme
 
-**Method 1: Git Submodule (Recommended)**
+**Method 1: Git submodule (recommended)**
 
 ```bash
 git init
 git submodule add https://github.com/ifeitao/hugo-theme-resound.git themes/resound
 ```
 
-**Method 2: Direct Download**
+**Method 2: Direct download**
 
-Download and extract to the `themes/resound` directory.
+Download and extract into `themes/resound`.
 
 ### 3. Configure the Site
 
-Copy the example configuration:
+The theme ships a complete default configuration in `themes/resound/hugo.toml` (output formats, pagination, taxonomies, Mermaid, palette, etc.), which Hugo merges automatically. You can also copy it and edit:
 
 ```bash
 cp themes/resound/hugo.toml hugo.toml
 ```
 
-Or manually create `hugo.toml`:
+Minimal configuration example:
 
 ```toml
 baseURL = 'https://yoursite.com'
-languageCode = 'en-US'
-defaultContentLanguage = 'en'
+locale = 'en-US'
 title = 'My Blog'
 theme = 'resound'
+enableRobotsTXT = true
 
-# Pagination Configuration
 [pagination]
   pagerSize = 10
   path = 'page'
 
+# Keep JSON for search and LLMS/LLMSFull for llms.txt; drop the last two if unneeded
+[outputs]
+  home = ['HTML', 'RSS', 'JSON', 'LLMS', 'LLMSFull']
+  section = ['HTML', 'RSS']
+
+# Let the theme stylesheets paint code; must disable inline styles
+[markup.highlight]
+  noClasses = false
+  style = 'github'
+
 [params]
   slogan = 'Record life, share knowledge'
+  description = 'One-line description of your site'
   author = 'Your Name'
   logo = '/logo.png'
-  recent_post = 10
-  
-  # Navigation Configuration
+  palette = 'resound'         # resound / inkandcoin / moss / eink
+  sidebar_position = 'right'  # right / left
+
   [params.nav]
     name = 'Home'
     url = '/'
@@ -109,37 +122,14 @@ theme = 'resound'
     [[params.nav.items]]
       name = 'About'
       url = '/about/'
-
-# Taxonomy Configuration
-[taxonomies]
-  category = 'categories'
-  tag = 'tags'
-
-# Output Formats
-[outputs]
-  home = ['HTML', 'RSS', 'JSON']
-  section = ['HTML', 'RSS']
-
-# Markup Configuration
-[markup]
-  [markup.goldmark]
-    [markup.goldmark.renderer]
-      unsafe = true
-  [markup.highlight]
-    codeFences = true
-    lineNos = false
-    noClasses = false
-    style = 'monokai'
-
-# Permalinks
-[permalinks]
-  posts = '/:year/:month/:day/:title/'
 ```
+
+For a multilingual site, see `exampleSite/hugo.toml`: set `locale`, `title`, `params.description` and `params.nav` per language. The theme automatically provides the language picker, hreflang tags, per-language search indexes and `llms.txt`.
 
 ### 4. Create Necessary Pages
 
 ```bash
-# Create archive page
+# Archive page
 cat > content/archive.md << 'EOF'
 ---
 title: "Archives"
@@ -149,7 +139,17 @@ date: 2024-01-01
 ---
 EOF
 
-# Create search page
+# Featured page (linked from the home page "More Articles" section)
+cat > content/featured.md << 'EOF'
+---
+title: "Featured"
+layout: "featured"
+url: "/featured/"
+date: 2024-01-01
+---
+EOF
+
+# Search page (layout: search gets noindex automatically)
 cat > content/search.md << 'EOF'
 ---
 title: "Search"
@@ -159,6 +159,8 @@ date: 2024-01-01
 ---
 EOF
 ```
+
+Category and tag pages are generated by Hugo automatically; create `about`, `gallery`, `slide` pages as needed.
 
 ### 5. Create Your First Post
 
@@ -185,7 +187,7 @@ draft: false
 hugo server -D
 ```
 
-Visit http://localhost:1313 to preview the site.
+Visit http://localhost:1313.
 
 ### 7. Build the Site
 
@@ -193,7 +195,7 @@ Visit http://localhost:1313 to preview the site.
 hugo --minify
 ```
 
-The generated static files will be located in the `public` directory.
+Static files are generated in `public/`.
 
 ## 📝 Post Front Matter
 
@@ -201,14 +203,20 @@ The generated static files will be located in the `public` directory.
 ---
 title: "Post Title"
 date: 2024-01-01
-categories: ["Category1", "Category2"]
+lastmod: 2024-06-01        # optional; used for updated date and expiration notice
+description: "Article summary"  # optional; used for SEO description and llms.txt
+categories: ["Category1"]
 tags: ["Tag1", "Tag2"]
-toc: true           # Enable table of contents
-mathjax: true       # Enable math formulas
-mermaid: true       # Enable Mermaid charts
-layout: "slide"     # Slide mode
-theme: "black"      # Slide theme
-transition: "slide" # Slide transition effect
+toc: true                  # enable table of contents
+mathjax: true              # enable MathJax 4
+mermaid: true              # enable Mermaid (auto-detected from ```mermaid blocks)
+featured: true             # show on /featured/
+noindex: true              # exclude from search engines, sitemap and llms.txt
+layout: "slide"            # optional: slide / gallery / page / search / archive / featured
+theme: "black"             # slide theme
+transition: "slide"        # slide transition
+titlepage: true            # slide title page
+revisions: []              # article revision history, see below
 ---
 ```
 
@@ -216,38 +224,35 @@ transition: "slide" # Slide transition effect
 
 ### RSS Feed
 
-The theme has RSS enabled by default with the following configuration:
+RSS is enabled by default (`section` outputs HTML and RSS; the home page outputs RSS / JSON / LLMS). Adjust the item limit on top of the theme defaults:
 
 ```toml
-# Output formats
-[outputs]
-  home = ['HTML', 'RSS', 'JSON']
-  section = ['HTML', 'RSS']
-
-# RSS configuration
-[services]
-  [services.rss]
-    limit = 20  # Number of items in RSS feed
+[services.rss]
+  limit = 20  # number of items in the RSS feed
 ```
 
 **Access RSS:**
-- Full site feed: `https://yoursite.com/index.xml`
+
+- Site feed: `https://yoursite.com/index.xml`
 - Category feed: `https://yoursite.com/categories/tech/index.xml`
 - Tag feed: `https://yoursite.com/tags/hugo/index.xml`
 
-RSS feed includes:
-- Full article content (`<content:encoded>`)
-- Article summary (`<description>`)
-- Category and tag information
-- Publication date and author information
+Feeds include full article content (`<content:encoded>`), summaries, categories and tags, dates and author information. The sidebar also has an RSS link.
 
-An RSS subscription link is available in the sidebar menu for easy one-click subscription.
+### Site Search
+
+- Use `layout: "search"` for the search page and keep `JSON` in `[outputs] home`.
+- The theme emits one `index.json` per language; the search page loads only the current language's index.
+- Space-separated keywords use AND matching across title, categories, tags and content; results highlight matches and show a context snippet.
+- Indexed content is truncated to 2000 characters per page to control size; edit `layouts/_default/index.json` if you need deeper content.
+- `?q=keyword` deep links work; the search page automatically outputs `noindex, nofollow`.
 
 ### Comment System (Giscus)
 
 ```toml
 [params]
   comments_provider = 'giscus'
+
   [params.giscus]
     repo = 'username/repo'
     repo_id = 'your-repo-id'
@@ -255,7 +260,11 @@ An RSS subscription link is available in the sidebar menu for easy one-click sub
     category_id = 'your-category-id'
     mapping = 'pathname'
     lang = 'en'
+    theme_light = 'light'
+    theme_dark = 'dark_dimmed'
 ```
+
+Giscus is the built-in comment provider; it automatically follows the site's light/dark mode.
 
 ### Google Analytics
 
@@ -264,11 +273,12 @@ An RSS subscription link is available in the sidebar menu for easy one-click sub
   analytics_provider = 'google'
   google_analytics = 'G-XXXXXXXXXX'
 
-[privacy]
-  [privacy.googleAnalytics]
-    anonymizeIP = true
-    respectDoNotTrack = true
+[privacy.googleAnalytics]
+  disable = false
+  respectDoNotTrack = true
 ```
+
+The analytics script is not loaded when `disable = true` or the browser sends Do Not Track; `gtag` is configured with `anonymize_ip: true`.
 
 ### Friend Links
 
@@ -278,18 +288,18 @@ An RSS subscription link is available in the sidebar menu for easy one-click sub
   "Another Friend" = "https://another-friend.com"
 ```
 
+Friend links appear collapsed in the sidebar.
+
 ## 🌟 Advanced Features
 
 ### Slide Mode
-
-Create a slide post:
 
 ```yaml
 ---
 title: "My Presentation"
 layout: "slide"
-theme: "black"        # Options: black, white, league, sky, beige, simple
-transition: "slide"   # Options: none, fade, slide, convex, concave, zoom
+theme: "black"        # black / white / league / sky / beige / simple / serif
+transition: "slide"   # none / fade / slide / convex / concave / zoom
 titlepage: true
 mathjax: true
 ---
@@ -298,28 +308,24 @@ mathjax: true
 
 Content...
 
+..
 
-Use fenced code blocks (auto-detected, no need to set `mermaid: true` in front matter):
-Content...
+# Next slide in the same section
 
 ...
 
 # New Section
-
-Content...
 ```
 
-**Operation Instructions:**
-- `..` - Vertical next slide
-- `...` - Horizontal next slide
-- ←→ Left/Right arrows: Switch main slides
-- ↑↓ Up/Down arrows: Switch sub-slides within the same theme
-- Esc key: View slide overview
-- F key: Fullscreen mode
+**Controls:**
 
-### Math Formulas
+- In content, `..` starts a vertical slide and `...` a new horizontal section
+- ←→ switch main slides, ↑↓ switch sub-slides
+- Esc shows the overview, F toggles fullscreen
 
-Enable MathJax:
+### Math
+
+Enable in front matter:
 
 ```yaml
 ---
@@ -327,106 +333,78 @@ mathjax: true
 ---
 ```
 
-Usage example:
-
-```markdown
-Inline formula: $E = mc^2$
-
-Block formula:
-$$
-\int_{-\infty}^{\infty} e^{-x^2} dx = \sqrt{\pi}
-$$
-```
+Use `$E = mc^2$` inline and `$$ ... $$` for display formulas. The main site loads MathJax 4; the slide template uses MathJax 3 through Reveal's Math plugin.
 
 ### Mermaid Charts
 
-Use fenced code blocks:
+Use a fenced code block directly (no front matter flag needed; `mermaid: true` also works):
 
-```markdown
+````markdown
 ```mermaid
 graph TD
     A[Start] --> B{Decision}
-    B -->|Yes| C[Result1]
-    B -->|No| D[Result2]
+    B -->|Yes| C[Result 1]
+    B -->|No| D[Result 2]
 ```
-```
+````
+
+Mermaid loads on demand. `autoDark = true` (default) follows the system or manual `data-theme` choice and re-renders diagrams when the theme changes.
 
 ### Image Gallery
 
-- Set `layout: "gallery"` in front matter, then add images in the body with standard Markdown: `![optional caption](path-or-url)`. Both relative paths (page bundle) and external URLs are supported.
-- If no caption is provided, the filename (without extension) is used. Body images are consumed to build the grid and lightbox; they won’t render inline.
-- Example:
+Set `layout: "gallery"` and add standard Markdown images in the body (reference-style images work too):
 
 ```markdown
 ![Cover](cover-192.png)
 ![External](https://via.placeholder.com/900x600.png?text=External+Image)
 ```
 
-Intro text still renders above the gallery—use it for notes. Click thumbnails to open the lightbox; arrow keys navigate, Esc closes.
-
-- Quick start: `hugo new gallery/my-album/index.md` (theme ships with `archetypes/gallery.md`); then add images via Markdown as above.
+- Body text is shown as gallery intro; images are collected by the render hook and not shown inline
+- Local page-bundle JPEG / PNG / WebP images get 480×360 thumbnails and are resized to at most 1920px wide for the lightbox; external images are used as-is
+- Missing alt text falls back to the filename without extension
+- Click a thumbnail to open the lightbox; ←/→ navigate, Esc closes, Tab is trapped in the dialog, and focus returns to the trigger button
+- Quick start: `hugo new gallery/my-album/index.md` (uses `archetypes/gallery.md`)
 
 ### Wiki Links
 
-The theme supports Wiki-style double bracket link syntax for quick cross-referencing to other posts within your site.
-
-**Syntax:**
-```markdown
-[[filename]]
-```
-
-**Examples:**
 ```markdown
 See [[hugo-guide]] and [[markdown-guide]] for more information.
 ```
 
-**Features:**
-- Automatically matches posts by filename or Page Bundle directory name
-- Supports filename references without `.md` extension
-- Auto-generates permalink to the target post
-- If target doesn't exist, displays as a span with `wikilink-missing` class for custom styling
-- Case-insensitive matching
-
-**CSS Customization:**
-
-Customize Wiki link styles with these CSS classes:
-```css
-.wikilink {
-  /* Style for existing links */
-}
-
-.wikilink-missing {
-  /* Style for missing links, e.g., red or dotted underline */
-  color: #d32f2f;
-  text-decoration: underline dotted;
-}
-```
+- Matches by page filename or Page Bundle directory name, case-insensitive, with or without `.md`
+- Generates a permalink to the target; missing targets render as a `<span class="wikilink-missing">`
+- The lookup map is cached once per language; text inside `code`, `pre`, `script`, `style` and HTML tags is never replaced
+- Style via `.wikilink` / `.wikilink-missing`
 
 ### Video Embeds
 
-Use built-in shortcodes instead of writing raw `<iframe>` code.
-
-**Bilibili:** Supports numeric `av` ID or `BV` ID.
+**Bilibili:** supports numeric `av` IDs or `BV` IDs.
 
 ```markdown
 {{< bilibili av9523422 >}}
 {{< bilibili BV1whUhBVE3B >}}
 ```
 
-**YouTube:** Use the video ID (the value after `v=` in the watch URL).
+**YouTube:** use the video ID (the value after `v=`).
 
 ```markdown
 {{< youtube dQw4w9WgXcQ >}}
 ```
 
-Features:
-- Responsive 16:9 container with lazy loading
-- Cleaner content: avoid verbose iframe markup & Raw HTML warnings
-- Only supply the ID; theme handles player URL and attributes
-
-You can override styling via `.video-embed` in custom CSS.
+Both shortcodes output a responsive 16:9 container with lazy loading; override `.video-embed` in custom CSS if needed.
 
 ## 🛠️ Custom Configuration
+
+### Sidebar and Footer
+
+```toml
+[params]
+  sidebar_position = 'left'   # left / right (default right)
+  addition = 'Hold it in mind, and an echo will come'
+```
+
+- `addition` is rendered on its own line below the copyright automatically — no `<br>` / `</br>` in config; multi-line text is supported (`pre-line`)
+- The drawer direction and toggle button follow `sidebar_position`
 
 ### Theme Palette
 
@@ -444,70 +422,62 @@ The theme ships four palettes, each with a light and a dark half:
   palette = 'moss'   # resound, inkandcoin, moss or eink; defaults to resound
 ```
 
-`eink` is for monochrome panels, after Obsidian Minimal's e-ink scheme: no hue anywhere,
-white with black type by day and its negative at night. Everything the other palettes show
-with a tint — tags, inline code, code blocks, callouts — is drawn with a 1px ink rule,
-weight, or the shape of the border instead (solid / dashed / dotted / double for
-warning / note / info / tip). Selection is inverted, shadows become borders, and there is
-no large grey field to dither on a 1-bit display.
+`eink` is for monochrome panels: no hue, using 1px ink rules, weight and border shapes for tags, code and callouts; selection is inverted and shadows become borders.
 
-Light/dark still follows the system setting, and the "toggle dark mode" item in the
-sidebar overrides it.
+Light/dark follows the system and can be overridden manually in the sidebar; the saved choice is applied before first paint to avoid flashing. Every palette is emitted as CSS custom properties in one stylesheet keyed by `html[data-palette]`; the sidebar dropdown flips that attribute and stores the choice in localStorage. `palette` is only the initial default.
 
-Every palette is emitted as CSS custom properties in the same stylesheet, keyed by
-`html[data-palette]`; the palette dropdown in the sidebar just switches that attribute
-and remembers the choice in localStorage. `palette` is only the default for a first
-visit. The sidebar sits on the right by default; set `sidebar_position = 'left'` under
-`[params]` to move it to the left.
+To add a palette, define its light/dark halves in `assets/css/_theme-colors.scss` and add its name, label and browser chrome colours to `layouts/partials/palettes.html`. Per-site colour overrides can be passed through `theme_color`, `secondary_color`, `link_color` and their `_dark` counterparts (converted to Sass module configuration internally).
 
-To add a palette, define its light/dark halves in `_theme-colors.scss` and add its
-name, label and browser chrome colours to `layouts/partials/palettes.html` — the
-dropdown follows. To go beyond the shipped palettes, edit the maps in
-`assets/css/_theme-colors.scss` or override the variables in custom CSS.
-
-Code colours come from the theme too (`_syntax.scss` by day, the Monokai block in
-`_dark.scss` at night), so a site must set `[markup.highlight] noClasses = false`.
-With Hugo's default inline styles the colours are written onto the markup and outrank
-every stylesheet, which leaves dark code blocks on light palettes and no way for a
-monochrome palette to reach them.
+Code colours come from the theme styles (`_syntax.scss` by day, the Monokai block in `_dark.scss` at night). Keep `[markup.highlight] noClasses = false` in the site config, otherwise Hugo emits inline colours that override the palette.
 
 ### SEO / GEO
 
 The theme ships complete SEO and generative-engine outputs:
 
-- Automatic `robots.txt` (set `enableRobotsTXT = true`); allows common AI crawlers and declares the sitemap
-- Custom `sitemap.xml` with multilingual `hreflang` alternates, excluding `noindex` and search pages
-- Home pages emit `llms.txt` and `llms-full.txt` (include `"LLMS", "LLMSFull"` in the site's `[outputs] home`; the theme defaults already do this)
-- Every page gets canonical, hreflang, Open Graph, Twitter Card, robots, keywords and JSON-LD (WebSite / Person / Article / WebPage / BreadcrumbList)
-- `params.description`, `params.author_url`, `params.author_same_as` and `params.twitter_site` provide extra site/author entity metadata
-
-### Custom Font Configuration
-
-TODO
-Currently using LXGW WenKai font via CDN
-
-### Post Expiration Warning
-
-Supports post expiration warning feature:
+- `robots.txt` (set `enableRobotsTXT = true`): allows common AI crawlers and declares the sitemap
+- Custom `sitemap.xml` with multilingual `hreflang`, `lastmod`, and `noindex`/search page exclusion
+- Home pages emit `llms.txt` and `llms-full.txt` with site description, key pages, article index and full text (include `"LLMS", "LLMSFull"` in `[outputs] home`; the theme defaults already do this)
+- Every page gets canonical, hreflang + x-default, Open Graph (including image dimensions and `article:*` metadata), Twitter Card, default robots directives, keywords and author
+- JSON-LD: `WebSite` + `Person` on the home page, `Article` for posts, `WebPage` elsewhere, plus three-level `BreadcrumbList`
+- Extra entity metadata:
 
 ```toml
 [params]
-  # Post expiration configuration
-  expire_days = 365  # Defaults to 365 days
+  description = 'Site or home page description'
+  author_url = 'https://yoursite.com/about/'
+  author_same_as = ['https://github.com/yourname']
+  twitter_site = '@yourname'
 ```
 
-When the last modification time of a post exceeds the set number of days from the current time, an expiration warning will be displayed at the top of the post.
+Pages with `layout: "search"` automatically output `noindex, nofollow`; other pages can set `noindex: true`, and sitemap / `llms.txt` skip them automatically.
+
+### Font Configuration
+
+```toml
+[params]
+  enable_lxgw_wenkai = true
+  lxgw_wenkai_cdn = 'https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.min.css'
+```
+
+LXGW WenKai is loaded from a CDN: the theme adds `preconnect` for `cdn.jsdelivr.net`, loads the stylesheet non-blockingly and includes a `<noscript>` fallback. Set `enable_lxgw_wenkai = false` to disable it, or point `lxgw_wenkai_cdn` at a self-hosted / alternative CDN URL.
+
+### Post Expiration Warning
+
+```toml
+[params]
+  expire_days = 365  # defaults to 365 days
+```
+
+When `.Lastmod` is older than the configured number of days, a localized warning is shown at the top of the article.
 
 ### Featured Posts
 
-Supports featured posts feature:
+1. Add `featured: true` in a post's front matter
+2. Create a `layout: "featured"` page (e.g. `/featured/`) to list featured posts grouped by month
 
-1. Add `featured: true` field in the post's frontmatter to mark featured posts
-2. Visit `/featured/` page to view all featured posts
+### Related Posts
 
-### Related Posts Recommendation
-
-Supports related posts recommendation on post detail pages. The system automatically finds related posts based on the post's categories, tags, etc., using Hugo's built-in .Related mechanism.
+Post pages show related articles at the bottom: Hugo `.Related` first, then same-category posts, and finally recent posts excluding the current page.
 
 ### Article Revision History
 
@@ -583,38 +553,34 @@ Pages without a `revisions` field render nothing and need no configuration. Manu
 - Tool source and options: [tools/README.md](tools/README.md)
 - Hugo page bundle docs: https://gohugo.io/content-management/page-bundles/
 
+
 ## 📝 License
 
 MIT License
 
 Copyright (c) 2024 ifeitao
 
-## 🚀 Deployment (Netlify)
+## 🚀 Deployment
 
-We recommend deploying the demo site (`exampleSite`) via Netlify. This repo includes `netlify.toml` for zero-config builds.
+### GitHub Pages (automatic)
 
-### Quick Deploy
+1. Fork this repository or push it to your GitHub repository
+2. Settings → Pages → Source: "GitHub Actions"
+3. Pushing to `main` builds and deploys `exampleSite` via `.github/workflows/demo.yml`
 
-1. Sign in to [Netlify](https://app.netlify.com)
-2. Click “Import an existing project” and select GitHub repo `ifeitao/hugo-theme-resound`
-3. Keep default build settings (uses `netlify.toml` in this repo)
-4. Visit the domain provided after the first deploy
+### Netlify one-click deploy
 
-### Build settings
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/ifeitao/hugo-theme-resound)
+
+The included `netlify.toml` builds `exampleSite` (installs Dart Sass automatically, uses Hugo 0.172.1):
 
 - Production builds use `$URL` as `baseURL`
-- Preview builds use `$DEPLOY_PRIME_URL` as `baseURL`
+- Preview builds use `$DEPLOY_PRIME_URL` as `baseURL` (with `--buildFuture`)
 - Publish directory: `exampleSite/public`
 
-### Status badge
+### Other platforms
 
-Add the Netlify status badge at the top of README (replace `YOUR-SITE-ID` and `YOUR-SITE-NAME`):
-
-```
-[![Netlify Status](https://api.netlify.com/api/v1/badges/YOUR-SITE-ID/deploy-status)](https://app.netlify.com/sites/YOUR-SITE-NAME/deploys)
-```
-
-> You can find the Site ID in Netlify → Site settings → Status badges.
+The theme also works on Vercel, Cloudflare Pages or self-hosted setups; make sure the build environment has Hugo >= 0.156.0 and a working `sass` binary.
 
 ## ❤️ Contribution
 
@@ -622,34 +588,12 @@ Issues and Pull Requests are welcome!
 
 ## 📋 TODO
 
-### Planned Improvements
+Planned next steps:
 
-1. **🎨 Theme System Enhancement**
-   - Support more preset color schemes (Tech Blue, Forest Green, Violet, etc.)
-   - Provide visual theme configuration tool
-   - Enhance color contrast in dark mode
-
-2. **📱 Mobile Experience Optimization**
-   - Optimize touch gesture interactions
-   - Improve mobile TOC navigation
-   - Add bottom navigation bar (quick access to main features)
-
-3. **🔍 Search Functionality Enhancement**
-   - Support search suggestions and auto-completion
-   - Add highlighted preview in search results
-   - Implement tag/category filtering
-
-4. **📊 Content Display Optimization**
-   - Add article series feature (serialized posts)
-   - Support post pinning and recommendation weight
-   - Implement timeline view
-   - Add reading progress indicator
-
-5. **🚀 Performance & Accessibility**
-   - Implement image lazy loading and responsive images
-   - Optimize first screen load speed
-   - Improve keyboard navigation support
-   - Enhance screen reader compatibility
+- Unify slide template MathJax / syntax highlighting with the main site (waiting for Reveal's MathJax 4 support)
+- Further shrink the search index (summary index, sharding or Pagefind)
+- Mobile bottom navigation, article series, reading progress indicator
+- More preset palettes and configuration helper tooling
 
 Feel free to suggest more ideas in [Issues](https://github.com/ifeitao/hugo-theme-resound/issues)!
 

@@ -1,24 +1,24 @@
 [build]
   publish = "exampleSite/public"
   # default (fallback) build uses preview URL to avoid cross-origin
-  command = "cd exampleSite && hugo --gc --minify -b $DEPLOY_PRIME_URL"
+  command = "bash tools/netlify-build.sh $DEPLOY_PRIME_URL"
 
 [build.environment]
-  HUGO_VERSION = "0.152.2"
+  HUGO_VERSION = "0.172.1"
   HUGO_ENABLEGITINFO = "true"
-  GO_VERSION = "1.20"
+  GO_VERSION = "1.22"
 
 [context.production.environment]
   HUGO_ENV = "production"
 [context.production]
   # In production deploys, point baseURL to Netlify site URL to ensure same-origin assets
-  command = "cd exampleSite && hugo --gc --minify -b $URL"
+  command = "bash tools/netlify-build.sh $URL"
 
 [context.deploy-preview]
-  command = "cd exampleSite && hugo --gc --minify --buildFuture -b $DEPLOY_PRIME_URL"
+  command = "bash tools/netlify-build.sh $DEPLOY_PRIME_URL --buildFuture"
 
 [context.branch-deploy]
-  command = "cd exampleSite && hugo --gc --minify -b $DEPLOY_PRIME_URL"
+  command = "bash tools/netlify-build.sh $DEPLOY_PRIME_URL"
 
 [[redirects]]
   from = "/*"

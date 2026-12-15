@@ -2,12 +2,9 @@
 
 > **Make Your Content Resound** - 让你的内容产生回响
 
-> [!WARNING]
-> 注意：这个主题还在密集开发中，请谨慎使用！欢迎提出建议和反馈。
-
 [English Version](README_en.md)
 
-一个优雅、功能丰富的 Hugo 博客主题，支持幻灯片、归档、搜索等多种功能。
+一个优雅、功能丰富的 Hugo 博客主题：多语言、四套可切换配色（含 e-ink）、幻灯片、归档、站内搜索、画廊、Wiki 链接、文章修订历史，以及完整的 SEO / GEO 输出。
 
 [![Hugo](https://img.shields.io/badge/Hugo-%5E0.156.0-ff4088?style=flat-square&logo=hugo)](https://gohugo.io/)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
@@ -15,53 +12,38 @@
 
 ## 📸 在线演示
 
-## 部署（Netlify）
-- **部署状态**: [![Netlify Status](https://api.netlify.com/api/v1/badges/03f43471-68d3-4eb0-9eae-861dff7a3bcc/deploy-status)](https://app.netlify.com/projects/hugo-theme-resound/deploys)
-推荐使用 Netlify 部署示例站点（exampleSite）。项目已包含 `netlify.toml`，开箱即用。
+- **演示站点**：[https://hugo-theme-resound.netlify.app/](https://hugo-theme-resound.netlify.app/)
+- **部署状态**：[![Netlify Status](https://api.netlify.com/api/v1/badges/03f43471-68d3-4eb0-9eae-861dff7a3bcc/deploy-status)](https://app.netlify.com/projects/hugo-theme-resound/deploys)
 
-### 一键部署
+## ✨ 特性
 
-1. 登录 [Netlify](https://app.netlify.com)
-2. 选择 “Import an existing project” 并绑定 GitHub 仓库 `ifeitao/hugo-theme-resound`
-3. 保持默认构建设置（本仓库已提供 `netlify.toml`）
-4. 部署完成后访问分配的域名
-
-### 构建配置说明
-
-- 生产构建使用 `$URL` 作为 `baseURL`
-- 预览构建使用 `$DEPLOY_PRIME_URL` 作为 `baseURL`
-- 输出目录：`exampleSite/public`
-
-### 状态徽章
-
-在 README 顶部加入 Netlify 状态徽章（将 `YOUR-SITE-ID` 和 `YOUR-SITE-NAME` 替换为你的站点信息）：
-
-```
-[![Netlify Status](https://api.netlify.com/api/v1/badges/YOUR-SITE-ID/deploy-status)](https://app.netlify.com/sites/YOUR-SITE-NAME/deploys)
-```
-
-> 站点 ID 可在 Netlify 控制台的 Site settings → Status badges 中获取。
-- 🌓 **暗黑模式** - 自动跟随系统，支持手动切换
-- 🎯 **侧边栏导航** - 抽屉式设计，支持多级菜单
-- 📚 **文章目录 (TOC)** - 自动生成，滚动高亮
-- 📅 **归档/分类/标签** - 按年月分组，易于浏览
-- 🔍 **站内搜索** - 前端搜索，快速响应
-- 📡 **RSS 订阅** - 完整的 RSS 2.0 支持
-- 🎬 **幻灯片支持** - 基于 Reveal.js 的 PPT 模式
-- 💬 **评论系统** - 支持 Giscus，自动跟随主题
-- 📊 **数学公式** - MathJax 支持
-- 📊 **图表支持** - Mermaid 支持
-- 🎨 **代码高亮** - 语法高亮，多主题选择
-- 📊 **Google Analytics** - 统计分析支持
-- ✨ **自定义字体** - 支持霞鹜文楷等中文字体
-- 🎮 **404 游戏页面** - Chrome 恐龙跳跃游戏
+- 🎨 **四套配色，日夜两版**：`resound`（暖陶土红）、`inkandcoin`（普鲁士蓝与棉纸）、`moss`（苔绿）、`eink`（墨水屏单色）；全部通过 CSS 自定义属性切换，无需刷新，选择保存在 localStorage
+- 🌓 **明暗模式**：跟随系统，也可在侧边栏手动切换；首屏前应用，避免闪烁
+- 🎯 **侧边栏导航**：支持左侧或右侧，多级菜单、外链、RSS、语言切换、配色与明暗控制、友情链接、返回顶部
+- 📚 **目录 (TOC)**：Hugo 服务端生成，滚动高亮，移动端收入侧边栏 `<details>`，桌面端可隐藏
+- 📄 **列表页与分页**：section 列表页带摘要和分页；归档 / 精选按月分组；分类、标签的 terms 页与 term 页均可浏览
+- 🔍 **站内搜索**：纯前端、分语言索引、多关键词 AND 匹配、摘要高亮、输入防抖；索引正文截断以控制体积
+- 📝 **Wiki 链接**：`[[文件名]]` 跨文章链接，按语言缓存映射，代码 / HTML 标签内不会误替换
+- 🖼️ **图片处理**：正文本地栅格图自动生成 `srcset`；画廊生成 480×360 缩略图、灯箱大图限宽 1920，支持焦点陷阱与键盘操作
+- 🧮 **数学公式**：可选加载 MathJax 4
+- 📊 **Mermaid 图表**：按需加载，跟随站点明暗模式并在切换后重绘
+- 🎬 **幻灯片模式**：基于 Reveal.js，支持标题页、分节、数学公式与代码高亮
+- 💬 **评论系统**：Giscus 集成，自动同步明暗主题
+- 📡 **RSS 订阅**：完整 RSS 2.0，包含正文与分类 / 标签
+- 📈 **Google Analytics**：支持 `disable` 与 `respectDoNotTrack`，DNT 生效时不加载脚本
+- 🔍 **SEO / GEO**：canonical、多语言 hreflang、Open Graph / Twitter Card、JSON-LD、sitemap、robots.txt、`llms.txt` 与 `llms-full.txt`
+- ✨ **字体**：可选霞鹜文楷，非阻塞加载
+- 🗂️ **文章修订历史**：配合可选的 `tools/revise` 工具在版本间切换
+- 🎮 **404 页面**：中英日文案、跟随配色的恐龙小游戏
+- ♿ **可访问性**：键盘操作、可见焦点样式、`prefers-reduced-motion` 降级
 
 ## 🚀 快速开始
 
 ### 前置要求
 
-- Hugo >= 0.156.0（[安装指南](https://gohugo.io/installation/)）与 [Dart Sass](https://sass-lang.com/dart-sass/)
-- Git (可选)
+- Hugo >= 0.156.0（[安装指南](https://gohugo.io/installation/)）
+- [Dart Sass](https://sass-lang.com/dart-sass/)（主题使用 `css.Sass`，需要 `sass` 在 PATH 中）
+- Git（可选）
 
 ### 1. 创建 Hugo 站点
 
@@ -72,46 +54,57 @@ cd my-blog
 
 ### 2. 安装主题
 
-**方法一: Git 子模块 (推荐)**
+**方法一：Git 子模块（推荐）**
 
 ```bash
 git init
 git submodule add https://github.com/ifeitao/hugo-theme-resound.git themes/resound
 ```
 
-**方法二: 直接下载**
+**方法二：直接下载**
 
 下载并解压到 `themes/resound` 目录。
 
 ### 3. 配置站点
 
-复制示例配置：
+主题自带完整的默认配置 `themes/resound/hugo.toml`（输出格式、分页、分类、Mermaid、配色等），Hugo 会自动合并。你也可以直接复制它再修改：
 
 ```bash
 cp themes/resound/hugo.toml hugo.toml
 ```
 
-或手动创建 `hugo.toml`：
+最小配置示例：
 
 ```toml
 baseURL = 'https://yoursite.com'
-languageCode = 'zh-CN'
-defaultContentLanguage = 'zh-cn'
+locale = 'zh-CN'
 title = '我的博客'
 theme = 'resound'
+enableRobotsTXT = true
 
-# 分页配置
 [pagination]
   pagerSize = 10
   path = 'page'
 
+# 保留 JSON（搜索索引）和 LLMS/LLMSFull（llms.txt）；不需要可去掉后两者
+[outputs]
+  home = ['HTML', 'RSS', 'JSON', 'LLMS', 'LLMSFull']
+  section = ['HTML', 'RSS']
+
+# 让主题样式控制代码高亮，必须关闭行内样式
+[markup.highlight]
+  noClasses = false
+  style = 'github'
+
 [params]
   slogan = '记录生活，分享知识'
+  description = '一句话介绍你的站点'
   author = '你的名字'
   logo = '/logo.png'
-  recent_post = 10
-  
-  # 导航配置
+  palette = 'resound'         # resound / inkandcoin / moss / eink
+  sidebar_position = 'right'  # right / left
+
+  # 导航
   [params.nav]
     name = '首页'
     url = '/'
@@ -130,37 +123,14 @@ theme = 'resound'
     [[params.nav.items]]
       name = '关于'
       url = '/about/'
-
-# 分类配置
-[taxonomies]
-  category = 'categories'
-  tag = 'tags'
-
-# 输出格式
-[outputs]
-  home = ['HTML', 'RSS', 'JSON']
-  section = ['HTML', 'RSS']
-
-# 标记配置
-[markup]
-  [markup.goldmark]
-    [markup.goldmark.renderer]
-      unsafe = true
-  [markup.highlight]
-    codeFences = true
-    lineNos = false
-    noClasses = false
-    style = 'monokai'
-
-# 永久链接
-[permalinks]
-  posts = '/:year/:month/:day/:title/'
 ```
+
+多语言站点可参考 `exampleSite/hugo.toml`：为每种语言配置 `locale`、`title`、`params.description`/`params.nav` 即可；主题会自动生成语言切换器、hreflang、分语言搜索索引和 `llms.txt`。
 
 ### 4. 创建必要的页面
 
 ```bash
-# 创建归档页面
+# 归档页
 cat > content/archive.md << 'EOF'
 ---
 title: "归档"
@@ -170,7 +140,17 @@ date: 2024-01-01
 ---
 EOF
 
-# 创建搜索页面
+# 精选页（首页「更多文章」中有链接）
+cat > content/featured.md << 'EOF'
+---
+title: "精选"
+layout: "featured"
+url: "/featured/"
+date: 2024-01-01
+---
+EOF
+
+# 搜索页（主题会自动为 layout: search 添加 noindex）
 cat > content/search.md << 'EOF'
 ---
 title: "搜索"
@@ -180,6 +160,8 @@ date: 2024-01-01
 ---
 EOF
 ```
+
+分类页 / 标签页由 Hugo 自动生成；`about`、`gallery`、`slide` 等页面按需创建即可。
 
 ### 5. 创建第一篇文章
 
@@ -214,7 +196,7 @@ hugo server -D
 hugo --minify
 ```
 
-生成的静态文件将位于 `public` 目录。
+生成的静态文件位于 `public` 目录。
 
 ## 📝 文章 Front Matter
 
@@ -222,14 +204,20 @@ hugo --minify
 ---
 title: "文章标题"
 date: 2024-01-01
-categories: ["分类1", "分类2"]
+lastmod: 2024-06-01        # 可选；用于更新时间与过期提醒
+description: "文章摘要"     # 可选；用于 SEO description 与 llms.txt
+categories: ["分类1"]
 tags: ["标签1", "标签2"]
-toc: true           # 启用目录
-mathjax: true       # 启用数学公式
-mermaid: true       # 启用 Mermaid 图表
-layout: "slide"     # 幻灯片模式
-theme: "black"      # 幻灯片主题
-transition: "slide" # 幻灯片转场效果
+toc: true                  # 启用目录
+mathjax: true              # 启用 MathJax 4
+mermaid: true              # 启用 Mermaid（正文有 ```mermaid 代码块时会自动检测）
+featured: true             # 在 /featured/ 页面展示
+noindex: true              # 不收录此页（同时从 sitemap / llms.txt 排除）
+layout: "slide"            # 可选：slide / gallery / page / search / archive / featured
+theme: "black"             # 幻灯片主题
+transition: "slide"        # 幻灯片转场
+titlepage: true            # 幻灯片标题页
+revisions: []              # 文章修订历史，见下文
 ---
 ```
 
@@ -237,38 +225,35 @@ transition: "slide" # 幻灯片转场效果
 
 ### RSS 订阅
 
-主题默认启用 RSS 功能，配置如下：
+主题默认启用 RSS（`section` 输出 HTML 与 RSS，首页包含 RSS / JSON / LLMS）。可在主题配置基础上调整条数：
 
 ```toml
-# Output formats
-[outputs]
-  home = ['HTML', 'RSS', 'JSON']
-  section = ['HTML', 'RSS']
-
-# RSS configuration
-[services]
-  [services.rss]
-    limit = 20  # RSS feed 中的文章数量
+[services.rss]
+  limit = 20  # RSS feed 中的文章数量
 ```
 
 **访问 RSS：**
+
 - 全站订阅：`https://yoursite.com/index.xml`
 - 分类订阅：`https://yoursite.com/categories/技术/index.xml`
 - 标签订阅：`https://yoursite.com/tags/hugo/index.xml`
 
-RSS feed 包含：
-- 文章完整内容（`<content:encoded>`）
-- 文章摘要（`<description>`）
-- 分类和标签信息
-- 发布日期和作者信息
+RSS feed 包含文章完整内容（`<content:encoded>`）、摘要、分类与标签信息、日期和作者信息；侧边栏也提供 RSS 入口。
 
-侧边栏菜单中包含 RSS 订阅链接，用户可以一键订阅。
+### 站内搜索
+
+- 搜索页使用 `layout: "search"`，并保持 `[outputs] home` 中包含 `JSON`。
+- 主题为每种语言生成独立的 `index.json`；搜索页只加载当前语言的索引。
+- 支持空格分隔的多关键词 AND 匹配，标题、分类、标签和正文都会参与匹配；结果高亮关键词并显示上下文片段。
+- 为控制体积，索引中的正文截断为每页 2000 字符；需要全文搜索可修改 `layouts/_default/index.json`。
+- 支持 `?q=关键词` 直达搜索；搜索页自动输出 `noindex, nofollow`。
 
 ### 评论系统 (Giscus)
 
 ```toml
 [params]
   comments_provider = 'giscus'
+
   [params.giscus]
     repo = 'username/repo'
     repo_id = 'your-repo-id'
@@ -276,7 +261,11 @@ RSS feed 包含：
     category_id = 'your-category-id'
     mapping = 'pathname'
     lang = 'zh-CN'
+    theme_light = 'light'
+    theme_dark = 'dark_dimmed'
 ```
+
+目前内置的评论提供方为 Giscus；评论会自动同步站点的明暗模式。
 
 ### Google Analytics
 
@@ -285,11 +274,12 @@ RSS feed 包含：
   analytics_provider = 'google'
   google_analytics = 'G-XXXXXXXXXX'
 
-[privacy]
-  [privacy.googleAnalytics]
-    anonymizeIP = true
-    respectDoNotTrack = true
+[privacy.googleAnalytics]
+  disable = false
+  respectDoNotTrack = true
 ```
+
+当 `disable = true` 或浏览器发送 Do Not Track 信号时不加载统计脚本；`gtag` 配置中会传入 `anonymize_ip: true`。
 
 ### 友情链接
 
@@ -299,18 +289,18 @@ RSS feed 包含：
   "另一个朋友" = "https://another-friend.com"
 ```
 
+友情链接显示在侧边栏，可折叠展开。
+
 ## 🌟 高级功能
 
 ### 幻灯片模式
-
-创建一篇幻灯片文章：
 
 ```yaml
 ---
 title: "我的演讲"
 layout: "slide"
-theme: "black"        # 可选: black, white, league, sky, beige, simple
-transition: "slide"   # 可选: none, fade, slide, convex, concave, zoom
+theme: "black"        # black / white / league / sky / beige / simple / serif
+transition: "slide"   # none / fade / slide / convex / concave / zoom
 titlepage: true
 mathjax: true
 ---
@@ -321,28 +311,22 @@ mathjax: true
 
 ..
 
-# 第二张幻灯片
-
-内容...
+# 同一章节的下一张幻灯片
 
 ...
 
 # 新的章节
-
-内容...
 ```
 
 **操作说明：**
-- `..` - 垂直方向的下一张幻灯片
-- `...` - 水平方向的下一张幻灯片
-- ←→ 左右箭头键：切换主要幻灯片
-- ↑↓ 上下箭头键：在同一主题下切换子幻灯片
-- Esc 键：查看幻灯片概览
-- F 键：全屏模式
+
+- 正文中的 `..` 表示垂直下一张，`...` 表示水平下一张（新章节）
+- ←→ 切换主幻灯片，↑↓ 切换子幻灯片
+- Esc 查看概览，F 全屏
 
 ### 数学公式
 
-启用 MathJax：
+在 front matter 中启用
 
 ```yaml
 ---
@@ -350,84 +334,50 @@ mathjax: true
 ---
 ```
 
-使用示例：
-
-```markdown
-行内公式: $E = mc^2$
-
-块级公式:
-$$
-\int_{-\infty}^{\infty} e^{-x^2} dx = \sqrt{\pi}
-$$
-```
+正文使用 `$E = mc^2$` 行内公式和 `$$ ... $$` 块级公式。主站加载 MathJax 4；幻灯片模板通过 Reveal 的 Math 插件使用 MathJax 3。
 
 ### Mermaid 图表
 
-使用 Fenced 代码块：
+直接使用 fenced 代码块即可，无需额外设置（也可在 front matter 写 `mermaid: true`）：
 
-```markdown
+````markdown
 ```mermaid
 graph TD
     A[开始] --> B{决策}
     B -->|Yes| C[结果1]
     B -->|No| D[结果2]
 ```
-```
+````
+
+Mermaid 按需加载，`autoDark = true`（默认）时会跟随系统或手动 `data-theme` 选择深浅主题，并在主题切换后重新渲染图表。
 
 ### 图片画廊
 
-- 页面 front matter 只需设置 `layout: "gallery"`，其余图片全部在正文使用标准 Markdown 语法：`![可选描述](路径或外链)`。
-- 同时支持本地相对路径和外链；如果没有写描述，自动使用图片文件名（去掉扩展名）作为描述/标题。
-- 示例：
+设置 `layout: "gallery"` 后，在正文中使用标准 Markdown 图片即可（包括引用式图片）：
 
 ```markdown
 ![封面图](cover-192.png)
 ![外链图](https://via.placeholder.com/900x600.png?text=External+Image)
 ```
 
-正文的文字会显示在画廊顶部，可写导语或说明；图片会生成网格缩略图，点击进入幻灯片，支持左右键切换、Esc 退出。
-
-- 快速创建：`hugo new gallery/my-album/index.md`（主题提供 `archetypes/gallery.md`），按上述 Markdown 方式插入图片即可。
+- 正文文字显示为画廊顶部导语，图片由 render hook 收集，不在正文重复显示
+- 本地 page bundle 中的 JPEG / PNG / WebP 会生成 480×360 缩略图，大图超过 1920 宽时自动缩放；外链图片原样使用
+- 不写 alt 时使用去掉扩展名的文件名作为说明
+- 点击缩略图打开灯箱，支持 ←/→ 切换、Esc 关闭、Tab 焦点循环，关闭后焦点回到原按钮
+- 快速创建：`hugo new gallery/my-album/index.md`（使用 `archetypes/gallery.md`）
 
 ### Wiki 链接
 
-主题支持 Wiki 风格的双中括号链接语法，可以快速链接到站内的其他文章。
-
-**语法：**
-```markdown
-[[文件名]]
-```
-
-**示例：**
 ```markdown
 参见 [[hugo-guide]] 和 [[markdown-guide]] 了解更多信息。
 ```
 
-**特性：**
-- 自动根据文件名或 Page Bundle 目录名匹配对应的文章
-- 支持不带 `.md` 扩展名的文件名引用
-- 自动生成到目标文章的永久链接
-- 如果目标文章不存在，显示为带 `wikilink-missing` 类的 span，方便自定义样式
-- 匹配时不区分大小写
-
-**CSS 自定义：**
-
-可以通过以下 CSS 类定制 Wiki 链接的样式：
-```css
-.wikilink {
-  /* 存在的链接样式 */
-}
-
-.wikilink-missing {
-  /* 不存在的链接样式，例如红色或虚线 */
-  color: #d32f2f;
-  text-decoration: underline dotted;
-}
-```
+- 按普通页面文件名或 Page Bundle 目录名匹配，不区分大小写，支持带或不带 `.md`
+- 自动生成到目标文章的永久链接；目标不存在时输出带 `wikilink-missing` 类的 `<span>`
+- 查找表按语言缓存一次构建；`code`、`pre`、`script`、`style` 和 HTML 标签内不会误替换
+- 可通过 `.wikilink` / `.wikilink-missing` 自定义样式
 
 ### 视频嵌入
-
-无需写原始 `<iframe>`，使用内置短代码：
 
 **Bilibili：** 支持 `av` 数字 ID 或 `BV` ID。
 
@@ -436,15 +386,26 @@ graph TD
 {{< bilibili BV1whUhBVE3B >}}
 ```
 
-**YouTube：** 使用视频 ID（即观看页 `v=` 后的值）。
+**YouTube：** 使用视频 ID（观看页 `v=` 后的值）。
 
 ```markdown
 {{< youtube dQw4w9WgXcQ >}}
 ```
 
-如需统一样式可在自定义 CSS 中覆盖 `.video-embed`。
+两个 shortcode 都输出 16:9 响应式容器并启用懒加载；可在自定义 CSS 中覆盖 `.video-embed`。
 
 ## 🛠️ 自定义配置
+
+### 侧边栏与页脚
+
+```toml
+[params]
+  sidebar_position = 'left'   # 侧边栏位置：left / right（默认 right）
+  addition = '念念不忘 必有回响'
+```
+
+- `addition` 会自动显示在版权行下方，无需在配置中写 `<br>` / `</br>`；支持多行文本（`pre-line`）
+- 侧边栏展开按钮和抽屉方向会随 `sidebar_position` 自动切换
 
 ### 主题配色
 
@@ -462,63 +423,62 @@ graph TD
   palette = 'moss'   # resound / inkandcoin / moss / eink，缺省为 resound
 ```
 
-`eink` 面向单色屏（墨水屏、电子纸），照 Obsidian Minimal 的 e-ink 配色做的：全站没有色相，
-日间纯白底黑字、夜间纯黑底白字；标签、行内代码、代码块、提示框这些平时靠浅色底区分的地方，
-改用 1px 墨线、字重和边框形状区分（警告实线、注意虚线、提示点线、成功双线）；
-选中文字是反相块，阴影一律换成描边。没有灰底大色块，1-bit 屏上不会出现抖动噪点。
+`eink` 面向单色屏：没有色相，靠 1px 墨线、字重和边框形状区分标签、代码与提示框；选中文字反相，阴影换成描边。
 
-日间／夜间仍跟随系统设置，也可以在侧边栏点「切换暗黑模式」手动覆盖。
+日间 / 夜间跟随系统，也可在侧边栏手动覆盖；首屏前会应用已保存的选择，避免闪烁。所有配色 token 都写成同一份 CSS 里的自定义属性（按 `html[data-palette]` 切换），下拉框只改这个属性并记在 localStorage；`palette` 只是首次访问的默认值。
 
-所有调色板的颜色都写进同一份 CSS 的自定义属性，按 `html[data-palette]` 切换，
-侧边栏的「配色」下拉框只改这个属性，选择记在 localStorage，下次打开还是它。
-`palette` 只是首次访问的默认值。
-侧边栏默认在右侧，可在 `[params]` 设置 `sidebar_position = 'left'` 挪到左边。
+新增配色时，在 `assets/css/_theme-colors.scss` 写好日夜两半，再把名称、显示名和浏览器 chrome 颜色加入 `layouts/partials/palettes.html`。站点级颜色覆盖可通过 `theme_color`、`secondary_color`、`link_color` 及对应 `_dark` 参数传入（内部转为 Sass 模块配置）。
 
-再加一套配色，只需在 `_theme-colors.scss` 里写好日夜两半，
-再把名字、显示名和浏览器 chrome 颜色加进 `layouts/partials/palettes.html`，下拉框会自动多一项。
-想改到配色表以外，改 `assets/css/_theme-colors.scss` 里的调色板，或在自定义 CSS 里覆盖变量。
-
-代码高亮的颜色也来自主题（`_syntax.scss` 管日间，`_dark.scss` 里的 Monokai 管夜间），
-所以站点配置里要写 `[markup.highlight] noClasses = false`。否则 Hugo 会把颜色写成行内样式，
-优先级高于所有样式表，日间配色下代码块就会一直是黑底的 Monokai。
+代码高亮颜色来自主题样式（`_syntax.scss` 日间、`_dark.scss` 夜间 Monokai）。站点配置必须保留 `[markup.highlight] noClasses = false`，否则 Hugo 会生成行内颜色，覆盖主题配色。
 
 ### SEO / GEO
 
 主题内置完整的 SEO 与生成式引擎优化输出：
 
-- 自动生成 `robots.txt`（需站点开启 `enableRobotsTXT = true`），允许常见 AI 爬虫并声明 Sitemap
-- 自定义 `sitemap.xml`，带多语言 `hreflang` 并排除 `noindex` / 搜索页
-- 首页输出 `llms.txt` 与 `llms-full.txt`（需在站点 `[outputs] home` 中包含 `"LLMS", "LLMSFull"`，主题默认配置已包含）
-- 每页输出 canonical、hreflang、Open Graph、Twitter Card、robots、keywords 与 JSON-LD（WebSite / Person / Article / WebPage / BreadcrumbList）
-- 支持 `params.description`、`params.author_url`、`params.author_same_as` 与 `params.twitter_site` 补充站点实体信息
-
-### 自定义字体配置
-
-TODO
-目前通过CDN引入霞鹜文楷字体
-
-### 文章过期警告
-
-支持文章过期警告功能：
+- `robots.txt`（站点需开启 `enableRobotsTXT = true`）：允许常见 AI 爬虫并声明 Sitemap
+- 自定义 `sitemap.xml`：带多语言 `hreflang`、`lastmod`，并排除 `noindex` / 搜索页
+- 首页输出 `llms.txt` 与 `llms-full.txt`：包含站点简介、主要页面、文章索引与全文（需在站点 `[outputs] home` 中包含 `"LLMS", "LLMSFull"`，主题默认配置已包含）
+- 每页输出：canonical、hreflang + x-default、Open Graph（含图片宽高、`article:*` 元信息）、Twitter Card、默认 robots 指令、keywords、author
+- JSON-LD：首页 `WebSite` + `Person`，文章 `Article`，其他页面 `WebPage`，以及三级 `BreadcrumbList`
+- 字体/描述等实体信息可通过以下参数补充：
 
 ```toml
 [params]
-  # 文章过期配置
-  expire_days = 365  # 默认为365天
+  description = '站点或首页描述'
+  author_url = 'https://yoursite.com/about/'
+  author_same_as = ['https://github.com/yourname']
+  twitter_site = '@yourname'
 ```
 
-当文章的最后修改时间距离当前时间超过设定天数时，会在文章顶部显示过期警告。
+`layout: "search"` 页面会自动输出 `noindex, nofollow`；其他页面可在 front matter 设置 `noindex: true`，sitemap 与 `llms.txt` 会自动跳过。
+
+### 字体配置
+
+```toml
+[params]
+  enable_lxgw_wenkai = true
+  lxgw_wenkai_cdn = 'https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.min.css'
+```
+
+霞鹜文楷通过 CDN 引入：主题会对 `cdn.jsdelivr.net` 添加 `preconnect`，用非阻塞方式加载样式表并提供 `<noscript>` 回退；不需要时设 `enable_lxgw_wenkai = false`，或把 `lxgw_wenkai_cdn` 换成自托管 / 其他 CDN 地址。
+
+### 文章过期警告
+
+```toml
+[params]
+  expire_days = 365  # 默认 365 天
+```
+
+当 `.Lastmod` 距今超过设定天数时，文章顶部会显示过期警告（中英日文案已内置）。
 
 ### 文章精选
 
-支持文章精选功能：
-
-1. 在文章的frontmatter中添加 `featured: true` 字段来标记推荐文章
-2. 访问 `/featured/` 页面查看所有推荐文章
+1. 在文章 front matter 中添加 `featured: true`
+2. 创建 `layout: "featured"` 的页面（如 `/featured/`）查看所有精选文章，按月份分组
 
 ### 相关文章推荐
 
-支持文章详情页的相关文章推荐功能,系统会自动根据文章的分类、标签等内容,使用Hugo内置的.Related机制查找相关文章。
+文章详情页底部自动显示相关文章：优先使用 Hugo `.Related`，无结果时回退到同分类文章，最后回退到最近文章（排除当前页）。
 
 ### 文章修订历史
 
@@ -594,6 +554,7 @@ revisions:                              # 标签 → URL，主题只读这个列
 - 工具源码与说明：[tools/README.md](tools/README.md)
 - Hugo page bundle 文档：https://gohugo.io/content-management/page-bundles/
 
+
 ## 📝 许可证
 
 MIT License
@@ -604,23 +565,23 @@ Copyright (c) 2024 ifeitao
 
 ### GitHub Pages（自动部署）
 
-1. Fork 本仓库或将主题推送到你的 GitHub 仓库
-2. 进入仓库 Settings > Pages
-3. Source 选择 "GitHub Actions"
-4. 每次推送 main 分支会自动构建并部署 demo 站点
+1. Fork 本仓库或推送到你的 GitHub 仓库
+2. 仓库 Settings → Pages → Source 选择 "GitHub Actions"
+3. 推送 main 分支后由 `.github/workflows/demo.yml` 自动构建并部署 exampleSite
 
 ### Netlify 一键部署
 
 [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/ifeitao/hugo-theme-resound)
 
+仓库内的 `netlify.toml` 会构建 `exampleSite`（自动安装 Dart Sass，使用 Hugo 0.172.1）：
+
+- 生产构建使用 `$URL` 作为 `baseURL`
+- 预览构建使用 `$DEPLOY_PRIME_URL` 作为 `baseURL`（带 `--buildFuture`）
+- 输出目录：`exampleSite/public`
+
 ### 其他平台
 
-主题也支持部署到：
-- Vercel
-- Cloudflare Pages
-- 自托管服务器
-
-详见各平台的 Hugo 部署文档。
+主题也支持 Vercel、Cloudflare Pages 或自托管；需确保构建环境为 Hugo >= 0.156.0 且可执行 `sass`。
 
 ## ❤️ 贡献
 
@@ -628,36 +589,14 @@ Copyright (c) 2024 ifeitao
 
 ## 📋 TODO
 
-### 计划改进方向（AI建议）
+后续计划（按优先级）：
 
-1. **🎨 主题系统优化**
-   - 支持更多预设配色方案（科技蓝、森林绿、紫罗兰等）
-   - 提供可视化主题配置工具
-   - 增强暗黑模式下的色彩对比度
+- 统一幻灯片模板与主站的 MathJax / 代码高亮方案（等待 Reveal 插件对 MathJax 4 的支持）
+- 进一步优化搜索索引体积（摘要索引、分片或 Pagefind 方案）
+- 移动端底部导航、文章系列、阅读进度指示器
+- 更多预设配色与可视化配置辅助工具
 
-2. **📱 移动端体验提升**
-   - 优化触摸手势交互
-   - 改进移动端目录导航
-   - 添加底部导航栏（快速访问主要功能）
-
-3. **🔍 搜索功能增强**
-   - 支持搜索建议和自动补全
-   - 添加搜索结果高亮预览
-   - 实现标签/分类筛选功能
-
-4. **📊 内容展示优化**
-   - 添加文章系列功能（连载文章）
-   - 支持文章置顶和推荐权重
-   - 实现时间线视图（Timeline）
-   - 添加阅读进度指示器
-
-5. **🚀 性能与可访问性**
-   - 实现图片懒加载和响应式图片
-   - 优化首屏加载速度
-   - 改进键盘导航支持
-   - 增强屏幕阅读器兼容性
-
-欢迎在 [Issues](https://github.com/ifeitao/hugo-theme-resound/issues) 提出更多建议！
+欢迎在 [Issues](https://github.com/ifeitao/hugo-theme-resound/issues) 提出建议！
 
 ## 🔗 链接
 

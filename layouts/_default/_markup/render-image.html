@@ -1,5 +1,6 @@
 {{- /* Render hook for Markdown images.
-       Normal pages: local raster resources get responsive srcset variants.
+       Normal pages: local raster resources get AVIF/WebP <picture> sources,
+       responsive srcset, dimensions and a tiny LQIP background.
        Gallery pages: images are collected into Page.Store for the grid/lightbox
        and render nothing inline (the gallery layout renders them itself). */ -}}
 {{- $dest := .Destination -}}
@@ -8,6 +9,7 @@
 {{- $alt := $rawAlt -}}
 {{- if not $alt }}{{ $alt = path.Base $dest }}{{ end -}}
 {{- $img := .Page.Resources.GetMatch $dest -}}
+{{- $formats := .Page.Site.Params.image_formats | default (slice "avif" "webp") -}}
 {{- if eq .Page.Layout "gallery" -}}
   {{- $clean := replaceRE "^\\./" "" $dest -}}
   {{- $isRemote := or (hasPrefix $clean "http://") (hasPrefix $clean "https://") (hasPrefix $clean "//") -}}
@@ -27,6 +29,9 @@
   {{- $full := $url -}}
   {{- $width := 0 -}}
   {{- $height := 0 -}}
+  {{- $thumbAvif := "" -}}
+  {{- $thumbWebp := "" -}}
+  {{- $lqip := "" -}}
   {{- if and $img (eq $img.ResourceType "image") -}}
     {{- $sub := lower $img.MediaType.SubType -}}
     {{- $full = $img.RelPermalink -}}
@@ -35,38 +40,27 @@
       {{- $thumb = $thumbRes.RelPermalink -}}
       {{- $width = $thumbRes.Width -}}
       {{- $height = $thumbRes.Height -}}
+      {{- if in $formats "avif" }}{{ $thumbAvif = ($thumbRes.Process "avif").RelPermalink }}{{ end -}}
+      {{- if in $formats "webp" }}{{ $thumbWebp = ($thumbRes.Process "webp").RelPermalink }}{{ end -}}
+      {{- $lq := $img.Resize "24x" -}}
+      {{- if in $formats "webp" }}{{ $lq = $img.Resize "24x webp" }}{{ end -}}
+      {{- $lqip = printf "data:%s;base64,%s" $lq.MediaType.Type (base64Encode $lq.Content) -}}
       {{- if gt $img.Width 1920 -}}{{- $full = ($img.Resize "1920x").RelPermalink -}}{{- end -}}
     {{- else -}}
       {{- $thumb = $full -}}
     {{- end -}}
   {{- end -}}
   {{- $images := .Page.Store.Get "galleryImages" | default slice -}}
-  {{- .Page.Store.Set "galleryImages" ($images | append (dict "thumb" $thumb "full" $full "alt" $galleryAlt "caption" $galleryAlt "width" $width "height" $height)) -}}
+  {{- .Page.Store.Set "galleryImages" ($images | append (dict "thumb" $thumb "thumbAvif" $thumbAvif "thumbWebp" $thumbWebp "lqip" $lqip "full" $full "alt" $galleryAlt "caption" $galleryAlt "width" $width "height" $height "ratio" "")) -}}
 {{- else -}}
   {{- $isFirst := not (.Page.Store.Get "articleImageSeen") -}}
   {{- if $isFirst }}{{ .Page.Store.Set "articleImageSeen" true }}{{ end -}}
-  {{- $src := $dest | safeURL -}}
-  {{- $srcset := slice -}}
-  {{- $width := 0 -}}
-  {{- $height := 0 -}}
-  {{- if and $img (eq $img.ResourceType "image") -}}
-    {{- $sub := lower $img.MediaType.SubType -}}
-    {{- if in (slice "jpeg" "png" "webp") $sub -}}
-      {{- $src = $img.RelPermalink -}}
-      {{- $width = $img.Width -}}
-      {{- $height = $img.Height -}}
-      {{- range $w := slice 400 800 1200 -}}
-        {{- if lt $w $width -}}
-          {{- $resized := $img.Resize (printf "%dx" $w) -}}
-          {{- $srcset = $srcset | append (printf "%s %dw" $resized.RelPermalink $w) -}}
-        {{- end -}}
-      {{- end -}}
-      {{- if $srcset -}}
-        {{- $srcset = $srcset | append (printf "%s %dw" $src $width) -}}
-      {{- end -}}
-    {{- else -}}
-      {{- $src = $img.RelPermalink -}}
-    {{- end -}}
-  {{- end -}}
-<img src="{{ $src }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }}{{ with $srcset }} srcset="{{ delimit . ", " }}" sizes="(max-width: 840px) 100vw, 660px"{{ end }}{{ if $isFirst }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async" referrerpolicy="no-referrer"{{ if gt $width 0 }} width="{{ $width }}" height="{{ $height }}"{{ end }} />
+  {{- partial "responsive-image.html" (dict
+      "img" $img
+      "src" $dest
+      "alt" $alt
+      "title" $title
+      "lazy" (not $isFirst)
+      "eagerPriority" $isFirst
+      "formats" $formats) -}}
 {{- end -}}

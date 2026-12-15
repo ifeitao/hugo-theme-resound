@@ -4,9 +4,9 @@
   {{- if not .Params.noSearch -}}
     {{- $content := "" -}}
     {{- if $full -}}
-      {{- $content = .Plain | replaceRE `\s+` " " | strings.TrimSpace | truncate 2000 -}}
+      {{- $content = partial "strip-toolbar.html" (string .Content) | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 2000 -}}
     {{- else -}}
-      {{- $summary := .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 300 -}}
+      {{- $summary := partial "strip-toolbar.html" (string .Summary) | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 300 -}}
       {{- $toc := .TableOfContents | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 160 -}}
       {{- $content = strings.TrimSpace (printf "%s %s" $summary $toc) -}}
     {{- end -}}

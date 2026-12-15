@@ -4,10 +4,14 @@
   var input = document.getElementById('search-input');
   var results = document.getElementById('search-results');
   var searchBox = document.getElementById('search');
-  if (!input || !results || !searchBox) return;
+  var filtersEl = document.getElementById('search-filters');
+  var core = window.ResoundSearch;
+  if (!input || !results || !searchBox || !core) return;
 
   var indexUrl = searchBox.getAttribute('data-index');
+  var pinyinUrl = searchBox.getAttribute('data-pinyin');
   var data = null;
+  var filters = { category: '', tag: '', sort: 'relevance' };
   var timer = null;
 
   var labels = {
@@ -16,15 +20,20 @@
     total: searchBox.getAttribute('data-total') || '{count}',
     empty: searchBox.getAttribute('data-empty') || '',
     failed: searchBox.getAttribute('data-failed') || '',
-    google: searchBox.getAttribute('data-google') || 'Google'
+    google: searchBox.getAttribute('data-google') || 'Google',
+    category: searchBox.getAttribute('data-category-label') || 'Category',
+    tag: searchBox.getAttribute('data-tag-label') || 'Tag',
+    allCategories: searchBox.getAttribute('data-all-categories') || 'All categories',
+    allTags: searchBox.getAttribute('data-all-tags') || 'All tags',
+    sort: searchBox.getAttribute('data-sort-label') || 'Sort',
+    sortDefault: searchBox.getAttribute('data-sort-default') || 'Default order',
+    sortRelevance: searchBox.getAttribute('data-sort-relevance') || 'Relevance',
+    sortNewest: searchBox.getAttribute('data-sort-newest') || 'Newest first',
+    sortOldest: searchBox.getAttribute('data-sort-oldest') || 'Oldest first'
   };
 
   var initial = new URLSearchParams(window.location.search).get('q');
   if (initial) input.value = initial;
-
-  function escapeRegExp(s) {
-    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  }
 
   function makeMessage(text) {
     var p = document.createElement('p');
@@ -43,37 +52,6 @@
     return a;
   }
 
-  function appendHighlighted(parent, text, regex) {
-    if (!regex) {
-      parent.appendChild(document.createTextNode(text));
-      return;
-    }
-    var last = 0;
-    var match;
-    regex.lastIndex = 0;
-    while ((match = regex.exec(text)) !== null) {
-      if (match[0].length === 0) { regex.lastIndex++; continue; }
-      if (match.index > last) {
-        parent.appendChild(document.createTextNode(text.slice(last, match.index)));
-      }
-      var em = document.createElement('em');
-      em.textContent = match[0];
-      parent.appendChild(em);
-      last = match.index + match[0].length;
-    }
-    if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
-  }
-
-  function makeSnippet(content, regex) {
-    var index = -1;
-    var probe = new RegExp(regex.source, 'i');
-    var found = probe.exec(content);
-    if (found) index = found.index;
-    var start = index > 40 ? index - 40 : 0;
-    var end = start + 160;
-    return (start > 0 ? '…' : '') + content.slice(start, end) + (end < content.length ? '…' : '');
-  }
-
   function render() {
     if (!data) return;
     var query = input.value.trim();
@@ -87,29 +65,17 @@
       return;
     }
 
-    var terms = query.split(/\s+/).filter(Boolean);
-    var escaped = terms.map(escapeRegExp);
-    var matchers = escaped.map(function (t) { return new RegExp(t, 'i'); });
-    var highlighter = new RegExp(escaped.join('|'), 'gi');
-    var started = Date.now();
-    var found = 0;
+    var result = core.search(data, query, filters);
+    var highlighter = core.highlightRegex(result.terms);
 
     var preview = document.createElement('div');
     preview.id = 'results-preview';
     preview.style.wordBreak = 'break-word';
 
-    for (var i = 0; i < data.length; i++) {
-      var item = data[i];
-      var haystack = [item.title || '', item.category || '', item.tag || '', item.content || ''].join(' ');
-      var ok = true;
-      for (var t = 0; t < matchers.length; t++) {
-        if (!matchers[t].test(haystack)) { ok = false; break; }
-      }
-      if (!ok) continue;
-
-      found++;
+    for (var i = 0; i < result.items.length; i++) {
+      var item = result.items[i].item;
       var row = document.createElement('div');
-      row.appendChild(document.createTextNode(found + '. '));
+      row.appendChild(document.createTextNode((i + 1) + '. '));
 
       var date = document.createElement('span');
       date.className = 'post-date';
@@ -123,7 +89,7 @@
       row.appendChild(link);
 
       var quote = document.createElement('blockquote');
-      appendHighlighted(quote, makeSnippet(item.content || '', highlighter), highlighter);
+      core.appendHighlighted(quote, core.makeSnippet(item.content || '', highlighter, 160), highlighter);
       row.appendChild(quote);
       preview.appendChild(row);
     }
@@ -131,12 +97,11 @@
     var heading = document.createElement('h2');
     heading.textContent = labels.results;
     results.appendChild(heading);
-    if (found) results.appendChild(preview);
+    if (result.items.length) results.appendChild(preview);
     else results.appendChild(makeMessage(labels.empty));
 
-    var elapsed = ((Date.now() - started) / 1000).toFixed(2);
     var status = document.createElement('p');
-    status.textContent = labels.total.replace('{count}', found).replace('{time}', elapsed) + ' · ';
+    status.textContent = labels.total.replace('{count}', result.items.length).replace('{time}', result.elapsed) + ' · ';
     status.appendChild(makeGoogleLink());
     results.appendChild(status);
   }
@@ -144,6 +109,14 @@
   function showError() {
     results.textContent = '';
     results.appendChild(makeMessage(labels.failed));
+  }
+
+  function setupFilters() {
+    if (!filtersEl || !data) return;
+    core.buildFilters(filtersEl, data, labels, function (state) {
+      filters = state;
+      render();
+    });
   }
 
   function load() {
@@ -155,6 +128,7 @@
         try {
           var parsed = JSON.parse(xhr.responseText);
           data = Array.isArray(parsed) ? parsed : [];
+          setupFilters();
           render();
         } catch (e) {
           showError();
@@ -164,6 +138,7 @@
       }
     };
     xhr.send();
+    core.loadPinyin(pinyinUrl, function () { if (data) render(); });
   }
 
   input.addEventListener('input', function () {

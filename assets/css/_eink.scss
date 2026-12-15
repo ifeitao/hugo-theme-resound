@@ -180,6 +180,18 @@
     color: $ink;
   }
 
+  .code-tool,
+  .code-fold-toggle {
+    border: 1px solid $ink;
+    background: $paper;
+    color: $ink;
+  }
+
+  .code-tool[aria-pressed="true"] {
+    background: $ink;
+    color: $paper;
+  }
+
   .revision-history,
   #markdown-toc {
     background: transparent;
@@ -195,6 +207,20 @@
   .back-to-top-fab {
     border-color: $ink;
     box-shadow: none;
+  }
+
+  .third-party-fallback,
+  .comments-fallback,
+  .article-feedback,
+  .feedback-btn {
+    border: 1px solid $ink;
+    background: transparent;
+    color: $ink;
+  }
+
+  .feedback-btn.is-active {
+    background: $ink;
+    color: $paper;
   }
 
   // Dimming overlay: fade the page to paper, not to grey. A translucent black

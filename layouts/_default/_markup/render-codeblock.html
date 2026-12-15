@@ -3,16 +3,35 @@
 {{ $result.Wrapped }}
 {{- else -}}
 {{- $lang := .Type | default "text" -}}
-<div class="code-block" data-lang="{{ $lang }}">
+{{- $params := .Page.Site.Params -}}
+{{- $lineNumbers := eq $params.code_line_numbers true -}}
+{{- $wrap := eq $params.code_wrap true -}}
+{{- $foldLines := 24 -}}
+{{- if isset $params "code_fold_lines" -}}
+  {{- $foldLines = int $params.code_fold_lines -}}
+{{- end -}}
+<div class="code-block{{ if $lineNumbers }} show-lines{{ end }}{{ if $wrap }} is-wrapped{{ end }}" data-lang="{{ $lang }}" data-fold-lines="{{ $foldLines }}"
+     data-expand-label="{{ i18n "expandCode" | default "Expand code" }}"
+     data-collapse-label="{{ i18n "collapseCode" | default "Collapse code" }}">
   <div class="code-toolbar">
     <span class="code-lang">{{ $lang }}</span>
-    <button type="button" class="code-copy" data-copy-code
-            data-copied-label="{{ i18n "copied" | default "Copied" }}"
-            aria-label="{{ i18n "copyCode" | default "Copy code" }}"
-            title="{{ i18n "copyCode" | default "Copy code" }}">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-      <span class="code-copy-label">{{ i18n "copyCode" | default "Copy code" }}</span>
-    </button>
+    <div class="code-toolbar-actions">
+      <button type="button" class="code-tool code-wrap-toggle" data-code-wrap
+              aria-pressed="{{ if $wrap }}true{{ else }}false{{ end }}"
+              aria-label="{{ i18n "wrapCode" | default "Toggle line wrap" }}"
+              title="{{ i18n "wrapCode" | default "Toggle line wrap" }}">{{ i18n "wrapCode" | default "Wrap" }}</button>
+      <button type="button" class="code-tool code-lines-toggle" data-code-lines
+              aria-pressed="{{ if $lineNumbers }}true{{ else }}false{{ end }}"
+              aria-label="{{ i18n "lineNumbers" | default "Toggle line numbers" }}"
+              title="{{ i18n "lineNumbers" | default "Toggle line numbers" }}">{{ i18n "lineNumbers" | default "Lines" }}</button>
+      <button type="button" class="code-copy" data-copy-code
+              data-copied-label="{{ i18n "copied" | default "Copied" }}"
+              aria-label="{{ i18n "copyCode" | default "Copy code" }}"
+              title="{{ i18n "copyCode" | default "Copy code" }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        <span class="code-copy-label">{{ i18n "copyCode" | default "Copy code" }}</span>
+      </button>
+    </div>
   </div>
   {{ $result.Wrapped }}
 </div>

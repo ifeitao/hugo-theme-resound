@@ -6,10 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ .Title }} - {{ .Site.Title }}</title>
 
+    {{- $revealCDN := .Site.Params.reveal_cdn | default "https://cdn.jsdelivr.net/npm/reveal.js@4.5.0" -}}
+    {{- $revealCDN = strings.TrimSuffix "/" $revealCDN -}}
     <!-- Reveal.js CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css">
+    <link rel="stylesheet" href="{{ $revealCDN }}/dist/reveal.css" onerror="document.documentElement.classList.add('reveal-failed')">
     {{- $slideTheme := .Params.theme | default "black" }}
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/theme/{{ $slideTheme }}.css">
+    <link rel="stylesheet" href="{{ $revealCDN }}/dist/theme/{{ $slideTheme }}.css" onerror="document.documentElement.classList.add('reveal-failed')">
 
     <!-- Same syntax colours as the main site (light or dark slide themes) -->
     {{- $darkThemes := slice "black" "league" "night" "moon" "dracula" "blood" }}
@@ -32,6 +34,22 @@
         .reveal pre code {
             max-height: 500px;
         }
+        .third-party-fallback {
+            display: none;
+            margin: 16px;
+            padding: 12px 16px;
+            border: 1px solid #666;
+            border-left: 4px solid #e0a000;
+            background: #1e1e1e;
+            color: #f0f0f0;
+            font-family: sans-serif;
+            font-size: 15px;
+            text-align: left;
+        }
+        html.reveal-failed .reveal-fallback,
+        html.mathjax-failed .math-fallback {
+            display: block;
+        }
     </style>
 
     {{ if .Params.mathjax }}
@@ -53,10 +71,13 @@
             }
         };
     </script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    {{ $mathjaxCDN := .Site.Params.mathjax_cdn | default "https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js" }}
+    <script id="MathJax-script" async src="{{ $mathjaxCDN }}" onerror="document.documentElement.classList.add('mathjax-failed')"></script>
     {{ end }}
 </head>
 <body>
+    <p class="third-party-fallback reveal-fallback" role="status">{{ i18n "revealFailed" | default "Slideshow scripts failed to load." }}</p>
+    {{ if .Params.mathjax }}<p class="third-party-fallback math-fallback" role="status">{{ i18n "mathjaxFailed" | default "Math renderer failed to load." }}</p>{{ end }}
     <div class="reveal">
         <div class="slides">
             {{ $content := partial "wikilinks.html" (dict "Page" . "Content" .Content) }}
@@ -83,12 +104,15 @@
     </div>
 
     <!-- Reveal.js Scripts (code highlighting is done by Hugo/theme CSS) -->
-    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/notes/notes.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/markdown/markdown.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/zoom/zoom.js"></script>
+    <script src="{{ $revealCDN }}/dist/reveal.js" onerror="document.documentElement.classList.add('reveal-failed')"></script>
+    <script src="{{ $revealCDN }}/plugin/notes/notes.js" onerror="document.documentElement.classList.add('reveal-failed')"></script>
+    <script src="{{ $revealCDN }}/plugin/markdown/markdown.js" onerror="document.documentElement.classList.add('reveal-failed')"></script>
+    <script src="{{ $revealCDN }}/plugin/zoom/zoom.js" onerror="document.documentElement.classList.add('reveal-failed')"></script>
 
     <script>
+        if (!window.Reveal) {
+            document.documentElement.classList.add('reveal-failed');
+        } else {
         Reveal.initialize({
             hash: true,
             transition: '{{ .Params.transition | default "slide" }}',
@@ -111,6 +135,7 @@
             window.addEventListener('load', function () { typeset(); });
         })();
         {{ end }}
+        }
     </script>
 </body>
 </html>

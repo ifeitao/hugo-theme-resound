@@ -24,9 +24,9 @@ $selection-background: var(--color-selection);
 $primary-soft-background: var(--color-primary-soft);
 $sidebar-background: var(--color-sidebar-bg);
 
-$font-family-base: "LXGW WenKai", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
-$font-family-heading: "LXGW WenKai", "Noto Sans CJK SC", "Source Han Sans SC", Helvetica, Arial, sans-serif;
-$font-family-code: "Noto Sans Mono CJK SC", Menlo, Monaco, "Courier New", monospace;
+$font-family-base: var(--font-body);
+$font-family-heading: var(--font-heading);
+$font-family-code: var(--font-code);
 
 // Sidebar
 $sidebar-width: 200px;

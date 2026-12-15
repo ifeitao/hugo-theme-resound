@@ -17,28 +17,28 @@ An elegant, feature-rich Hugo blog theme with multilingual support, seven switch
 
 ## ✨ Features
 
-- 🎨 **Seven palettes, light & dark**: `resound` (warm terracotta), `inkandcoin` (Prussian blue on cotton paper), `moss` (moss green), `eink` (monochrome e-ink), `ocean` (tech blue), `forest` (deep green), `violet` (violet). All tokens are CSS custom properties, swapped without reload and remembered in localStorage
+- 🎨 **Seven palettes, light & dark**: `resound`, `inkandcoin`, `moss`, `eink`, `ocean`, `forest`, `violet`. All tokens are CSS custom properties, swapped without reload and remembered in localStorage; `palette_options` compiles only the palettes a site uses
 - 🌓 **Light / dark mode**: follows the system, with a manual toggle in the sidebar; applied before first paint to avoid flashing
 - 🎯 **Sidebar navigation**: left or right placement, multi-level menus, external links, RSS, language picker, palette and theme controls, friend links, back-to-top
 - 📚 **Table of contents**: server-rendered by Hugo, scroll highlighting, collapsible `<details>` in the sidebar on mobile, hide/show on desktop
 - 📄 **List pages & pagination**: section pages show excerpts and pagination; archive and featured pages group by month; category/tag term pages list their posts
-- 🔍 **Site search**: global search modal (`⌘K` / `Ctrl+K` or `/`, lazy index loading, keyboard navigation) plus a standalone search page; per-language index, multi-keyword AND matching, highlighted snippets, debounced input; the index stores summaries and headings by default to stay compact, with an optional full-content mode
+- 🔍 **Site search**: global search modal (`⌘K` / `Ctrl+K` or `/`, lazy index loading, keyboard navigation) plus a standalone search page; per-language index, multi-keyword AND matching, pinyin + simple fuzzy matching, category/tag filters, sorting and highlighted snippets; the index stores summaries and headings by default to stay compact, with an optional full-content mode
 - 📝 **Wiki links**: `[[filename]]` cross-references cached per language, safe inside code blocks and HTML attributes
-- 🖼️ **Image handling**: local raster images in articles get `srcset`; galleries generate 480×360 thumbnails and full images capped at 1920px, with focus trap and keyboard support in the lightbox
-- 💻 **Code block toolbar**: language label and one-click copy with localized feedback, styled for light, dark and e-ink palettes
+- 🖼️ **Image handling**: local raster images get AVIF / WebP `<picture>`, responsive `srcset`, dimensions and a blurry LQIP placeholder; the `image` shortcode supports explicit dimensions or aspect ratios for external/gallery images; galleries generate 480×360 thumbnails and full images capped at 1920px, with focus trap, keyboard support and mobile pinch / double-tap zoom in the lightbox
+- 💻 **Code block toolbar**: language label, copy, line-wrap and line-number toggles, plus automatic fold/expand for long blocks; styled for light, dark and e-ink palettes
 - 🧮 **Math**: optional MathJax 4 loading
 - 📊 **Mermaid diagrams**: loaded on demand, follows light/dark mode and re-renders when the theme changes
 - 🎬 **Slide mode**: built on Reveal.js with title page, sections, MathJax 4 math, and the same syntax colours as the main site
-- 💬 **Comments**: Giscus integration, synced with the light/dark theme
-- 📡 **RSS**: full RSS 2.0 with content, categories and tags
-- 📈 **Google Analytics**: supports `disable` and `respectDoNotTrack`; the script is not loaded when DNT is enabled
-- 🔍 **SEO / GEO**: canonical, multilingual hreflang, Open Graph / Twitter Card, JSON-LD, sitemap, robots.txt, `llms.txt` and `llms-full.txt`
+- 💬 **Comments**: Giscus, Utterances and Waline with configurable CDN/self-hosted URLs and load-failure notices; posts also get lightweight “Helpful / Bookmark” feedback stored locally
+- 📡 **Feeds**: full RSS 2.0 and JSON Feed 1.1 with content, categories and tags; paginated lists also output `prev` / `next` links
+- 📈 **Privacy-friendly analytics**: Google Analytics, Umami, Plausible and GoatCounter, respecting DNT by default
+- 🔍 **SEO / GEO**: canonical, multilingual hreflang, Open Graph / Twitter Card, JSON-LD (`BlogPosting` + Person `@graph`, `FAQPage`, `HowTo`), sitemap, robots.txt, `llms.txt`, `llms-full.txt`, plus an IndexNow submission script
 - 🖼️ **Automatic OG share cards**: pages without a cover get a generated 1200×630 PNG share card using the active palette and a bundled CJK font subset
-- 🧪 **E2E & accessibility tests**: Playwright + axe smoke tests cover palette/theme switching, search, code toolbar, TOC, gallery and WCAG 2 A/AA
-- ✨ **Fonts**: optional LXGW WenKai loaded non-blockingly
+- 🧪 **E2E, visual & accessibility tests**: Playwright + axe cover palettes, search, code tools, TOC, gallery, third-party fallbacks and WCAG 2 A/AA; screenshot-sampled light/dark/e-ink visual checks, built-output validation and external link monitoring are included
+- ✨ **Fonts**: optional LXGW WenKai CDN, local font stylesheet, system-first mode (zero requests) or custom font stacks
 - 🗂️ **Revision history**: version picker powered by the optional `tools/revise` tool
 - 🎮 **404 page**: localized in Chinese / English / Japanese, palette-aware dinosaur game
-- 📱 **Mobile experience**: bottom navigation on small screens (optional), TOC tucked into the sidebar, responsive layout
+- 📱 **Mobile experience**: bottom navigation (optional), TOC tucked into the sidebar with automatic active-section expansion, floating back-to-top button, responsive layout
 - 📖 **Reading experience**: reading time and word count, previous / next post navigation, series navigation, reading progress bar, responsive images and galleries
 - 🖨️ **Print styles**: printing or saving as PDF hides sidebar / navigation / TOC / comments and other chrome, prints external link URLs and wraps long code
 - ♿ **Accessibility**: keyboard support, visible focus styles, `prefers-reduced-motion` fallback
@@ -94,7 +94,7 @@ enableRobotsTXT = true
 
 # Keep JSON for search and LLMS/LLMSFull for llms.txt; drop the last two if unneeded
 [outputs]
-  home = ['HTML', 'RSS', 'JSON', 'LLMS', 'LLMSFull']
+  home = ['HTML', 'RSS', 'JSON', 'JSONFeed', 'LLMS', 'LLMSFull']
   section = ['HTML', 'RSS']
 
 # Let the theme stylesheets paint code; must disable inline styles
@@ -252,14 +252,17 @@ Feeds include full article content (`<content:encoded>`), summaries, categories 
 - The standalone search page remains available via `layout: "search"`; keep `JSON` in `[outputs] home`.
 - The theme emits one `index.json` per language; both the modal and the search page load only the current language's index.
 - Space-separated keywords use AND matching across title, categories, tags and content; results highlight matches and show a context snippet.
+- Category/tag filters, sorting (relevance / default / newest / oldest), Chinese pinyin (full and initials, e.g. `rumen` matches “入门”) and simple subsequence fuzzy matching are supported. The pinyin table loads lazily on first search.
 - By default the index stores the summary (up to 300 characters) and table-of-contents headings (up to 160 characters) for a much smaller file; set `search_full_content = true` under `[params]` to index body text (up to 2000 characters per page).
 - `?q=keyword` deep links work; the search page automatically outputs `noindex, nofollow`.
 
-### Comment System (Giscus)
+### Comment System
+
+Choose `giscus`, `utterances` or `waline`; a localized fallback notice is shown if the widget fails to load.
 
 ```toml
 [params]
-  comments_provider = 'giscus'
+  comments_provider = 'giscus'  # giscus / utterances / waline
 
   [params.giscus]
     repo = 'username/repo'
@@ -270,23 +273,69 @@ Feeds include full article content (`<content:encoded>`), summaries, categories 
     lang = 'en'
     theme_light = 'light'
     theme_dark = 'dark_dimmed'
+    # giscus_js = 'https://giscus.app/client.js'
 ```
 
-Giscus is the built-in comment provider; it automatically follows the site's light/dark mode.
-
-### Google Analytics
+Utterances:
 
 ```toml
 [params]
-  analytics_provider = 'google'
+  comments_provider = 'utterances'
+  [params.utterances]
+    repo = 'owner/repo'
+    issue_term = 'pathname'   # pathname / url / title / og:title
+    label = 'comments'        # optional
+    # utterances_src = 'https://utteranc.es/client.js'
+```
+
+Waline (v3):
+
+```toml
+[params]
+  comments_provider = 'waline'
+  [params.waline]
+    server_url = 'https://waline.example.com'
+    lang = 'en'
+    # css_url = 'https://unpkg.com/@waline/client@v3/dist/waline.css'
+    # js_url = 'https://unpkg.com/@waline/client@v3/dist/waline.js'
+```
+
+Posts also show lightweight “Helpful / Bookmark” buttons stored in localStorage — no backend needed.
+
+### Analytics
+
+Google Analytics, Umami, Plausible and GoatCounter are supported. Set `analytics_disable = true` to turn everything off, or `respect_do_not_track = false` to disable DNT checks (Google still uses `[privacy.googleAnalytics]`).
+
+```toml
+[params]
+  analytics_provider = 'google'   # google / umami / plausible / goatcounter
   google_analytics = 'G-XXXXXXXXXX'
 
 [privacy.googleAnalytics]
   disable = false
   respectDoNotTrack = true
+
+# Umami
+# [params]
+#   analytics_provider = 'umami'
+#   umami_website_id = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+#   umami_src = 'https://cloud.umami.is/script.js'
+#   umami_host_url = 'https://analytics.example.com'
+
+# Plausible
+# [params]
+#   analytics_provider = 'plausible'
+#   plausible_domain = 'example.com'
+#   plausible_src = 'https://plausible.io/js/script.js'
+
+# GoatCounter
+# [params]
+#   analytics_provider = 'goatcounter'
+#   goatcounter_url = 'https://yourname.goatcounter.com/count'
+#   goatcounter_src = 'https://gc.zgo.at/count.js'
 ```
 
-The analytics script is not loaded when `disable = true` or the browser sends Do Not Track; `gtag` is configured with `anonymize_ip: true`.
+Scripts are not loaded when disabled or when DNT is enabled; Google `gtag` is configured with `anonymize_ip: true`.
 
 ### Friend Links
 
@@ -392,7 +441,35 @@ See [[hugo-guide]] and [[markdown-guide]] for more information.
 
 ### Code Block Toolbar
 
-Every fenced code block with a language (except Mermaid diagrams) gets a toolbar with a language label and a “Copy code” button that briefly shows “Copied” on success. Colours follow the active palette in light, dark and e-ink modes; code blocks in the slide template omit the toolbar.
+Every fenced code block with a language (except Mermaid diagrams) gets a toolbar:
+
+- Language label on the left
+- Copy, Wrap and Lines buttons on the right; copy briefly shows “Copied”
+- Blocks longer than `code_fold_lines` fold automatically with an expand/collapse button
+- Wrap and line-number preferences are saved in localStorage; defaults come from `code_line_numbers`, `code_wrap` and `code_fold_lines = 0` (disable folding)
+
+```toml
+[params]
+  code_line_numbers = false
+  code_wrap = false
+  code_fold_lines = 24
+```
+
+Colours follow the active palette in light, dark and e-ink modes; code blocks in the slide template omit the toolbar.
+
+### Image Optimization & Sizing
+
+- Local raster images (JPEG / PNG / WebP) emit AVIF + WebP `<source>` elements, the original format fallback, `srcset`, `width` / `height` and a 24px LQIP blurred background
+- Adjust or disable extra formats with `image_formats = ["avif", "webp"]` (empty array disables conversion)
+- Gallery thumbnails also emit AVIF / WebP and LQIP with responsive dimensions
+- Use the `image` shortcode for external images, gallery images or explicit dimensions:
+
+```markdown
+{{</* image src="pic.png" alt="Example" width="800" height="450" */>}}
+{{</* image src="https://example.com/photo.jpg" alt="External" ratio="16:9" */>}}
+```
+
+`width` / `height` prevent layout shift; `ratio` accepts values like `16:9` or `4:3`; inside a gallery page it joins the lightbox grid automatically.
 
 ### Callouts
 
@@ -442,6 +519,24 @@ Supported types: `note`, `tip`, `info`, `warning`, `important`, `caution`. Colou
 
 Both shortcodes output a responsive 16:9 container that shows a poster with a play button first and **only loads the third-party player iframe after a click** (YouTube uses `youtube-nocookie.com`). YouTube accepts an optional second argument for a custom poster image, and Bilibili accepts a poster URL as well; pass `title` to customise the accessible title. Override `.video-embed` in custom CSS if needed.
 
+### Third-party Scripts & Graceful Fallbacks
+
+MathJax, Mermaid, Reveal and Giscus URLs can point to self-hosted or mirrored assets:
+
+```toml
+[params]
+  giscus_js = 'https://giscus.app/client.js'
+  mathjax_cdn = 'https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js'
+  mermaid_cdn = 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs'
+  reveal_cdn = 'https://cdn.jsdelivr.net/npm/reveal.js@4.5.0'
+```
+
+When a script fails to load, math keeps its raw LaTeX and shows a notice, Mermaid keeps the raw diagram source with a notice, the slide template shows a failure notice instead of throwing, and comments show a localized fallback message.
+
+### Image Gallery
+
+The gallery lightbox supports arrow-key navigation, `Esc` close, Tab focus trapping, double-click / wheel zoom, and touch pinch-zoom, one-finger pan and double-tap zoom on mobile; switching images resets the zoom state.
+
 ## 🛠️ Custom Configuration
 
 ### Sidebar and Footer
@@ -471,7 +566,7 @@ Both shortcodes output a responsive 16:9 container that shows a poster with a pl
 
 ### Configuration Builder
 
-Open `tools/config-builder.html` in a browser to visually pick a palette, sidebar position, mobile navigation, search index mode and font switch, then copy the generated `hugo.toml` snippet.
+Open `tools/config-builder.html` in a browser to visually pick a palette, compile-only palette subset, sidebar position, font mode, mobile navigation, code options, search index mode and robots/llms switches, then copy the generated `hugo.toml` snippet.
 
 ### Theme Palette
 
@@ -490,13 +585,15 @@ The theme ships seven palettes, each with a light and a dark half:
 ```toml
 [params]
   palette = 'moss'   # resound, inkandcoin, moss, eink, ocean, forest or violet
+  # Optional: compile and offer only the palettes this site uses
+  palette_options = ['inkandcoin', 'moss', 'resound']
 ```
 
 `eink` is for monochrome panels: no hue, using 1px ink rules, weight and border shapes for tags, code and callouts; selection is inverted and shadows become borders.
 
 Light/dark follows the system and can be overridden manually in the sidebar; the saved choice is applied before first paint to avoid flashing. Every palette is emitted as CSS custom properties in one stylesheet keyed by `html[data-palette]`; the sidebar dropdown flips that attribute and stores the choice in localStorage. `palette` is only the initial default.
 
-To add a palette, define its light/dark halves in `assets/css/_theme-colors.scss` and add its name, label and browser chrome colours to `layouts/partials/palettes.html`. Per-site colour overrides can be passed through `theme_color`, `secondary_color`, `link_color` and their `_dark` counterparts (converted to Sass module configuration internally).
+To add a palette, define its light/dark halves in `assets/css/_theme-colors.scss` and add its name, label and browser chrome colours to `layouts/partials/palettes.html`. Per-site colour overrides can be passed through `theme_color`, `secondary_color`, `link_color` and their `_dark` counterparts (converted to Sass module configuration internally). Styles are split into content, sidebar, widgets, gallery, UI, docs and palette modules under `assets/css/`.
 
 Code colours come from the theme styles (`_syntax.scss` by day, the Monokai block in `_dark.scss` at night). Keep `[markup.highlight] noClasses = false` in the site config, otherwise Hugo emits inline colours that override the palette.
 
@@ -508,7 +605,10 @@ The theme ships complete SEO and generative-engine outputs:
 - Custom `sitemap.xml` with multilingual `hreflang`, `lastmod`, and `noindex`/search page exclusion
 - Home pages emit `llms.txt` and `llms-full.txt` with site description, key pages, article index and full text (include `"LLMS", "LLMSFull"` in `[outputs] home`; the theme defaults already do this)
 - Every page gets canonical, hreflang + x-default, Open Graph (including image dimensions and `article:*` metadata), Twitter Card, default robots directives, keywords and author
-- JSON-LD: `WebSite` + `Person` on the home page, `Article` for posts, `WebPage` elsewhere, plus three-level `BreadcrumbList`
+- JSON-LD: `WebSite` + `Person` on the home page; posts use `BlogPosting` linked to the home `Person` `@id` via `@graph`; `WebPage` elsewhere; three-level `BreadcrumbList`; front matter `faq` / `howto` emits `FAQPage` / `HowTo`
+- JSON Feed 1.1 at `/feed.json` (and per language) with auto-discovery links in the head
+- `<link rel="prev">` / `<link rel="next">` on paginated list pages
+- IndexNow: `tools/indexnow.py` collects URLs from built output or a live sitemap and submits them to Bing and others; place `<key>.txt` at the site root
 - Automatic OG share cards: when a page has no `featuredImage` / `image` or bundle cover, a 1200×630 PNG is rendered with `images.Text` using the active palette (title + site title and date); the theme ships a common CJK subset font, `params.og_font` can point to a full TTF, and `params.enable_og_image = false` disables generation
 - Extra entity metadata:
 
@@ -526,11 +626,21 @@ Pages with `layout: "search"` automatically output `noindex, nofollow`; other pa
 
 ```toml
 [params]
+  font_mode = 'default'        # default / system (zero web-font requests)
   enable_lxgw_wenkai = true
   lxgw_wenkai_cdn = 'https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.min.css'
+  # Local font stylesheet (takes priority over the remote CDN above)
+  # font_local_css = '/fonts/lxgw-wenkai.css'
+  # Custom font stacks
+  # font_body = '"Inter", system-ui, "PingFang SC", sans-serif'
+  # font_heading = '"Inter", system-ui, "PingFang SC", sans-serif'
+  # font_code = 'ui-monospace, Menlo, Consolas, monospace'
 ```
 
-LXGW WenKai is loaded from a CDN: the theme adds `preconnect` for `cdn.jsdelivr.net`, loads the stylesheet non-blockingly and includes a `<noscript>` fallback. Set `enable_lxgw_wenkai = false` to disable it, or point `lxgw_wenkai_cdn` at a self-hosted / alternative CDN URL.
+- `font_mode = 'system'` sends no web-font requests and uses system stacks for body, headings and code
+- `font_local_css` points at a self-hosted font stylesheet
+- `font_body` / `font_heading` / `font_code` accept any CSS font-family list and are compiled into CSS variables
+- In default mode LXGW WenKai loads from the CDN non-blockingly with `preconnect` and `<noscript>` fallback
 
 ### Post Expiration Warning
 
@@ -627,16 +737,36 @@ Pages without a `revisions` field render nothing and need no configuration. Manu
 
 ## 🧪 Testing
 
-The theme ships Playwright + axe smoke tests (`tests/smoke.spec.js`) and Lighthouse CI performance budgets (`lighthouserc.json`), covering palette and theme switching, the global search modal, the standalone search page, code toolbar, reading metadata / TOC / post nav / series / progress bar, mobile bottom navigation, mobile bottom navigation and back-to-top, mobile TOC expansion, sidebar focus trapping, callouts, video facades, gallery lightbox focus management, generated OG share cards, axe WCAG 2 A/AA checks, and Lighthouse Performance / Accessibility / Best Practices / SEO scores plus script, stylesheet, image, font and total transfer-size budgets on the home, article and gallery pages.
+The theme ships Playwright + axe smoke tests (`tests/smoke.spec.js`), screenshot-sampled visual regression checks (`tests/visual.spec.js`), built-output validation and Lighthouse CI budgets (`lighthouserc.json`).
+
+- Smoke tests cover palette/theme switching, search (pinyin + filters), code tools (copy / wrap / lines / fold), responsive images (AVIF / WebP / LQIP), gallery zoom, reading metadata / TOC / post nav / series / progress, mobile bottom nav and back-to-top, mobile TOC expansion, sidebar focus trap, callouts, video facade, article feedback, FAQ/HowTo structured data, JSON Feed, pagination links, generated OG cards, third-party failure fallbacks and WCAG 2 A/AA via axe
+- `tests/visual.spec.js` screenshots light / dark / e-ink pages and asserts luminance and monochrome constraints
+- `python3 tools/check_site.py exampleSite/public --base-url http://127.0.0.1:4173/` checks internal links, duplicate IDs, image alt text, taxonomy term pages, JSON / JSON-LD / XML
+- `python3 tools/check_external_links.py exampleSite/public` runs external link monitoring (scheduled weekly in CI)
+- Lighthouse budgets cover Performance, Accessibility, Best Practices, SEO and script / stylesheet / image / font / total transfer sizes on the home, article and gallery pages
 
 ```bash
 npm ci
 npx playwright install chromium
-npm test              # Playwright + axe smoke tests
-npm run lighthouse    # Lighthouse CI performance & size budgets
+npm test              # Playwright + axe smoke and visual tests
+npm run check:site    # build + internal links / HTML / JSON-LD / XML
+npm run check:links   # build + external links
+npm run lighthouse    # Lighthouse CI budgets
 ```
 
-`npm test` / `npm run lighthouse` build `exampleSite` into `exampleSite/public` (baseURL `http://127.0.0.1:4173/`), serve it with `tests/serve.py`, and run the checks; third-party CDN requests are blocked in CI for deterministic results.
+### Documentation Demo Site
+
+`exampleSite` includes live documentation pages:
+
+- `/en/docs/shortcodes/`: callouts, images, video, code blocks, math, Mermaid, wiki links
+- `/en/docs/components/`: callouts, long code toolbar, task list, tables, FAQ / HowTo structured data
+- `/en/docs/palettes/`: all palettes side by side in light and dark with component previews
+
+### Caching & Security Headers
+
+The theme's `static/_headers` provides base security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `HSTS`) and long-lived caching for fingerprinted assets on Netlify / Cloudflare Pages; `feed.json` is served as `application/feed+json`. GitHub Pages does not support custom response headers; set `params.content_security_policy` to emit a CSP meta tag instead (example in `themes/resound/hugo.toml`).
+
+`npm test` / `npm run lighthouse` / `npm run check:site` build `exampleSite` into `exampleSite/public` (baseURL `http://127.0.0.1:4173/`), serve it with `tests/serve.py`, and run the checks; third-party CDN requests are blocked in CI for deterministic results.
 
 ## 📝 License
 

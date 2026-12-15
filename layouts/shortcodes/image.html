@@ -1,0 +1,49 @@
+{{- /* image shortcode: {{< image src="..." alt="..." width="800" height="450" ratio="16:9" >}} */ -}}
+{{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" | default "" -}}
+{{- $title := .Get "title" | default "" -}}
+{{- $width := int (.Get "width" | default 0) -}}
+{{- $height := int (.Get "height" | default 0) -}}
+{{- $ratio := .Get "ratio" | default "" -}}
+{{- $img := .Page.Resources.GetMatch $src -}}
+{{- $formats := .Page.Site.Params.image_formats | default (slice "avif" "webp") -}}
+{{- if eq .Page.Layout "gallery" -}}
+  {{- $clean := replaceRE "^\\./" "" $src -}}
+  {{- $isRemote := or (hasPrefix $clean "http://") (hasPrefix $clean "https://") (hasPrefix $clean "//") -}}
+  {{- $url := $clean -}}
+  {{- if not $isRemote -}}
+    {{- if hasPrefix $clean "/" -}}{{ $url = $clean -}}
+    {{- else if $img -}}{{ $url = $img.RelPermalink -}}
+    {{- else -}}{{ $url = printf "%s%s" .Page.RelPermalink $clean -}}{{- end -}}
+  {{- end -}}
+  {{- $galleryAlt := $alt -}}
+  {{- if not $galleryAlt }}{{ $galleryAlt = replaceRE "\\.[^.]+$" "" (path.Base $src) | plainify }}{{ end -}}
+  {{- $thumb := $url -}}
+  {{- $full := $url -}}
+  {{- $tw := $width -}}
+  {{- $th := $height -}}
+  {{- if and $img (eq $img.ResourceType "image") -}}
+    {{- $sub := lower $img.MediaType.SubType -}}
+    {{- $full = $img.RelPermalink -}}
+    {{- if in (slice "jpeg" "png" "webp") $sub -}}
+      {{- $thumbRes := $img.Fill "480x360" -}}
+      {{- $thumb = $thumbRes.RelPermalink -}}
+      {{- $tw = $thumbRes.Width -}}
+      {{- $th = $thumbRes.Height -}}
+      {{- if gt $img.Width 1920 -}}{{- $full = ($img.Resize "1920x").RelPermalink -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $images := .Page.Store.Get "galleryImages" | default slice -}}
+  {{- .Page.Store.Set "galleryImages" ($images | append (dict "thumb" $thumb "thumbAvif" "" "thumbWebp" "" "lqip" "" "full" $full "alt" $galleryAlt "caption" $galleryAlt "width" $tw "height" $th "ratio" $ratio)) -}}
+{{- else -}}
+  {{- partial "responsive-image.html" (dict
+      "img" $img
+      "src" $src
+      "alt" $alt
+      "title" $title
+      "width" $width
+      "height" $height
+      "ratio" $ratio
+      "lazy" true
+      "formats" $formats) -}}
+{{- end -}}

@@ -1,0 +1,782 @@
+// Split from _components.scss
+@use "variables" as *;
+
+// Revision history selector (written by tools/cmd/revise)
+.revision-history {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: $spacing-lg;
+  padding: 6px 10px;
+  background: $code-background;
+  border: 1px solid $border-color;
+  border-radius: 8px;
+}
+
+.revision-history-label {
+  font-size: 0.9rem;
+  color: $light-text-color;
+  white-space: nowrap;
+}
+
+.revision-history-select {
+  padding: 4px 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: $text-color;
+  background: $background-color;
+  border: 1px solid $border-color;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.revision-history-select:hover {
+  border-color: $primary-color;
+}
+
+.revision-history-select:focus-visible {
+  outline: 2px solid $primary-color;
+  outline-offset: 1px;
+}
+
+.revision-history-plain {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 $spacing-lg;
+  padding: 0;
+  list-style: none;
+}
+
+// 404 page
+.error-page {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.error-code {
+  font-size: 120px;
+  font-weight: 700;
+  color: $primary-color;
+  margin: 0;
+  line-height: 1;
+}
+
+.error-message {
+  font-size: 24px;
+  color: $text-color;
+  margin: 20px 0;
+}
+
+.error-description {
+  font-size: 16px;
+  color: $light-text-color;
+  margin-bottom: 40px;
+}
+
+.game-container {
+  max-width: 600px;
+  margin: 40px auto;
+  position: relative;
+}
+
+.game-canvas {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid $border-strong-color;
+  border-radius: 8px;
+  background: $panel-background;
+  display: block;
+  margin: 0 auto;
+  cursor: pointer;
+}
+
+.game-info {
+  margin-top: 20px;
+  font-size: 14px;
+  color: $light-text-color;
+}
+
+.home-link {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 12px 30px;
+  background: $primary-color;
+  color: $on-primary-color !important;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: background 0.3s, color 0.3s;
+}
+
+.home-link:hover {
+  background: $secondary-color;
+  color: $on-primary-color !important;
+  text-decoration: none;
+}
+
+
+// Mobile bottom navigation
+.mobile-nav {
+  display: none;
+}
+
+.back-to-top-fab {
+  display: none;
+}
+
+@media (max-width: 839px) {
+  .mobile-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 8;
+    display: flex;
+    background-color: $panel-background;
+    border-top: 1px solid $border-color;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  .mobile-nav-item {
+    flex: 1 1 0;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 8px 4px 7px;
+    color: $light-text-color;
+    font-size: 12px;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-nav-item svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+  }
+
+  .mobile-nav-item span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-nav-item.active {
+    color: $primary-color;
+    font-weight: 600;
+  }
+
+  .mobile-nav-item:hover,
+  .mobile-nav-item:focus {
+    color: $primary-color;
+    text-decoration: none;
+  }
+
+  .has-mobile-nav .wrap {
+    padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .back-to-top-fab {
+    display: flex;
+    position: fixed;
+    right: 14px;
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+    z-index: 7;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid $border-color;
+    border-radius: 999px;
+    background-color: $panel-background;
+    color: $primary-color;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  }
+
+  .back-to-top-fab.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .back-to-top-fab svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+// Reading progress indicator
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.reading-progress.is-visible {
+  opacity: 1;
+}
+
+.reading-progress-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: $primary-color;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.1s linear;
+}
+
+// Article series navigation
+.post-series {
+  margin: 30px 0;
+  padding: 16px 20px;
+  background-color: $panel-background;
+  border: 1px solid $border-color;
+  border-left: 4px solid $primary-color;
+  border-radius: 6px;
+}
+
+.post-series-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.post-series-label {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: $light-text-color;
+}
+
+.post-series-name {
+  color: $text-color;
+}
+
+.post-series-progress {
+  margin-left: auto;
+  font-size: 13px;
+  color: $light-text-color;
+}
+
+.post-series-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: series;
+}
+
+.post-series-item {
+  border-top: 1px dashed $border-color;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.post-series-item:first-child {
+  border-top: 0;
+}
+
+.post-series-item a {
+  display: flex;
+  gap: 8px;
+  padding: 8px 0;
+  color: $text-color;
+  text-decoration: none;
+}
+
+.post-series-item a::before {
+  counter-increment: series;
+  content: counter(series, decimal-leading-zero);
+  flex: none;
+  padding-top: 2px;
+  font-size: 13px;
+  color: $light-text-color;
+}
+
+.post-series-item.is-current a {
+  color: $primary-color;
+  font-weight: 600;
+}
+
+.post-series-item.is-current a::before {
+  color: $primary-color;
+}
+
+.post-series-item a:hover {
+  color: $link-color;
+  text-decoration: underline;
+}
+
+
+// Global search modal
+.search-modal[hidden] {
+  display: none;
+}
+
+.search-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10vh 16px 24px;
+}
+
+.search-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.search-modal-dialog {
+  position: relative;
+  width: min(100%, 640px);
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: $background-color;
+  border: 1px solid $border-strong-color;
+  border-radius: 12px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+}
+
+.search-modal-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid $border-color;
+}
+
+.search-modal-bar > svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: $light-text-color;
+}
+
+.search-modal-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: $text-color;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.search-modal-input::placeholder {
+  color: $light-text-color;
+}
+
+.search-modal-input:focus {
+  outline: none;
+}
+
+.search-modal-close {
+  flex: none;
+  padding: 2px 7px;
+  border: 1px solid $border-color;
+  border-radius: 4px;
+  background: $panel-background;
+  color: $light-text-color;
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.search-modal-results {
+  overflow-y: auto;
+  padding: 8px;
+  min-height: 60px;
+}
+
+.search-modal-message {
+  margin: 14px 8px;
+  color: $light-text-color;
+  font-size: 14px;
+}
+
+.search-modal-result {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: $text-color;
+  text-decoration: none;
+}
+
+.search-modal-result:hover,
+.search-modal-result:focus,
+.search-modal-result.is-active {
+  background: $panel-background;
+  text-decoration: none;
+}
+
+.search-modal-result-title {
+  display: block;
+  color: $secondary-color;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.search-modal-result-meta {
+  display: block;
+  margin-top: 2px;
+  color: $light-text-color;
+  font-size: 12px;
+}
+
+.search-modal-result-snippet {
+  margin: 4px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: $quote-color;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.search-modal-result-snippet em {
+  color: $primary-color;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.search-modal-status {
+  margin: 8px 8px 4px;
+  color: $light-text-color;
+  font-size: 12px;
+}
+
+body.search-modal-open {
+  overflow: hidden;
+}
+
+.search-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid $border-color;
+}
+
+.search-filters[hidden] {
+  display: none;
+}
+
+.search-page-filters,
+#search-filters {
+  margin: 12px 0 0;
+  padding: 0;
+  border-bottom: 0;
+}
+
+.search-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: $light-text-color;
+  font-size: 12px;
+}
+
+.search-filter select {
+  max-width: 180px;
+  padding: 3px 6px;
+  border: 1px solid $border-color;
+  border-radius: 4px;
+  background: $panel-background;
+  color: $text-color;
+  font: inherit;
+  font-size: 12px;
+}
+
+
+@media (max-width: 570px) {
+  .search-modal {
+    padding: 6vh 10px 16px;
+  }
+  .search-modal-dialog {
+    max-height: 80vh;
+  }
+}
+
+// Code block toolbar
+.code-block {
+  position: relative;
+  margin-bottom: $spacing-md;
+}
+
+.code-block .highlight pre {
+  padding-top: 40px;
+}
+
+.code-toolbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px 7px 16px;
+  pointer-events: none;
+}
+
+.code-toolbar > * {
+  pointer-events: auto;
+}
+
+.code-lang {
+  color: $light-text-color;
+  font-family: $font-family-code;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.code-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.code-copy,
+.code-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid $border-color;
+  border-radius: 4px;
+  background: $panel-background;
+  color: $text-color;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.code-tool[aria-pressed="true"] {
+  color: $primary-color;
+  border-color: $primary-color;
+  background: $tag-background;
+}
+
+.code-copy svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+.code-copy:hover,
+.code-copy:focus-visible,
+.code-copy.is-copied,
+.code-tool:hover,
+.code-tool:focus-visible {
+  color: $primary-color;
+  border-color: $primary-color;
+}
+
+.code-copy.is-copied {
+  background: $tag-background;
+}
+
+.code-block.is-wrapped .highlight pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: hidden;
+}
+
+.code-block.show-lines .highlight code {
+  counter-reset: code-line;
+}
+
+.code-block.show-lines .highlight .line {
+  counter-increment: code-line;
+}
+
+.code-block.show-lines .highlight .line::before {
+  content: counter(code-line);
+  display: inline-block;
+  width: 2.2em;
+  margin-right: 0.7em;
+  text-align: right;
+  color: $light-text-color;
+  user-select: none;
+  -webkit-user-select: none;
+  opacity: 0.75;
+}
+
+.code-block.is-folded .highlight {
+  max-height: 420px;
+  overflow: hidden;
+}
+
+.code-block.is-folded .highlight pre {
+  overflow: hidden;
+}
+
+.code-fold-toggle {
+  display: none;
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  color: $primary-color;
+  background: transparent;
+}
+
+.code-block.is-folded .code-fold-toggle {
+  display: flex;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 64px;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 0 10px;
+  background: linear-gradient(to bottom, transparent, $code-background 75%);
+}
+
+.code-block.is-expanded .code-fold-toggle {
+  display: flex;
+  justify-content: center;
+  padding: 6px 0 0;
+}
+
+.code-block.is-expanded .fold-icon {
+  display: inline-block;
+  margin-right: 4px;
+  transform: rotate(180deg);
+}
+
+
+// Reading metadata and post navigation
+.post-meta-item {
+  display: inline-block;
+  margin: 2px 8px 0 0;
+  color: $light-text-color;
+  font-size: 14px;
+}
+
+.post-list-meta .post-reading-time {
+  display: inline-block;
+  margin-left: 8px;
+  color: $light-text-color;
+  font-size: 13px;
+}
+
+.post-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-md;
+  margin: 30px 0;
+}
+
+.post-nav-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid $border-color;
+  border-radius: 6px;
+  background: $panel-background;
+  color: $text-color;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+a.post-nav-item:hover,
+a.post-nav-item:focus {
+  border-color: $primary-color;
+  text-decoration: none;
+}
+
+.post-nav-label {
+  color: $light-text-color;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.post-nav-title {
+  color: $text-color;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.post-nav-next {
+  text-align: right;
+}
+
+.post-nav-placeholder {
+  visibility: hidden;
+}
+
+@media (max-width: $breakpoint-small) {
+  .post-nav {
+    grid-template-columns: 1fr;
+  }
+  .post-nav-next {
+    text-align: left;
+  }
+  .post-nav-placeholder {
+    display: none;
+  }
+}
+
+
+// Inline content links stay distinguishable without relying on colour alone.
+.post article a:not(.post-tag),
+.page article a:not(.post-tag) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}

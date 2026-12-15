@@ -1,7 +1,10 @@
 @use "sass:map";
 @use "sass:color";
+@use "sass:list";
 
 // Colour palettes — every colour the theme paints comes from here.
+// $site-palettes limits compiled palettes (configured from layouts/partials/main-css.html).
+$site-palettes: null !default;
 //
 // Seven palettes ship with the theme, each with a light and a dark half:
 //
@@ -346,6 +349,7 @@ $site-link-dark: null !default;
 }
 
 @each $name, $_map in $palettes {
+  @if not $site-palettes or list.index($site-palettes, $name) {
   $light: _tokens($name, light);
   $dark: _tokens($name, dark);
 
@@ -364,6 +368,7 @@ $site-link-dark: null !default;
   html[data-palette="#{$name}"][data-theme="dark"] {
     @include _emit-tokens($dark);
     --color-sidebar-bg: var(--color-panel);
+  }
   }
 }
 

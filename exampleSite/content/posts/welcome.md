@@ -127,7 +127,7 @@ function greet(name) {
 
 - 📖 [完整文档](https://github.com/ifeitao/hugo-theme-resound)
 - 🐛 [报告问题](https://github.com/ifeitao/hugo-theme-resound/issues)
-- 💡 [功能建议](https://github.com/ifeitao/hugo-theme-resound/discussions)
+- 💡 [功能建议](https://github.com/ifeitao/hugo-theme-resound/issues)
 
 ---
 

@@ -1,0 +1,33 @@
+name: External Link Monitor
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.172.1'
+          extended: true
+      - name: Setup Dart Sass
+        run: |
+          curl -sSL -o /tmp/dart-sass.tar.gz \
+            https://github.com/sass/dart-sass/releases/download/1.109.0/dart-sass-1.109.0-linux-x64.tar.gz
+          sudo tar -xzf /tmp/dart-sass.tar.gz -C /usr/local/lib
+          echo "/usr/local/lib/dart-sass" >> "$GITHUB_PATH"
+          /usr/local/lib/dart-sass/sass --version
+      - name: Build example site
+        run: |
+          cd exampleSite
+          hugo --gc --minify --baseURL https://hugo-theme-resound.netlify.app/ -d public
+      - name: Check external links
+        run: python3 tools/check_external_links.py exampleSite/public

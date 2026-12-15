@@ -3,6 +3,7 @@
 
   var modal = document.getElementById('search-modal');
   var pageInput = document.getElementById('search-input');
+  var core = window.ResoundSearch;
 
   // On the standalone search page the inline search box is the search UI.
   if (!modal) {
@@ -33,20 +34,32 @@
 
   var input = document.getElementById('search-modal-input');
   var resultsEl = document.getElementById('search-modal-results');
+  var filtersEl = document.getElementById('search-modal-filters');
   var indexUrl = modal.getAttribute('data-index');
-  if (!input || !resultsEl) return;
+  var pinyinUrl = modal.getAttribute('data-pinyin');
+  if (!input || !resultsEl || !core) return;
 
   var labels = {
     hint: modal.getAttribute('data-hint') || '',
     empty: modal.getAttribute('data-empty') || '',
     failed: modal.getAttribute('data-failed') || '',
     loading: modal.getAttribute('data-loading') || '',
-    total: modal.getAttribute('data-total') || '{count}'
+    total: modal.getAttribute('data-total') || '{count}',
+    category: modal.getAttribute('data-category-label') || 'Category',
+    tag: modal.getAttribute('data-tag-label') || 'Tag',
+    allCategories: modal.getAttribute('data-all-categories') || 'All categories',
+    allTags: modal.getAttribute('data-all-tags') || 'All tags',
+    sort: modal.getAttribute('data-sort-label') || 'Sort',
+    sortDefault: modal.getAttribute('data-sort-default') || 'Default order',
+    sortRelevance: modal.getAttribute('data-sort-relevance') || 'Relevance',
+    sortNewest: modal.getAttribute('data-sort-newest') || 'Newest first',
+    sortOldest: modal.getAttribute('data-sort-oldest') || 'Oldest first'
   };
 
   var data = null;
   var loading = false;
   var failed = false;
+  var filters = { category: '', tag: '', sort: 'relevance' };
   var timer = null;
   var lastFocused = null;
   var activeIndex = -1;
@@ -60,50 +73,13 @@
     return p;
   }
 
-  function escapeRegExp(s) {
-    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  }
-
-  function appendHighlighted(parent, text, regex) {
-    if (!regex) {
-      parent.appendChild(document.createTextNode(text));
-      return;
-    }
-    var last = 0;
-    var match;
-    regex.lastIndex = 0;
-    while ((match = regex.exec(text)) !== null) {
-      if (match[0].length === 0) { regex.lastIndex++; continue; }
-      if (match.index > last) {
-        parent.appendChild(document.createTextNode(text.slice(last, match.index)));
-      }
-      var em = document.createElement('em');
-      em.textContent = match[0];
-      parent.appendChild(em);
-      last = match.index + match[0].length;
-    }
-    if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
-  }
-
-  function snippet(content, regex) {
-    var index = -1;
-    var probe = new RegExp(regex.source, 'i');
-    var found = probe.exec(content);
-    if (found) index = found.index;
-    var start = index > 40 ? index - 40 : 0;
-    var end = start + 140;
-    return (start > 0 ? '…' : '') + content.slice(start, end) + (end < content.length ? '…' : '');
-  }
-
   function setActive(index) {
     activeIndex = index;
     for (var i = 0; i < currentRows.length; i++) {
       currentRows[i].classList.toggle('is-active', i === index);
       if (i === index) {
         input.setAttribute('aria-activedescendant', currentRows[i].id);
-        if (currentRows[i].scrollIntoView) {
-          currentRows[i].scrollIntoView({ block: 'nearest' });
-        }
+        if (currentRows[i].scrollIntoView) currentRows[i].scrollIntoView({ block: 'nearest' });
       }
     }
   }
@@ -132,29 +108,18 @@
       return;
     }
 
-    var terms = query.split(/\s+/).filter(Boolean);
-    var escaped = terms.map(escapeRegExp);
-    var matchers = escaped.map(function (t) { return new RegExp(t, 'i'); });
-    var highlighter = new RegExp(escaped.join('|'), 'gi');
-    var started = Date.now();
-    var found = 0;
-
+    var result = core.search(data, query, filters);
+    var highlighter = core.highlightRegex(result.terms);
+    var found = result.items.length;
     var list = document.createElement('div');
     list.className = 'search-modal-list';
 
-    for (var i = 0; i < data.length && found < 12; i++) {
-      var item = data[i];
-      var haystack = [item.title || '', item.category || '', item.tag || '', item.content || ''].join(' ');
-      var ok = true;
-      for (var t = 0; t < matchers.length; t++) {
-        if (!matchers[t].test(haystack)) { ok = false; break; }
-      }
-      if (!ok) continue;
-
+    for (var i = 0; i < result.items.length && i < 12; i++) {
+      var item = result.items[i].item;
       var row = document.createElement('a');
       row.className = 'search-modal-result';
       row.href = item.url || '#';
-      row.id = 'search-modal-result-' + found;
+      row.id = 'search-modal-result-' + i;
       row.setAttribute('role', 'option');
 
       var title = document.createElement('span');
@@ -169,7 +134,7 @@
 
       var snippetEl = document.createElement('blockquote');
       snippetEl.className = 'search-modal-result-snippet';
-      appendHighlighted(snippetEl, snippet(item.content || '', highlighter), highlighter);
+      core.appendHighlighted(snippetEl, core.makeSnippet(item.content || '', highlighter, 140), highlighter);
       row.appendChild(snippetEl);
 
       (function (target) {
@@ -182,20 +147,26 @@
       list.appendChild(row);
       currentRows.push(row);
       currentItems.push(item);
-      found++;
     }
 
     if (found) {
       resultsEl.appendChild(list);
       var status = document.createElement('p');
       status.className = 'search-modal-status';
-      var elapsed = ((Date.now() - started) / 1000).toFixed(2);
-      status.textContent = labels.total.replace('{count}', found).replace('{time}', elapsed);
+      status.textContent = labels.total.replace('{count}', found).replace('{time}', result.elapsed);
       resultsEl.appendChild(status);
       setActive(0);
     } else {
       resultsEl.appendChild(makeMessage(labels.empty));
     }
+  }
+
+  function setupFilters() {
+    if (!filtersEl || !data) return;
+    core.buildFilters(filtersEl, data, labels, function (state) {
+      filters = state;
+      render();
+    });
   }
 
   function loadIndex() {
@@ -212,6 +183,7 @@
         try {
           var parsed = JSON.parse(xhr.responseText);
           data = Array.isArray(parsed) ? parsed : [];
+          setupFilters();
           render();
         } catch (e) {
           failed = true;
@@ -233,11 +205,9 @@
     input.value = '';
     resultsEl.textContent = '';
     loadIndex();
-    if (!data && !failed) {
-      resultsEl.appendChild(makeMessage(labels.hint));
-    } else {
-      render();
-    }
+    core.loadPinyin(pinyinUrl, function () { if (data) render(); });
+    if (!data && !failed) resultsEl.appendChild(makeMessage(labels.hint));
+    else render();
     input.focus();
   }
 
@@ -258,9 +228,7 @@
   }
 
   var closers = modal.querySelectorAll('[data-search-close]');
-  for (var j = 0; j < closers.length; j++) {
-    closers[j].addEventListener('click', close);
-  }
+  for (var j = 0; j < closers.length; j++) closers[j].addEventListener('click', close);
 
   input.addEventListener('input', function () {
     clearTimeout(timer);
@@ -298,24 +266,21 @@
       close();
       return;
     }
-
     if ((event.metaKey || event.ctrlKey) && key === 'k') {
       event.preventDefault();
       if (modal.hidden) open();
       else input.focus();
       return;
     }
-
     if (key === '/' && !editable && !event.metaKey && !event.ctrlKey && !event.altKey) {
       event.preventDefault();
       if (modal.hidden) open();
       else input.focus();
       return;
     }
-
     if (!modal.hidden && event.key === 'Tab') {
       var focusable = Array.prototype.slice.call(
-        modal.querySelectorAll('input, button, a[href], [tabindex]:not([tabindex="-1"])')
+        modal.querySelectorAll('input, button, select, a[href], [tabindex]:not([tabindex="-1"])')
       ).filter(function (el) { return !el.disabled && el.offsetParent !== null; });
       if (!focusable.length) return;
       var first = focusable[0];

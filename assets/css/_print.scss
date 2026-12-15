@@ -30,8 +30,15 @@
   .gallery-lightbox,
   .footnote-popup,
   div#footnote-popup,
-  .code-toolbar {
+  .code-toolbar,
+  .code-fold-toggle,
+  .article-feedback {
     display: none !important;
+  }
+
+  .code-block.is-folded .highlight {
+    max-height: none !important;
+    overflow: visible !important;
   }
 
   .wrap,

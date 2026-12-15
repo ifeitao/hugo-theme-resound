@@ -17,28 +17,28 @@
 
 ## ✨ 特性
 
-- 🎨 **七套配色，日夜两版**：`resound`（暖陶土红）、`inkandcoin`（普鲁士蓝与棉纸）、`moss`（苔绿）、`eink`（墨水屏单色）、`ocean`（科技蓝）、`forest`（森林绿）、`violet`（紫罗兰）；全部通过 CSS 自定义属性切换，无需刷新，选择保存在 localStorage
+- 🎨 **七套配色，日夜两版**：`resound`（暖陶土红）、`inkandcoin`（普鲁士蓝与棉纸）、`moss`（苔绿）、`eink`（墨水屏单色）、`ocean`（科技蓝）、`forest`（森林绿）、`violet`（紫罗兰）；全部通过 CSS 自定义属性切换，无需刷新，选择保存在 localStorage；可用 `palette_options` 只编译站点实际需要的配色
 - 🌓 **明暗模式**：跟随系统，也可在侧边栏手动切换；首屏前应用，避免闪烁
 - 🎯 **侧边栏导航**：支持左侧或右侧，多级菜单、外链、RSS、语言切换、配色与明暗控制、友情链接、返回顶部
 - 📚 **目录 (TOC)**：Hugo 服务端生成，滚动高亮，移动端收入侧边栏 `<details>`，桌面端可隐藏
 - 📄 **列表页与分页**：section 列表页带摘要和分页；归档 / 精选按月分组；分类、标签的 terms 页与 term 页均可浏览
-- 🔍 **站内搜索**：全局搜索弹层（`⌘K` / `Ctrl+K` 或 `/` 唤起，懒加载索引、键盘上下选择）+ 独立搜索页；分语言索引、多关键词 AND 匹配、摘要高亮、输入防抖；默认只索引摘要与小标题以控制体积，可选全文索引
+- 🔍 **站内搜索**：全局搜索弹层（`⌘K` / `Ctrl+K` 或 `/` 唤起，懒加载索引、键盘上下选择）+ 独立搜索页；分语言索引、多关键词 AND 匹配、拼音与简单模糊匹配、分类 / 标签筛选、排序、摘要高亮；默认只索引摘要与小标题以控制体积，可选全文索引
 - 📝 **Wiki 链接**：`[[文件名]]` 跨文章链接，按语言缓存映射，代码 / HTML 标签内不会误替换
-- 🖼️ **图片处理**：正文本地栅格图自动生成 `srcset`；画廊生成 480×360 缩略图、灯箱大图限宽 1920，支持焦点陷阱与键盘操作
-- 💻 **代码块工具栏**：语言标签与一键复制（复制后本地化提示），与浅色 / 深色 / e-ink 配色统一
+- 🖼️ **图片处理**：正文本地栅格图自动生成 AVIF / WebP `<picture>`、响应式 `srcset`、宽高与 LQIP 模糊占位；图片 shortcode 支持外链 / 图库显式宽高或比例；画廊生成 480×360 缩略图、灯箱大图限宽 1920，支持焦点陷阱、键盘操作与移动端双击 / 双指缩放
+- 💻 **代码块工具栏**：语言标签、一键复制、自动折行与行号开关，超长代码块自动折叠 / 展开；与浅色 / 深色 / e-ink 配色统一
 - 🧮 **数学公式**：可选加载 MathJax 4
 - 📊 **Mermaid 图表**：按需加载，跟随站点明暗模式并在切换后重绘
 - 🎬 **幻灯片模式**：基于 Reveal.js，支持标题页、分节、MathJax 4 数学公式，并与主站共用同一套代码高亮样式
-- 💬 **评论系统**：Giscus 集成，自动同步明暗主题
-- 📡 **RSS 订阅**：完整 RSS 2.0，包含正文与分类 / 标签
-- 📈 **Google Analytics**：支持 `disable` 与 `respectDoNotTrack`，DNT 生效时不加载脚本
-- 🔍 **SEO / GEO**：canonical、多语言 hreflang、Open Graph / Twitter Card、JSON-LD、sitemap、robots.txt、`llms.txt` 与 `llms-full.txt`
+- 💬 **评论系统**：支持 Giscus、Utterances、Waline，可配置 CDN / 自托管地址并带加载失败提示；文章底部提供“有用 / 收藏”轻量反馈（本地保存）
+- 📡 **订阅输出**：完整 RSS 2.0 与 JSON Feed 1.1，包含正文、分类 / 标签；分页页输出 `prev` / `next` 链接
+- 📈 **隐私友好统计**：支持 Google Analytics、Umami、Plausible、GoatCounter，默认尊重 DNT，可一键切换
+- 🔍 **SEO / GEO**：canonical、多语言 hreflang、Open Graph / Twitter Card、JSON-LD（`BlogPosting` + Person `@graph`、`FAQPage`、`HowTo`）、sitemap、robots.txt、`llms.txt`、`llms-full.txt`；附带 IndexNow 推送脚本
 - 🖼️ **自动 OG 分享图**：无封面图的页面自动生成 1200×630 PNG 分享卡片，支持 7 套配色与 CJK 字体
-- 🧪 **E2E 与无障碍测试**：Playwright + axe 冒烟测试覆盖配色、搜索、代码工具栏、目录、画廊与 WCAG 2 A/AA
-- ✨ **字体**：可选霞鹜文楷，非阻塞加载
+- 🧪 **E2E、视觉与无障碍测试**：Playwright + axe 覆盖配色、搜索、代码工具、目录、画廊、第三方失败降级与 WCAG 2 A/AA；另有明暗 / e-ink 截图采样视觉回归、构建产物校验与外部链接巡检
+- ✨ **字体**：可选霞鹜文楷 CDN、本地字体、系统字体优先（零请求）或自定义 font stack
 - 🗂️ **文章修订历史**：配合可选的 `tools/revise` 工具在版本间切换
 - 🎮 **404 页面**：中英日文案、跟随配色的恐龙小游戏
-- 📱 **移动端体验**：小屏底部导航（可关）、目录收入侧边栏、响应式布局
+- 📱 **移动端体验**：小屏底部导航（可关）、目录收入侧边栏并自动展开当前章节、悬浮回到顶部、响应式布局
 - 📖 **阅读体验**：阅读时长与字数、上一篇 / 下一篇导航、系列导航、阅读进度条、响应式图片与画廊
 - 🖨️ **打印样式**：打印或存 PDF 时隐藏侧栏 / 导航 / 目录 / 评论等界面元素，展开外链 URL 并让代码自动换行
 - ♿ **可访问性**：键盘操作、可见焦点样式、`prefers-reduced-motion` 降级
@@ -94,7 +94,7 @@ enableRobotsTXT = true
 
 # 保留 JSON（搜索索引）和 LLMS/LLMSFull（llms.txt）；不需要可去掉后两者
 [outputs]
-  home = ['HTML', 'RSS', 'JSON', 'LLMS', 'LLMSFull']
+  home = ['HTML', 'RSS', 'JSON', 'JSONFeed', 'LLMS', 'LLMSFull']
   section = ['HTML', 'RSS']
 
 # 让主题样式控制代码高亮，必须关闭行内样式
@@ -253,14 +253,17 @@ RSS feed 包含文章完整内容（`<content:encoded>`）、摘要、分类与�
 - 搜索页仍可通过 `layout: "search"` 创建，并保持 `[outputs] home` 中包含 `JSON`。
 - 主题为每种语言生成独立的 `index.json`；弹层与搜索页都只加载当前语言的索引。
 - 支持空格分隔的多关键词 AND 匹配，标题、分类、标签和正文都会参与匹配；结果高亮关键词并显示上下文片段。
+- 支持分类 / 标签筛选、按相关度 / 默认 / 最新 / 最早排序，以及中文拼音全拼与首字母匹配（例如 `rumen` 可匹配“入门”）、简单子序列模糊匹配。拼音词典按需懒加载，不增加首屏负担。
 - 默认索引只包含摘要（最多 300 字符）和目录小标题（最多 160 字符），体积更小；在 `[params]` 设置 `search_full_content = true` 可切换为正文全文索引（每页最多 2000 字符）。
 - 支持 `?q=关键词` 直达搜索；搜索页自动输出 `noindex, nofollow`。
 
-### 评论系统 (Giscus)
+### 评论系统
+
+支持 `giscus`、`utterances`、`waline` 三种提供方；加载失败时会在评论区显示本地化提示。
 
 ```toml
 [params]
-  comments_provider = 'giscus'
+  comments_provider = 'giscus'  # giscus / utterances / waline
 
   [params.giscus]
     repo = 'username/repo'
@@ -271,23 +274,69 @@ RSS feed 包含文章完整内容（`<content:encoded>`）、摘要、分类与�
     lang = 'zh-CN'
     theme_light = 'light'
     theme_dark = 'dark_dimmed'
+    # giscus_js = 'https://giscus.app/client.js'
 ```
 
-目前内置的评论提供方为 Giscus；评论会自动同步站点的明暗模式。
-
-### Google Analytics
+Utterances 示例：
 
 ```toml
 [params]
-  analytics_provider = 'google'
+  comments_provider = 'utterances'
+  [params.utterances]
+    repo = 'owner/repo'
+    issue_term = 'pathname'   # pathname / url / title / og:title
+    label = 'comments'        # 可选
+    # utterances_src = 'https://utteranc.es/client.js'
+```
+
+Waline 示例（v3）：
+
+```toml
+[params]
+  comments_provider = 'waline'
+  [params.waline]
+    server_url = 'https://waline.example.com'
+    lang = 'zh-CN'
+    # css_url = 'https://unpkg.com/@waline/client@v3/dist/waline.css'
+    # js_url = 'https://unpkg.com/@waline/client@v3/dist/waline.js'
+```
+
+文章页底部还会显示“有用 / 收藏”轻量反馈按钮，状态保存在浏览器 localStorage，无需后端。
+
+### 站点统计
+
+支持 Google Analytics、Umami、Plausible、GoatCounter。可通过 `analytics_disable = true` 全局关闭，或设置 `respect_do_not_track = false` 关闭 DNT 检查（Google 继续使用 `[privacy.googleAnalytics]` 配置）。
+
+```toml
+[params]
+  analytics_provider = 'google'   # google / umami / plausible / goatcounter
   google_analytics = 'G-XXXXXXXXXX'
 
 [privacy.googleAnalytics]
   disable = false
   respectDoNotTrack = true
+
+# Umami
+# [params]
+#   analytics_provider = 'umami'
+#   umami_website_id = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+#   umami_src = 'https://cloud.umami.is/script.js'
+#   umami_host_url = 'https://analytics.example.com'
+
+# Plausible
+# [params]
+#   analytics_provider = 'plausible'
+#   plausible_domain = 'example.com'
+#   plausible_src = 'https://plausible.io/js/script.js'
+
+# GoatCounter
+# [params]
+#   analytics_provider = 'goatcounter'
+#   goatcounter_url = 'https://yourname.goatcounter.com/count'
+#   goatcounter_src = 'https://gc.zgo.at/count.js'
 ```
 
-当 `disable = true` 或浏览器发送 Do Not Track 信号时不加载统计脚本；`gtag` 配置中会传入 `anonymize_ip: true`。
+当对应开关禁用或浏览器发送 Do Not Track 信号时不加载统计脚本；Google `gtag` 配置中会传入 `anonymize_ip: true`。
 
 ### 友情链接
 
@@ -393,7 +442,35 @@ Mermaid 按需加载，`autoDark = true`（默认）时会跟随系统或手动 
 
 ### 代码块工具栏
 
-主题为所有带语言标记的 fenced 代码块（Mermaid 图表除外）自动添加顶部工具栏：左侧显示语言标签，右侧提供“复制代码”按钮，复制成功后短暂显示“已复制”。工具栏颜色使用当前配色 token，在日间、夜间与 e-ink 下保持一致；幻灯片模板中的代码块不显示工具栏。
+主题为所有带语言标记的 fenced 代码块（Mermaid 图表除外）自动添加顶部工具栏：
+
+- 左侧显示语言标签
+- 右侧提供“复制代码”“折行”“行号”按钮；复制成功后短暂显示“已复制”
+- 超过 `code_fold_lines` 行的代码块自动折叠，并显示展开 / 收起按钮
+- 折行与行号偏好保存在 localStorage；可通过 `code_line_numbers`、`code_wrap`、`code_fold_lines = 0` 调整默认行为
+
+```toml
+[params]
+  code_line_numbers = false
+  code_wrap = false
+  code_fold_lines = 24   # 设为 0 关闭长代码块折叠
+```
+
+工具栏颜色使用当前配色 token，在日间、夜间与 e-ink 下保持一致；幻灯片模板中的代码块不显示工具栏。
+
+### 图片增强与尺寸控制
+
+- 正文本地栅格图（JPEG / PNG / WebP）自动生成 AVIF 与 WebP `<source>`、原格式 fallback、`srcset`、`width` / `height` 以及 24px 的 LQIP 模糊占位背景
+- 可通过 `image_formats = ["avif", "webp"]` 调整或设为空数组关闭额外格式转换
+- 画廊缩略图同样输出 AVIF / WebP 与 LQIP，并保留响应式尺寸
+- 外链图片、图库图片或需要显式尺寸的图片可使用 `image` shortcode：
+
+```markdown
+{{</* image src="pic.png" alt="示例" width="800" height="450" */>}}
+{{</* image src="https://example.com/photo.jpg" alt="外链图" ratio="16:9" */>}}
+```
+
+`width` / `height` 用于避免布局抖动，`ratio` 支持 `16:9`、`4:3` 等写法；在画廊页中使用时会自动加入灯箱网格。
 
 ### 提示框与标注
 
@@ -443,6 +520,29 @@ Mermaid 按需加载，`autoDark = true`（默认）时会跟随系统或手动 
 
 两个 shortcode 都输出 16:9 响应式容器，默认先显示封面和播放按钮，**点击后才加载第三方播放器 iframe**（YouTube 使用 `youtube-nocookie.com` 域名）。YouTube 可通过第二个参数自定义封面图，Bilibili 也可以传入封面图 URL；`title` 参数可用于自定义无障碍标题。可在自定义 CSS 中覆盖 `.video-embed`。
 
+### 第三方脚本与加载失败降级
+
+MathJax、Mermaid、Reveal、Giscus 的地址均可配置为自托管或镜像：
+
+```toml
+[params]
+  giscus_js = 'https://giscus.app/client.js'
+  mathjax_cdn = 'https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js'
+  mermaid_cdn = 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs'
+  reveal_cdn = 'https://cdn.jsdelivr.net/npm/reveal.js@4.5.0'
+```
+
+当脚本加载失败时：
+
+- 数学公式保留原始 LaTeX，并在正文顶部显示提示
+- Mermaid 保留原始图表代码并显示提示
+- 幻灯片模板显示加载失败提示，不再抛出初始化错误
+- 评论区显示“评论组件加载失败”提示
+
+### 图片画廊
+
+画廊页的灯箱支持方向键切换、`Esc` 关闭、Tab 焦点循环、双击 / 滚轮缩放，以及移动端双指缩放、单指拖动和双击缩放；切换图片时自动重置缩放状态。
+
 ## 🛠️ 自定义配置
 
 ### 侧边栏与页脚
@@ -472,7 +572,7 @@ Mermaid 按需加载，`autoDark = true`（默认）时会跟随系统或手动 
 
 ### 配置生成器
 
-打开 `tools/config-builder.html`（浏览器直接打开即可）可以可视化选择配色、侧边栏位置、移动端导航、搜索索引模式和字体开关，并复制生成的 `hugo.toml` 配置片段。
+打开 `tools/config-builder.html`（浏览器直接打开即可）可以可视化选择配色、按需编译配色、侧边栏位置、字体模式、移动端导航、代码块选项、搜索索引模式和 robots/llms 开关，并复制生成的 `hugo.toml` 配置片段。
 
 ### 主题配色
 
@@ -491,13 +591,15 @@ Mermaid 按需加载，`autoDark = true`（默认）时会跟随系统或手动 
 ```toml
 [params]
   palette = 'moss'   # resound / inkandcoin / moss / eink / ocean / forest / violet
+  # 可选：只编译并显示站点需要的配色，减小 CSS 体积
+  palette_options = ['inkandcoin', 'moss', 'resound']
 ```
 
 `eink` 面向单色屏：没有色相，靠 1px 墨线、字重和边框形状区分标签、代码与提示框；选中文字反相，阴影换成描边。
 
 日间 / 夜间跟随系统，也可在侧边栏手动覆盖；首屏前会应用已保存的选择，避免闪烁。所有配色 token 都写成同一份 CSS 里的自定义属性（按 `html[data-palette]` 切换），下拉框只改这个属性并记在 localStorage；`palette` 只是首次访问的默认值。
 
-新增配色时，在 `assets/css/_theme-colors.scss` 写好日夜两半，再把名称、显示名和浏览器 chrome 颜色加入 `layouts/partials/palettes.html`。站点级颜色覆盖可通过 `theme_color`、`secondary_color`、`link_color` 及对应 `_dark` 参数传入（内部转为 Sass 模块配置）。
+新增配色时，在 `assets/css/_theme-colors.scss` 写好日夜两半，再把名称、显示名和浏览器 chrome 颜色加入 `layouts/partials/palettes.html`。站点级颜色覆盖可通过 `theme_color`、`secondary_color`、`link_color` 及对应 `_dark` 参数传入（内部转为 Sass 模块配置）。样式已按内容、侧边栏、组件、画廊、界面、文档与配色拆分到 `assets/css/` 下多个文件。
 
 代码高亮颜色来自主题样式（`_syntax.scss` 日间、`_dark.scss` 夜间 Monokai）。站点配置必须保留 `[markup.highlight] noClasses = false`，否则 Hugo 会生成行内颜色，覆盖主题配色。
 
@@ -509,7 +611,10 @@ Mermaid 按需加载，`autoDark = true`（默认）时会跟随系统或手动 
 - 自定义 `sitemap.xml`：带多语言 `hreflang`、`lastmod`，并排除 `noindex` / 搜索页
 - 首页输出 `llms.txt` 与 `llms-full.txt`：包含站点简介、主要页面、文章索引与全文（需在站点 `[outputs] home` 中包含 `"LLMS", "LLMSFull"`，主题默认配置已包含）
 - 每页输出：canonical、hreflang + x-default、Open Graph（含图片宽高、`article:*` 元信息）、Twitter Card、默认 robots 指令、keywords、author
-- JSON-LD：首页 `WebSite` + `Person`，文章 `Article`，其他页面 `WebPage`，以及三级 `BreadcrumbList`
+- JSON-LD：首页 `WebSite` + `Person`，文章使用 `BlogPosting` 并通过 `@graph` 关联首页 `Person` 的 `@id`，其他页面 `WebPage`，以及三级 `BreadcrumbList`；front matter 提供 `faq` / `howto` 时额外输出 `FAQPage` / `HowTo`
+- JSON Feed 1.1（`/feed.json` 及各语言 feed），并在页面 head 输出自动发现链接
+- 分页列表页输出 `<link rel="prev">` / `<link rel="next">`
+- IndexNow 推送：`tools/indexnow.py` 可从构建产物或线上 sitemap 收集 URL 并提交给 Bing 等搜索；需要把 `<key>.txt` 放在站点根目录
 - 自动 OG 分享图：页面未指定 `featuredImage` / `image` 且无 bundle 封面图时，用 `images.Text` 按当前配色生成 1200×630 PNG（标题 + 站点标题与日期）；主题内置常用 CJK 子集字体，可用 `params.og_font` 指向完整 TTF，`params.enable_og_image = false` 可关闭
 - 字体/描述等实体信息可通过以下参数补充：
 
@@ -527,11 +632,21 @@ Mermaid 按需加载，`autoDark = true`（默认）时会跟随系统或手动 
 
 ```toml
 [params]
+  font_mode = 'default'        # default / system（系统字体优先，零网络字体请求）
   enable_lxgw_wenkai = true
   lxgw_wenkai_cdn = 'https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.min.css'
+  # 本地字体样式表（设置后优先于上面的远程 CDN）
+  # font_local_css = '/fonts/lxgw-wenkai.css'
+  # 自定义字体栈
+  # font_body = '"Inter", system-ui, "PingFang SC", sans-serif'
+  # font_heading = '"Inter", system-ui, "PingFang SC", sans-serif'
+  # font_code = 'ui-monospace, Menlo, Consolas, monospace'
 ```
 
-霞鹜文楷通过 CDN 引入：主题会对 `cdn.jsdelivr.net` 添加 `preconnect`，用非阻塞方式加载样式表并提供 `<noscript>` 回退；不需要时设 `enable_lxgw_wenkai = false`，或把 `lxgw_wenkai_cdn` 换成自托管 / 其他 CDN 地址。
+- `font_mode = 'system'` 时不发任何网络字体请求，正文 / 标题 / 代码使用系统字体栈
+- `font_local_css` 用于指向本站自托管字体样式表
+- `font_body` / `font_heading` / `font_code` 支持任意 CSS font-family 列表，会写入编译后的 CSS 变量
+- 默认模式下霞鹜文楷通过 CDN 引入：主题会对 `cdn.jsdelivr.net` 添加 `preconnect`，用非阻塞方式加载样式表并提供 `<noscript>` 回退
 
 ### 文章过期警告
 
@@ -628,16 +743,36 @@ revisions:                              # 标签 → URL，主题只读这个列
 
 ## 🧪 测试
 
-主题自带 Playwright + axe 冒烟测试（`tests/smoke.spec.js`）和 Lighthouse CI 性能预算（`lighthouserc.json`），覆盖配色与明暗切换、全局搜索弹层、独立搜索页、代码工具栏、阅读信息/TOC/上下篇/系列/进度条、移动端底部导航、移动端底部导航与回到顶部、移动端目录展开、侧边栏焦点陷阱、提示框标注、视频 facade、画廊灯箱焦点管理、自动 OG 分享图、axe WCAG 2 A/AA 检查，以及首页/文章/画廊页的 Performance、Accessibility、Best Practices、SEO 分数与脚本 / 样式 / 图片 / 字体 / 总传输体积预算。
+主题自带 Playwright + axe 冒烟测试（`tests/smoke.spec.js`）、视觉回归采样测试（`tests/visual.spec.js`）、构建产物校验与 Lighthouse CI 性能预算（`lighthouserc.json`）。
+
+- 冒烟测试覆盖配色与明暗切换、搜索（含拼音与筛选）、代码工具（复制 / 折行 / 行号 / 折叠）、响应式图片（AVIF / WebP / LQIP）、画廊缩放、阅读信息/TOC/上下篇/系列/进度条、移动端底部导航与回到顶部、移动端目录展开、侧边栏焦点陷阱、提示框、视频 facade、文章反馈、FAQ/HowTo 结构化数据、JSON Feed、分页链接、自动 OG 分享图、第三方脚本失败降级、axe WCAG 2 A/AA 检查
+- `tests/visual.spec.js` 对日间 / 夜间 / e-ink 渲染结果做截图采样，校验亮度与单色约束
+- `python3 tools/check_site.py exampleSite/public --base-url http://127.0.0.1:4173/` 检查内部链接、重复 ID、图片 alt、taxonomy term 页、JSON / JSON-LD / XML
+- `python3 tools/check_external_links.py exampleSite/public` 用于外部链接巡检（CI 中每周定时运行）
+- Lighthouse 预算检查首页 / 文章 / 画廊页的 Performance、Accessibility、Best Practices、SEO 分数与脚本 / 样式 / 图片 / 字体 / 总传输体积
 
 ```bash
 npm ci
 npx playwright install chromium
-npm test              # Playwright + axe 冒烟测试
+npm test              # Playwright + axe 冒烟与视觉测试
+npm run check:site    # 构建 + 内部链接 / HTML / JSON-LD / XML 校验
+npm run check:links   # 构建 + 外部链接检查
 npm run lighthouse    # Lighthouse CI 性能与体积预算
 ```
 
-`npm test` / `npm run lighthouse` 会先将 exampleSite 构建到 `exampleSite/public`（baseURL 为 `http://127.0.0.1:4173/`），再由 `tests/serve.py` 启动本地静态服务器进行测试；CI 中外部 CDN 请求会被屏蔽以保证结果稳定。
+### 示例文档站
+
+`exampleSite` 内置了文档页面，可作为主题功能的在线演示：
+
+- `/docs/shortcodes/`：提示框、图片、视频、代码块、公式、Mermaid、Wiki 链接
+- `/docs/components/`：提示框、长代码块工具栏、任务列表、表格、FAQ / HowTo 结构化数据
+- `/docs/palettes/`：所有配色的日间 / 夜间色板与组件并排对比
+
+### 缓存与安全头
+
+主题的 `static/_headers` 为 Netlify / Cloudflare Pages 提供基础安全头（`X-Content-Type-Options`、`X-Frame-Options`、`Referrer-Policy`、`Permissions-Policy`、`HSTS`）和带指纹静态资源的长期缓存；`feed.json` 会标记为 `application/feed+json`。GitHub Pages 不支持自定义响应头，可在站点配置中设置 `params.content_security_policy` 输出 CSP meta 标签（示例见 `themes/resound/hugo.toml`）。
+
+`npm test` / `npm run lighthouse` / `npm run check:site` 会先将 exampleSite 构建到 `exampleSite/public`（baseURL 为 `http://127.0.0.1:4173/`），再由 `tests/serve.py` 启动本地静态服务器进行测试；CI 中外部 CDN 请求会被屏蔽以保证结果稳定。
 
 ## 📝 许可证
 

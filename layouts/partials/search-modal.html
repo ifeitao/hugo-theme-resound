@@ -1,10 +1,20 @@
+{{- $pinyin := resources.Get "js/pinyin-data.js" | resources.Minify | resources.Fingerprint }}
 <div class="search-modal" id="search-modal" hidden
-     data-index="{{ "index.json" | relLangURL }}"
+     data-index="{{ "index.json" | relLangURL }}" data-pinyin="{{ $pinyin.RelPermalink }}"
      data-hint="{{ i18n "searchHint" }}"
      data-empty="{{ i18n "searchEmpty" }}"
      data-failed="{{ i18n "searchFailed" }}"
      data-loading="{{ i18n "searchLoading" }}"
-     data-total="{{ i18n "searchTotal" }}">
+     data-total="{{ i18n "searchTotal" }}"
+     data-category-label="{{ i18n "searchCategory" }}"
+     data-tag-label="{{ i18n "searchTag" }}"
+     data-sort-label="{{ i18n "searchSort" }}"
+     data-all-categories="{{ i18n "searchAllCategories" }}"
+     data-all-tags="{{ i18n "searchAllTags" }}"
+     data-sort-default="{{ i18n "searchSortDefault" }}"
+     data-sort-relevance="{{ i18n "searchSortRelevance" }}"
+     data-sort-newest="{{ i18n "searchSortNewest" }}"
+     data-sort-oldest="{{ i18n "searchSortOldest" }}">
   <div class="search-modal-backdrop" data-search-close></div>
   <div class="search-modal-dialog" role="dialog" aria-modal="true" aria-label="{{ i18n "search" }}">
     <div class="search-modal-bar">
@@ -15,6 +25,7 @@
              autocomplete="off" autocapitalize="off" spellcheck="false">
       <button type="button" class="search-modal-close" data-search-close aria-label="{{ i18n "close" | default "Close" }}" title="{{ i18n "close" | default "Close" }}">Esc</button>
     </div>
+    <div class="search-filters" id="search-modal-filters" hidden></div>
     <div class="search-modal-results" id="search-modal-results" aria-live="polite"></div>
   </div>
 </div>

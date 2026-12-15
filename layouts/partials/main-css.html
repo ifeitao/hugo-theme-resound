@@ -1,22 +1,43 @@
 {{/*
-  Compile the single stylesheet (all palettes as CSS custom properties) and
-  return the fingerprinted resource.
+  Compile the single stylesheet and return the fingerprinted resource.
 
-  Call: partial "main-css.html" (dict "overrides" $overrides)
+  Call: partial "main-css.html" (dict "overrides" $overrides "palettes" $paletteNames "fonts" $fontConfig)
 
-  Per-site colour overrides are passed as module configuration to theme-colors;
-  the generated entry content changes with the overrides, so Hugo's Sass cache
-  cannot serve a stale stylesheet.
+  Palette filtering, colour overrides and font choices are passed as Sass
+  module configuration. The generated entry content changes with every option,
+  so Hugo's Sass cache cannot serve a stale stylesheet.
 */}}
 {{- $overrides := .overrides -}}
-{{- $config := slice -}}
+{{- $palettes := .palettes -}}
+{{- $fonts := .fonts | default dict -}}
+{{- $themeConfig := slice -}}
 {{- range $key, $value := $overrides -}}
-  {{- $config = $config | append (printf "$%s: %s" $key $value) -}}
+  {{- $themeConfig = $themeConfig | append (printf "$%s: %s" $key $value) -}}
 {{- end -}}
-{{- $entry := "@use \"main\";\n" -}}
-{{- if $config -}}
-  {{- $entry = printf "@use \"theme-colors\" with (\n  %s\n);\n@use \"main\";\n" (delimit $config ",\n  ") -}}
+{{- if and $palettes (lt (len $palettes) 7) -}}
+  {{- $quoted := slice -}}
+  {{- range $palettes -}}{{- $quoted = $quoted | append (printf "\"%s\"" .) -}}{{- end -}}
+  {{- $themeConfig = $themeConfig | append (printf "$site-palettes: (%s)" (delimit $quoted ", ")) -}}
 {{- end -}}
+{{- $fontConfig := slice -}}
+{{- range $key, $value := $fonts -}}
+  {{- if $value -}}
+    {{- if in (slice "site-font-mode") $key -}}
+      {{- $fontConfig = $fontConfig | append (printf "$%s: \"%s\"" $key $value) -}}
+    {{- else -}}
+      {{- $fontConfig = $fontConfig | append (printf "$%s: (%s)" $key $value) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $entryLines := slice -}}
+{{- if $themeConfig -}}
+  {{- $entryLines = $entryLines | append (printf "@use \"theme-colors\" with (\n  %s\n);" (delimit $themeConfig ",\n  ")) -}}
+{{- end -}}
+{{- if $fontConfig -}}
+  {{- $entryLines = $entryLines | append (printf "@use \"fonts\" with (\n  %s\n);" (delimit $fontConfig ",\n  ")) -}}
+{{- end -}}
+{{- $entryLines = $entryLines | append "@use \"main\";" -}}
+{{- $entry := printf "%s\n" (delimit $entryLines "\n") -}}
 {{- $sig := md5 $entry -}}
 {{- $generated := resources.FromString (printf "css/_entry-%s.scss" $sig) $entry -}}
 {{- $scssOptions := dict "targetPath" (printf "css/main-%s.css" $sig) "enableSourceMap" false -}}

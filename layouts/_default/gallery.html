@@ -25,9 +25,21 @@
           data-index="{{ $index }}"
           data-full="{{ $image.full }}"
           data-alt="{{ $image.alt }}"
-          data-caption="{{ $image.caption }}">
-          <span class="gallery-thumb">
-            <img src="{{ $image.thumb }}" alt="{{ $image.alt }}" loading="{{ if eq $index 0 }}eager{{ else }}lazy{{ end }}" decoding="async"{{ if gt $image.width 0 }} width="{{ $image.width }}" height="{{ $image.height }}"{{ end }}>
+          data-caption="{{ $image.caption }}"{{ with $image.ratio }} data-ratio="{{ . }}"{{ end }}>
+          <span class="gallery-thumb"{{ with $image.ratio }} style="aspect-ratio: {{ . | replaceRE ":" " / " }}"{{ end }}>
+            {{- if or $image.thumbAvif $image.thumbWebp }}
+            <picture class="gallery-picture">
+              {{- with $image.thumbAvif }}
+              <source type="image/avif" srcset="{{ . }}">
+              {{- end }}
+              {{- with $image.thumbWebp }}
+              <source type="image/webp" srcset="{{ . }}">
+              {{- end }}
+              <img src="{{ $image.thumb }}" alt="{{ $image.alt }}" loading="{{ if eq $index 0 }}eager{{ else }}lazy{{ end }}" decoding="async"{{ if gt $image.width 0 }} width="{{ $image.width }}" height="{{ $image.height }}"{{ end }}{{ with $image.lqip }} style="{{ printf "background-image:url(%s);background-size:cover;background-position:center" . | safeCSS }}"{{ end }}>
+            </picture>
+            {{- else }}
+            <img src="{{ $image.thumb }}" alt="{{ $image.alt }}" loading="{{ if eq $index 0 }}eager{{ else }}lazy{{ end }}" decoding="async"{{ if gt $image.width 0 }} width="{{ $image.width }}" height="{{ $image.height }}"{{ end }}{{ with $image.lqip }} style="{{ printf "background-image:url(%s);background-size:cover;background-position:center" . | safeCSS }}"{{ end }}>
+            {{- end }}
           </span>
         </button>
       {{ end }}

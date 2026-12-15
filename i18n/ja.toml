@@ -278,3 +278,69 @@ other = "重要"
 
 [calloutCaution]
 other = "注意喚起"
+
+[wrapCode]
+other = "折り返し"
+
+[lineNumbers]
+other = "行番号"
+
+[expandCode]
+other = "コードを展開"
+
+[collapseCode]
+other = "コードを折りたたむ"
+
+[searchCategory]
+other = "カテゴリ"
+
+[searchTag]
+other = "タグ"
+
+[searchSort]
+other = "並び替え"
+
+[searchAllCategories]
+other = "すべてのカテゴリ"
+
+[searchAllTags]
+other = "すべてのタグ"
+
+[searchSortDefault]
+other = "デフォルト順"
+
+[searchSortRelevance]
+other = "関連度順"
+
+[searchSortNewest]
+other = "新しい順"
+
+[searchSortOldest]
+other = "古い順"
+
+[commentsLoadFailed]
+other = "コメントウィジェットの読み込みに失敗しました。後でもう一度お試しください。"
+
+[mathjaxFailed]
+other = "数式レンダラーを読み込めませんでした。下に元の数式を表示しています。"
+
+[mermaidFailed]
+other = "図のレンダラーを読み込めませんでした。下に元のコードを表示しています。"
+
+[revealFailed]
+other = "スライドスクリプトを読み込めませんでした。ネットワークや CDN 設定を確認してください。"
+
+[articleHelpful]
+other = "この記事は役に立ちましたか？"
+
+[helpful]
+other = "役に立つ"
+
+[helpfulDone]
+other = "役に立ったと記録済み"
+
+[bookmark]
+other = "ブックマーク"
+
+[bookmarked]
+other = "ブックマーク済み"

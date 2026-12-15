@@ -1,0 +1,28 @@
+// Font tokens. Values can be configured per site from layouts/partials/main-css.html.
+$site-font-mode: "default" !default;
+$site-font-body: null !default;
+$site-font-heading: null !default;
+$site-font-code: null !default;
+
+$lxgw-body: "LXGW WenKai", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+$lxgw-heading: "LXGW WenKai", "Noto Sans CJK SC", "Source Han Sans SC", Helvetica, Arial, sans-serif;
+$lxgw-code: "Noto Sans Mono CJK SC", Menlo, Monaco, "Courier New", monospace;
+
+$system-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+$system-heading: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+$system-code: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+$default-body: $lxgw-body;
+$default-heading: $lxgw-heading;
+$default-code: $lxgw-code;
+@if $site-font-mode == "system" {
+  $default-body: $system-body;
+  $default-heading: $system-heading;
+  $default-code: $system-code;
+}
+
+:root {
+  --font-body: #{$site-font-body or $default-body};
+  --font-heading: #{$site-font-heading or $default-heading};
+  --font-code: #{$site-font-code or $default-code};
+}

@@ -44,7 +44,7 @@
       <guid>{{ .Permalink }}</guid>
       <description>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | html }}{{ end }}</description>
       {{- if .Content -}}
-      <content:encoded>{{ printf "<![CDATA[%s]]>" .Content | safeHTML }}</content:encoded>
+      <content:encoded>{{ printf "<![CDATA[%s]]>" (partial "strip-toolbar.html" (string .Content)) | safeHTML }}</content:encoded>
       {{- end -}}
       {{- range .Params.categories -}}
       <category>{{ . }}</category>

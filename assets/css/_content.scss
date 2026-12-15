@@ -1,0 +1,361 @@
+// Split from _components.scss
+@use "variables" as *;
+
+// Components
+@use "variables" as *;
+
+// Code
+code, pre {
+  font-family: $font-family-code;
+}
+
+code {
+  padding: 3px 8px;
+  font-size: 13px;
+  color: $code-inline-color;
+  background-color: $code-inline-background;
+  border-radius: 3px;
+}
+
+pre {
+  display: block;
+  max-width: 100%;
+  margin-top: 0;
+  padding: 16px;
+  font-size: 13px;
+  overflow: auto;
+  line-height: 1.4;
+  white-space: pre;
+  word-break: break-all;
+  word-wrap: break-word;
+}
+
+/* Light background only for non-syntax-highlighted code blocks */
+pre:not(.chroma) {
+  background-color: $code-background;
+}
+
+pre code {
+  padding: 0;
+  font-size: 100%;
+  color: inherit;
+  background-color: transparent;
+}
+
+pre code table {
+  margin-bottom: 0;
+}
+
+// Quotes
+blockquote {
+  padding: $spacing-sm $spacing-xl;
+  margin: $spacing-sm 0;
+  color: $quote-color;
+  background-color: $code-background;
+  border-left: 4px solid $border-strong-color;
+}
+
+blockquote p:last-child, 
+blockquote ol:last-child, 
+blockquote ul:last-child, 
+blockquote dl:last-child, 
+blockquote blockquote:last-child {
+  margin-bottom: 0;
+}
+
+.post img,
+.page img,
+#footnote-popup img {
+  display: block;
+  max-width: 100%;
+  margin: 0 0 $spacing-md;
+  border-radius: 5px;
+}
+
+// Tables
+table {
+  margin-bottom: $spacing-md;
+  width: 100%;
+  border: 1px solid $border-strong-color;
+  border-collapse: collapse;
+}
+
+td, th {
+  padding: 4px 8px;
+  border: 1px solid $border-strong-color;
+}
+
+th:first-child {
+  min-width: 80px;
+}
+
+tbody tr:nth-child(odd) td,
+tbody tr:nth-child(odd) th {
+  background-color: $code-background;
+}
+
+// TOC
+.toc {
+  display: none;
+}
+
+.toc-mobile {
+  border-top: 1px solid rgba(255, 255, 255, .1);
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.toc-mobile summary::-webkit-details-marker { display: none; }
+
+.toc-mobile summary::after {
+  content: "▾";
+  float: right;
+  font-size: 12px;
+  opacity: .7;
+}
+
+.toc-mobile[open] summary::after { transform: rotate(180deg); }
+
+.toc-mobile .toc-nav {
+  padding: 4px 0 8px;
+  overflow-y: auto;
+  max-height: 60vh;
+}
+
+.toc-mobile .toc-nav ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.toc-mobile .toc-nav > ul { padding-left: 12px; }
+
+.toc-mobile .toc-nav li { list-style: none; }
+
+.toc-mobile .toc-nav a {
+  display: block;
+  padding: 4px 6px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, .8);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toc-mobile .toc-nav a:hover { color: #fff; }
+
+.toc-mobile .toc-nav li.toc-has-children {
+  position: relative;
+}
+
+.toc-mobile .toc-nav li.toc-collapsed > ul {
+  display: none;
+}
+
+.toc-mobile .toc-nav a {
+  padding-right: 28px;
+}
+
+.toc-mobile .toc-toggle {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, .75);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.toc-mobile .toc-toggle::before {
+  content: "▾";
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+
+.toc-mobile .toc-nav li.toc-collapsed > .toc-toggle::before {
+  transform: rotate(-90deg);
+}
+
+.toc-mobile .toc-toggle:hover,
+.toc-mobile .toc-toggle:focus {
+  color: #fff;
+}
+
+@media (min-width: $breakpoint-xl) {
+  .has-toc .container {
+    max-width: 1100px;
+  }
+
+  .has-toc .post, .has-toc .page {
+    width: 660px;
+    margin: 0 40px 0 100px;
+    float: left;
+  }
+
+  .has-toc .toc {
+    font-size: 14px;
+    font-family: "Helvetica Neue", Helvetica, Arial, "Hiragino Sans GB", "Microsoft Yahei", sans-serif;
+    display: block;
+    width: 220px;
+    margin: auto;
+    float: left;
+  }
+
+  .has-toc .toc-nav {
+    overflow-y: auto;
+  }
+
+  .has-toc .affix {
+    position: fixed;
+    top: 20px;
+    width: 220px;
+  }
+
+  .has-toc .affix-top {
+    position: static;
+    width: 220px;
+  }
+
+  .has-toc .toc-nav ul {
+    list-style: none;
+    margin: 0;
+    padding-left: 0;
+  }
+
+  .has-toc .toc-nav li {
+    list-style: none;
+  }
+
+  .has-toc .toc-nav li > a {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    display: block;
+    padding: 8px 10px 8px 25px;
+    border-left: 1px solid $border-color;
+    color: $light-text-color;
+    text-decoration: none;
+  }
+
+  .has-toc .toc-nav li > a:hover {
+    color: $secondary-color;
+    border-left-color: $secondary-color;
+  }
+
+  .has-toc .toc-nav ul ul {
+    display: none;
+  }
+
+  .has-toc .toc-nav ul ul li > a {
+    padding-left: 35px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    font-size: 13px;
+  }
+
+  .has-toc .toc-nav ul ul ul li > a { padding-left: 45px; }
+  .has-toc .toc-nav ul ul ul ul li > a { padding-left: 55px; }
+  .has-toc .toc-nav ul ul ul ul ul li > a { padding-left: 65px; }
+  .has-toc .toc-nav ul ul ul ul ul ul li > a { padding-left: 75px; }
+
+  .has-toc .toc-nav li.active > ul {
+    display: block;
+  }
+
+  .has-toc .toc-nav li.active > a {
+    color: $secondary-color;
+    border-left-color: $secondary-color;
+  }
+}
+
+// Section post list
+.post-list {
+  margin: 0 0 $spacing-xl;
+}
+
+.post-list-item {
+  padding: $spacing-md 0;
+  border-bottom: 1px solid $border-color;
+}
+
+.post-list-item:last-child {
+  border-bottom: 0;
+}
+
+.post-list-title {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.post-list-title a {
+  color: $secondary-color;
+  text-decoration: none;
+}
+
+.post-list-title a:hover {
+  text-decoration: underline;
+}
+
+.post-list-meta {
+  margin-bottom: 6px;
+}
+
+.post-list-meta .post-date {
+  float: none;
+  margin-right: 8px;
+}
+
+.post-list-summary {
+  margin: 0;
+  color: $light-text-color;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.post-list-empty {
+  color: $light-text-color;
+}
+
+// Pagination
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-md;
+  margin-bottom: 36px;
+}
+
+.pagination-info {
+  color: $light-text-color;
+  font-size: 14px;
+}
+
+.pagination-link {
+  font-size: 14px;
+  font-family: $font-family-heading;
+  font-weight: 500;
+  line-height: 22px;
+  cursor: pointer;
+  padding: 2px 14px;
+  display: inline-block;
+  color: $primary-color;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  border: 1px solid $primary-color;
+  border-radius: 4px;
+}
+
+.pagination-link:hover {
+  background-color: $primary-color;
+  color: $on-primary-color;
+  text-decoration: none;
+}
+

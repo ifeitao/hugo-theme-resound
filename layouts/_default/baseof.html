@@ -7,7 +7,7 @@
   {{ $paletteChrome = merge $paletteChrome (dict .name (dict "light" .light "dark" .dark)) }}
 {{ end }}
 {{ $paletteName := .Site.Params.palette | default "resound" }}
-{{ if not (in $paletteNames $paletteName) }}{{ $paletteName = "resound" }}{{ end }}
+{{ if not (in $paletteNames $paletteName) }}{{ $paletteName = index $paletteNames 0 | default "resound" }}{{ end }}
 {{ $sidebarPosition := .Site.Params.sidebar_position | default "right" }}
 {{ if not (in (slice "left" "right") $sidebarPosition) }}{{ $sidebarPosition = "right" }}{{ end }}
 {{ $mobileNav := ne .Site.Params.enable_mobile_nav false }}
@@ -17,6 +17,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
+    {{ with .Site.Params.content_security_policy }}<meta http-equiv="Content-Security-Policy" content="{{ . }}">{{ end }}
     <title>
         {{- if or .IsHome (eq .Title .Site.Title) -}}
             {{ .Site.Title }}
@@ -35,7 +36,12 @@
     {{ with .Site.Params.theme_color_dark }}{{ $overrides = merge $overrides (dict "site-primary-dark" .) }}{{ end }}
     {{ with .Site.Params.secondary_color_dark }}{{ $overrides = merge $overrides (dict "site-secondary-dark" .) }}{{ end }}
     {{ with .Site.Params.link_color_dark }}{{ $overrides = merge $overrides (dict "site-link-dark" .) }}{{ end }}
-    {{ $css := partial "main-css.html" (dict "overrides" $overrides) }}
+    {{ $fonts := dict }}
+    {{ with .Site.Params.font_mode }}{{ $fonts = merge $fonts (dict "site-font-mode" .) }}{{ end }}
+    {{ with .Site.Params.font_body }}{{ $fonts = merge $fonts (dict "site-font-body" .) }}{{ end }}
+    {{ with .Site.Params.font_heading }}{{ $fonts = merge $fonts (dict "site-font-heading" .) }}{{ end }}
+    {{ with .Site.Params.font_code }}{{ $fonts = merge $fonts (dict "site-font-code" .) }}{{ end }}
+    {{ $css := partial "main-css.html" (dict "overrides" $overrides "palettes" $paletteNames "fonts" $fonts) }}
     <link rel="stylesheet" href="{{ $css.Permalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
     <script>
     /* Apply the palette the reader picked last time before the body paints.
@@ -51,12 +57,22 @@
     {{ partial "theme-init.html" . }}
     {{ $syntax := resources.Get "css/_syntax.scss" | css.Sass | resources.Minify | resources.Fingerprint }}
     <link rel="stylesheet" href="{{ $syntax.Permalink }}" integrity="{{ $syntax.Data.Integrity }}" crossorigin="anonymous"> 
-    {{ if .Site.Params.enable_lxgw_wenkai }}
-    {{ if in .Site.Params.lxgw_wenkai_cdn "cdn.jsdelivr.net" }}
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    {{ end }}
-    <link rel="stylesheet" href="{{ .Site.Params.lxgw_wenkai_cdn }}" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="{{ .Site.Params.lxgw_wenkai_cdn }}"></noscript>
+    {{ $fontMode := .Site.Params.font_mode | default "default" }}
+    {{ if ne $fontMode "system" }}
+      {{ with .Site.Params.font_local_css }}
+      <link rel="stylesheet" href="{{ . | relURL }}" media="print" onload="this.media='all'">
+      <noscript><link rel="stylesheet" href="{{ . | relURL }}"></noscript>
+      {{ else }}
+        {{ if .Site.Params.enable_lxgw_wenkai }}
+        {{ with .Site.Params.lxgw_wenkai_cdn }}
+        {{ if in . "cdn.jsdelivr.net" }}
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+        {{ end }}
+        <link rel="stylesheet" href="{{ . }}" media="print" onload="this.media='all'">
+        <noscript><link rel="stylesheet" href="{{ . }}"></noscript>
+        {{ end }}
+        {{ end }}
+      {{ end }}
     {{ end }}
     <!-- Favicon -->
     <link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}">
@@ -66,7 +82,7 @@
     <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
     <link rel="shortcut icon" href="{{ "favicon.ico" | relURL }}">
     <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
-    {{ $chrome := or (index $paletteChrome $paletteName) (index $paletteChrome "resound") }}
+    {{ $chrome := or (index $paletteChrome $paletteName) (index $paletteChrome "resound") (dict "light" "#ffffff" "dark" "#000000") }}
     <meta name="theme-color" id="theme-color-light" content="{{ .Site.Params.theme_color | default $chrome.light }}" media="(prefers-color-scheme: light)">
     <meta name="theme-color" id="theme-color-dark" content="{{ .Site.Params.theme_color_dark | default $chrome.dark }}" media="(prefers-color-scheme: dark)">
     <script type="application/json" id="palette-chrome">{{ $paletteChrome | jsonify | safeJS }}</script>
@@ -111,7 +127,9 @@
                     }
                 };
             </script>
-            <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+            {{ $mathjaxCDN := .Site.Params.mathjax_cdn | default "https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js" }}
+            <script id="MathJax-script" async src="{{ $mathjaxCDN }}" onerror="document.documentElement.classList.add('mathjax-failed');"></script>
+            <p class="third-party-fallback math-fallback" role="status">{{ i18n "mathjaxFailed" | default "Math renderer failed to load; showing raw formulas." }}</p>
             {{ end }}
 
             {{ block "main" . }}{{ end }}
@@ -119,8 +137,12 @@
                  render hook's Store flag is available. */}}
             {{ $hasMermaid := or (.Store.Get "hasMermaid") (in .RawContent "```mermaid") .Params.mermaid }}
             {{ if $hasMermaid }}
+            {{ $mermaidCDN := .Site.Params.mermaid_cdn | default "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs" }}
+            <p class="third-party-fallback mermaid-fallback" role="status">{{ i18n "mermaidFailed" | default "Diagram renderer failed to load; showing raw diagram source." }}</p>
             <script type="module">
-                import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+                const mermaidURL = {{ $mermaidCDN | jsonify | safeJS }};
+                import(mermaidURL).then(function (mod) {
+                const mermaid = mod.default;
                 const autoDark = {{ if .Site.Params.mermaid.autoDark }}true{{ else }}false{{ end }};
                 const startOnLoad = {{ if or (eq .Site.Params.mermaid.startOnLoad false) (eq .Site.Params.mermaid.startOnLoad true) }}{{ .Site.Params.mermaid.startOnLoad }}{{ else }}true{{ end }};
                 const baseCfg = {
@@ -173,6 +195,9 @@
                 } else {
                     mermaid.initialize(Object.assign({}, baseCfg, { startOnLoad: false, theme: currentTheme() }));
                 }
+                }).catch(function () {
+                    document.documentElement.classList.add('mermaid-failed');
+                });
             </script>
             {{ end }}
 

@@ -60,6 +60,14 @@
 {{- with .Site.Home.OutputFormats.Get "LLMS" }}
 <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="llms.txt">
 {{- end }}
+{{- with .Site.Home.OutputFormats.Get "JSONFeed" }}
+<link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Site.Title }} JSON Feed">
+{{- end }}
+{{- if eq .Kind "section" }}
+  {{- $paginator := .Paginator }}
+  {{- if $paginator.HasPrev }}<link rel="prev" href="{{ $paginator.Prev.URL | absURL }}">{{ end }}
+  {{- if $paginator.HasNext }}<link rel="next" href="{{ $paginator.Next.URL | absURL }}">{{ end }}
+{{- end }}
 <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ "sitemap.xml" | absURL }}">
 
 {{- /* Open Graph & Twitter */ -}}
@@ -154,26 +162,29 @@
   {{- with $sameAs }}{{ $person = merge $person (dict "sameAs" .) }}{{ end -}}
   <script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
 {{- else if $isArticle -}}
-  {{- $article := dict
-      "@context" "https://schema.org"
-      "@type" "Article"
+  {{- $personRef := dict "@type" "Person" "@id" (printf "%s#person" .Site.Home.Permalink) "name" $authorName -}}
+  {{- if $authorURL }}{{ $personRef = merge $personRef (dict "url" $authorURL) }}{{ end -}}
+  {{- if $sameAs }}{{ $personRef = merge $personRef (dict "sameAs" $sameAs) }}{{ end -}}
+  {{- $posting := dict
+      "@type" "BlogPosting"
+      "@id" (printf "%s#article" .Permalink)
       "headline" .Title
       "description" ($desc | default "")
       "url" .Permalink
       "datePublished" (.PublishDate | default .Date | time.Format "2006-01-02T15:04:05Z07:00")
       "dateModified" (.Lastmod | time.Format "2006-01-02T15:04:05Z07:00")
       "inLanguage" .Site.Language.Locale
-      "author" $authorDict
+      "author" (dict "@id" (printf "%s#person" .Site.Home.Permalink))
       "publisher" $publisher
       "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
       "isPartOf" $websiteRef
       "image" (slice $image)
     -}}
   {{- $reading := partial "reading-meta.html" . -}}
-  {{- with $reading.Count }}{{ $article = merge $article (dict "wordCount" .) }}{{ end -}}
-  {{- with .Params.categories }}{{ $article = merge $article (dict "articleSection" (index . 0)) }}{{ end -}}
-  {{- with .Params.tags }}{{ $article = merge $article (dict "keywords" (delimit . ", ")) }}{{ end -}}
-  <script type="application/ld+json">{{ $article | jsonify | safeJS }}</script>
+  {{- with $reading.Count }}{{ $posting = merge $posting (dict "wordCount" .) }}{{ end -}}
+  {{- with .Params.categories }}{{ $posting = merge $posting (dict "articleSection" (index . 0)) }}{{ end -}}
+  {{- with .Params.tags }}{{ $posting = merge $posting (dict "keywords" (delimit . ", ")) }}{{ end -}}
+  <script type="application/ld+json">{{ (dict "@context" "https://schema.org" "@graph" (slice $posting $personRef)) | jsonify | safeJS }}</script>
 {{- else -}}
   {{- $webpage := dict
       "@context" "https://schema.org"
@@ -187,6 +198,36 @@
     -}}
   <script type="application/ld+json">{{ $webpage | jsonify | safeJS }}</script>
 {{- end -}}
+{{- with .Params.faq -}}
+  {{- $questions := slice -}}
+  {{- range . -}}
+    {{- $q := index . "question" | default (index . "q") | default "" -}}
+    {{- $a := index . "answer" | default (index . "a") | default "" | plainify | htmlUnescape -}}
+    {{- if and $q $a -}}
+      {{- $questions = $questions | append (dict "@type" "Question" "name" $q "acceptedAnswer" (dict "@type" "Answer" "text" $a)) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $questions -}}
+  <script type="application/ld+json">{{ (dict "@context" "https://schema.org" "@type" "FAQPage" "mainEntity" $questions) | jsonify | safeJS }}</script>
+  {{- end -}}
+{{- end -}}
+{{- with .Params.howto -}}
+  {{- $howto := . -}}
+  {{- $steps := slice -}}
+  {{- range ($howto.steps | default slice) -}}
+    {{- $name := index . "name" | default (index . "title") | default "" -}}
+    {{- $text := index . "text" | default (index . "description") | default "" | plainify | htmlUnescape -}}
+    {{- if $name -}}
+      {{- $step := dict "@type" "HowToStep" "name" $name "text" $text -}}
+      {{- with index . "url" }}{{ $step = merge $step (dict "url" .) }}{{ end -}}
+      {{- $steps = $steps | append $step -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $how := dict "@context" "https://schema.org" "@type" "HowTo" "name" ($howto.name | default .Title) "description" ($howto.description | default $desc | default "") "step" $steps -}}
+  {{- with $howto.totalTime }}{{ $how = merge $how (dict "totalTime" .) }}{{ end -}}
+  <script type="application/ld+json">{{ $how | jsonify | safeJS }}</script>
+{{- end -}}
+
 {{- if not $isHome -}}
   {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" .Site.Home.Title "item" .Site.Home.Permalink) -}}
   {{- $pos := 2 -}}

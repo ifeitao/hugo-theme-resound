@@ -422,6 +422,88 @@
 })();
 
 
+(function(){ // code block tools: wrap, line numbers, fold long blocks
+  var blocks = document.querySelectorAll('.code-block');
+  if (!blocks.length) return;
+  var LS_WRAP = 'resound-code-wrap';
+  var LS_LINES = 'resound-code-lines';
+
+  function syncButtons() {
+    var wrapOn = blocks[0] && blocks[0].classList.contains('is-wrapped');
+    var linesOn = blocks[0] && blocks[0].classList.contains('show-lines');
+    for (var i = 0; i < blocks.length; i++) {
+      var w = blocks[i].querySelector('[data-code-wrap]');
+      var l = blocks[i].querySelector('[data-code-lines]');
+      if (w) w.setAttribute('aria-pressed', blocks[i].classList.contains('is-wrapped') ? 'true' : 'false');
+      if (l) l.setAttribute('aria-pressed', blocks[i].classList.contains('show-lines') ? 'true' : 'false');
+    }
+  }
+
+  function countLines(block) {
+    var lineEls = block.querySelectorAll('.highlight .line');
+    if (lineEls.length) return lineEls.length;
+    var pre = block.querySelector('pre');
+    if (!pre) return 0;
+    return (pre.textContent || '').replace(/\n$/, '').split('\n').length;
+  }
+
+  function setFold(block, btn, folded) {
+    block.classList.toggle('is-folded', folded);
+    block.classList.toggle('is-expanded', !folded);
+    btn.setAttribute('aria-expanded', folded ? 'false' : 'true');
+    var label = folded ? block.getAttribute('data-expand-label') : block.getAttribute('data-collapse-label');
+    btn.textContent = label || (folded ? 'Expand code' : 'Collapse code');
+  }
+
+  for (var i = 0; i < blocks.length; i++) {
+    var block = blocks[i];
+    var foldLimit = parseInt(block.getAttribute('data-fold-lines') || '0', 10);
+    if (foldLimit > 0 && countLines(block) > foldLimit) {
+      var foldBtn = document.createElement('button');
+      foldBtn.type = 'button';
+      foldBtn.className = 'code-fold-toggle';
+      setFold(block, foldBtn, true);
+      foldBtn.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        setFold(this.parentNode, this, !this.parentNode.classList.contains('is-folded'));
+      });
+      block.appendChild(foldBtn);
+    }
+  }
+
+  try {
+    var savedWrap = localStorage.getItem(LS_WRAP);
+    if (savedWrap !== null) {
+      for (var j = 0; j < blocks.length; j++) blocks[j].classList.toggle('is-wrapped', savedWrap === '1');
+    }
+    var savedLines = localStorage.getItem(LS_LINES);
+    if (savedLines !== null) {
+      for (var k = 0; k < blocks.length; k++) blocks[k].classList.toggle('show-lines', savedLines === '1');
+    }
+  } catch (e) { /* noop */ }
+  syncButtons();
+
+  document.addEventListener('click', function (event) {
+    var wrapBtn = event.target && event.target.closest ? event.target.closest('[data-code-wrap]') : null;
+    if (wrapBtn) {
+      var block = wrapBtn.closest('.code-block');
+      var on = !block.classList.contains('is-wrapped');
+      for (var i = 0; i < blocks.length; i++) blocks[i].classList.toggle('is-wrapped', on);
+      try { localStorage.setItem(LS_WRAP, on ? '1' : '0'); } catch (e) { /* noop */ }
+      syncButtons();
+      return;
+    }
+    var linesBtn = event.target && event.target.closest ? event.target.closest('[data-code-lines]') : null;
+    if (linesBtn) {
+      var block2 = linesBtn.closest('.code-block');
+      var on2 = !block2.classList.contains('show-lines');
+      for (var j = 0; j < blocks.length; j++) blocks[j].classList.toggle('show-lines', on2);
+      try { localStorage.setItem(LS_LINES, on2 ? '1' : '0'); } catch (e) { /* noop */ }
+      syncButtons();
+    }
+  });
+})();
+
 (function(){ // copy code blocks
   function fallbackCopy(text, done) {
     var ta = document.createElement('textarea');
@@ -476,3 +558,38 @@
     if (text) box.setAttribute('aria-label', text);
   }
 })();
+
+(function(){ // lightweight article feedback (helpful / bookmark), stored locally
+  var widgets = document.querySelectorAll('.article-feedback');
+  if (!widgets.length) return;
+  for (var w = 0; w < widgets.length; w++) {
+    (function (root) {
+      var base = 'resound-feedback:' + (root.getAttribute('data-feedback-key') || window.location.pathname);
+      var buttons = root.querySelectorAll('[data-feedback]');
+      function read(action) {
+        try { return localStorage.getItem(base + ':' + action) === '1'; } catch (e) { return false; }
+      }
+      function write(action, on) {
+        try { if (on) localStorage.setItem(base + ':' + action, '1'); else localStorage.removeItem(base + ':' + action); } catch (e) { /* noop */ }
+      }
+      function render(btn, on) {
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.classList.toggle('is-active', on);
+        var label = btn.querySelector('.feedback-label');
+        if (label) label.textContent = on ? (btn.getAttribute('data-on-label') || '') : (btn.getAttribute('data-off-label') || '');
+      }
+      for (var i = 0; i < buttons.length; i++) {
+        (function (btn) {
+          var action = btn.getAttribute('data-feedback');
+          render(btn, read(action));
+          btn.addEventListener('click', function () {
+            var on = !read(action);
+            write(action, on);
+            render(btn, on);
+          });
+        })(buttons[i]);
+      }
+    })(widgets[w]);
+  }
+})();
+

@@ -16,12 +16,23 @@ enableEmoji = true
 
 # Output formats
 [outputs]
-  home = ['HTML', 'RSS', 'JSON', 'LLMS', 'LLMSFull']
+  home = ['HTML', 'RSS', 'JSON', 'JSONFeed', 'LLMS', 'LLMSFull']
   section = ['HTML', 'RSS']
 
 # GEO: llms.txt index + llms-full.txt full-text outputs
 [mediaTypes."text/plain"]
   suffixes = ['txt']
+
+
+# JSON Feed 1.1
+[mediaTypes."application/feed+json"]
+  suffixes = ['json']
+
+[outputFormats.JSONFeed]
+  mediaType = 'application/feed+json'
+  baseName = 'feed'
+  isPlainText = true
+  notAlternative = true
 
 [outputFormats.LLMS]
   mediaType = 'text/plain'
@@ -67,6 +78,35 @@ enableEmoji = true
   enable_lxgw_wenkai = true
   lxgw_wenkai_cdn = 'https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.min.css'
   
+
+  # Image optimization formats (set to [] to skip AVIF/WebP conversion)
+  image_formats = ["avif", "webp"]
+
+  # On-demand palette compilation: list only the palettes this site uses.
+  # Leave unset to compile all seven.
+  # palette_options = ["resound", "moss", "inkandcoin"]
+
+  # Fonts: default (LXGW via CDN when enabled), system (no web font), or custom stacks
+  font_mode = 'default'
+  # font_local_css = '/fonts/lxgw-wenkai.css'
+  # font_body = '"Inter", system-ui, sans-serif'
+  # font_heading = '"Inter", system-ui, sans-serif'
+  # font_code = 'ui-monospace, Menlo, monospace'
+
+  # Code blocks
+  code_line_numbers = false
+  code_wrap = false
+  code_fold_lines = 24
+
+  # Third-party endpoints (override for self-hosted / mirrored assets)
+  mathjax_cdn = 'https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js'
+  mermaid_cdn = 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs'
+  reveal_cdn = 'https://cdn.jsdelivr.net/npm/reveal.js@4.5.0'
+  giscus_js = 'https://giscus.app/client.js'
+
+  # Content Security Policy meta tag (optional; set to enable)
+  # content_security_policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://giscus.app; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: https:; frame-src https://giscus.app https://www.youtube-nocookie.com https://player.bilibili.com"
+
   # Comment system defaults (Giscus)
   [params.giscus]
     # Theme names follow https://giscus.app/themes

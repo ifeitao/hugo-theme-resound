@@ -1,3 +1,6 @@
+// Font tokens (must come before base)
+@use "fonts";
+
 // Base styles (pulls in variables/tokens via its own @use)
 @use "base";
 
@@ -5,7 +8,12 @@
 @use "layout";
 
 // Components
-@use "components";
+@use "content";
+@use "sidebar";
+@use "widgets";
+@use "gallery";
+@use "ui";
+@use "docs";
 
 // Syntax highlighting
 @use "syntax";

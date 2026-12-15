@@ -128,7 +128,7 @@ Check other sample posts to learn more about advanced features:
 
 - 📖 [Full Documentation](https://github.com/ifeitao/hugo-theme-resound)
 - 🐛 [Report Issues](https://github.com/ifeitao/hugo-theme-resound/issues)
-- 💡 [Feature Suggestions](https://github.com/ifeitao/hugo-theme-resound/discussions)
+- 💡 [Feature Suggestions](https://github.com/ifeitao/hugo-theme-resound/issues)
 
 ---
 

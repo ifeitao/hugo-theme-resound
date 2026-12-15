@@ -278,3 +278,69 @@ other = "重要"
 
 [calloutCaution]
 other = "小心"
+
+[wrapCode]
+other = "折行"
+
+[lineNumbers]
+other = "行号"
+
+[expandCode]
+other = "展开代码"
+
+[collapseCode]
+other = "收起代码"
+
+[searchCategory]
+other = "分类"
+
+[searchTag]
+other = "标签"
+
+[searchSort]
+other = "排序"
+
+[searchAllCategories]
+other = "全部分类"
+
+[searchAllTags]
+other = "全部标签"
+
+[searchSortDefault]
+other = "默认顺序"
+
+[searchSortRelevance]
+other = "相关度"
+
+[searchSortNewest]
+other = "最新优先"
+
+[searchSortOldest]
+other = "最早优先"
+
+[commentsLoadFailed]
+other = "评论组件加载失败，请稍后重试。"
+
+[mathjaxFailed]
+other = "公式渲染脚本加载失败，以下显示原始公式内容。"
+
+[mermaidFailed]
+other = "图表渲染脚本加载失败，以下显示原始图表代码。"
+
+[revealFailed]
+other = "幻灯片脚本加载失败，请检查网络或 CDN 配置。"
+
+[articleHelpful]
+other = "这篇文章对你有帮助吗？"
+
+[helpful]
+other = "有用"
+
+[helpfulDone]
+other = "已标记有用"
+
+[bookmark]
+other = "收藏"
+
+[bookmarked]
+other = "已收藏"

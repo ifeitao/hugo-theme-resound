@@ -46,5 +46,8 @@ jobs:
         env:
           CI: 'true'
 
+      - name: Validate built example site (links, HTML, JSON-LD, XML)
+        run: python3 tools/check_site.py exampleSite/public --base-url http://127.0.0.1:4173/
+
       - name: Run Lighthouse CI performance budgets
         run: npm run lighthouse

@@ -1,0 +1,31 @@
+{{- $cfg := .Site.Params.waline -}}
+{{- $server := $cfg.server_url | default .Site.Params.waline_server_url -}}
+{{- if $server }}
+{{- $css := $cfg.css_url | default "https://unpkg.com/@waline/client@v3/dist/waline.css" -}}
+{{- $js := $cfg.js_url | default "https://unpkg.com/@waline/client@v3/dist/waline.js" -}}
+<link rel="stylesheet" href="{{ $css }}">
+<div class="comments-provider waline" id="waline"></div>
+<script type="module">
+const fallbackText = {{ i18n "commentsLoadFailed" | default "Comments failed to load." | jsonify | safeJS }};
+try {
+  const { init } = await import({{ $js | jsonify | safeJS }});
+  init({
+    el: '#waline',
+    serverURL: {{ $server | jsonify | safeJS }},
+    lang: {{ ($cfg.lang | default .Site.Language.Locale | default "zh-CN") | jsonify | safeJS }},
+    dark: 'html[data-theme="dark"]',
+    pageview: false,
+    comment: true
+  });
+} catch (err) {
+  const el = document.getElementById('waline');
+  if (el) {
+    const p = document.createElement('p');
+    p.className = 'comments-fallback';
+    p.setAttribute('role', 'status');
+    p.textContent = fallbackText;
+    el.appendChild(p);
+  }
+}
+</script>
+{{- end -}}

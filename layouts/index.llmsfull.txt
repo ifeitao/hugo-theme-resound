@@ -21,6 +21,6 @@ Date: {{ .Date.Format "2006-01-02" }}
 Description: {{ . }}
 {{- end }}
 
-{{ .Plain | strings.TrimSpace }}
+{{ partial "strip-toolbar.html" (string .Content) | plainify | htmlUnescape | strings.TrimSpace }}
 {{- end }}
 {{- end }}

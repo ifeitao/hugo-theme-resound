@@ -28,7 +28,7 @@
       {{ $paletteLabels = merge $paletteLabels (dict .name .label) }}
     {{ end }}
     {{ $current := .Site.Params.palette | default "resound" }}
-    {{ if not (in $palettes $current) }}{{ $current = "resound" }}{{ end }}
+    {{ if not (in $palettes $current) }}{{ $current = index $palettes 0 | default "resound" }}{{ end }}
     {{ $themeLabel := i18n "toggleTheme" | default "Toggle dark mode" }}
     {{ $paletteLabel := i18n "palette" | default "Palette" }}
     <div class="sidebar-nav-item sidebar-controls">

@@ -1,0 +1,72 @@
+{{- /* Responsive picture helper.
+       Args: img (resource or false), src, alt, title, width, height, ratio,
+       lazy, eagerPriority, sizes, formats. */ -}}
+{{- $img := .img -}}
+{{- $src := .src | default "" -}}
+{{- $alt := .alt | default "" -}}
+{{- $title := .title | default "" -}}
+{{- $width := .width | default 0 -}}
+{{- $height := .height | default 0 -}}
+{{- $ratio := .ratio | default "" -}}
+{{- $lazy := .lazy | default false -}}
+{{- $priority := .eagerPriority | default false -}}
+{{- $sizes := .sizes | default "(max-width: 840px) 100vw, 660px" -}}
+{{- $formats := .formats | default (slice "avif" "webp") -}}
+{{- $isRaster := and $img (eq $img.ResourceType "image") (in (slice "jpeg" "png" "webp") (lower $img.MediaType.SubType)) -}}
+{{- $srcset := slice -}}
+{{- $sources := slice -}}
+{{- $lqip := "" -}}
+{{- if $isRaster -}}
+  {{- $src = $img.RelPermalink -}}
+  {{- $width = $img.Width -}}
+  {{- $height = $img.Height -}}
+  {{- $widths := slice 400 800 1200 -}}
+  {{- range $w := $widths -}}
+    {{- if lt $w $img.Width -}}
+      {{- $res := $img.Resize (printf "%dx" $w) -}}
+      {{- $srcset = $srcset | append (printf "%s %dw" $res.RelPermalink $w) -}}
+      {{- range $fmt := $formats -}}
+        {{- $conv := $res.Process $fmt -}}
+        {{- $sources = $sources | append (dict "format" $fmt "srcset" (printf "%s %dw" $conv.RelPermalink $w)) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $srcset -}}{{- $srcset = $srcset | append (printf "%s %dw" $src $width) -}}{{- end -}}
+  {{- range $fmt := $formats -}}
+    {{- $conv := $img.Process $fmt -}}
+    {{- $sources = $sources | append (dict "format" $fmt "srcset" (printf "%s %dw" $conv.RelPermalink $width)) -}}
+  {{- end -}}
+  {{- $lqipRes := $img.Resize "24x" -}}
+  {{- if in $formats "webp" -}}{{- $lqipRes = $img.Resize "24x webp" -}}{{- end -}}
+  {{- $lqip = printf "data:%s;base64,%s" $lqipRes.MediaType.Type (base64Encode $lqipRes.Content) -}}
+{{- end -}}
+{{- /* Group srcset entries by format while keeping order. */ -}}
+{{- $byFormat := dict -}}
+{{- range $sources -}}
+  {{- $fmt := .format -}}
+  {{- $cur := index $byFormat $fmt | default slice -}}
+  {{- $byFormat = merge $byFormat (dict $fmt ($cur | append .srcset)) -}}
+{{- end -}}
+{{- $style := slice -}}
+{{- if $lqip -}}{{- $style = $style | append (printf "background-image:url(%s);background-size:cover;background-position:center" $lqip) -}}{{- end -}}
+{{- if and $ratio (not (gt $width 0)) -}}
+  {{- $ratioCss := $ratio | replaceRE ":" " / " -}}
+  {{- $style = $style | append (printf "width:100%%;height:auto;aspect-ratio:%s;object-fit:cover" $ratioCss) -}}
+{{- end -}}
+{{- $loadingAttrs := cond $lazy `loading="lazy"` `` -}}
+{{- $attrs := "" -}}
+{{- if $lazy -}}{{- $attrs = `loading="lazy"` -}}{{- else -}}{{- $attrs = `loading="eager"` -}}{{- end -}}
+{{- if $priority -}}{{- $attrs = printf "%s fetchpriority=\"high\"" $attrs -}}{{- end -}}
+{{- $tag := "img" -}}
+{{- if len $sources -}}
+<picture class="responsive-picture">
+  {{- range $fmt := $formats -}}
+    {{- with index $byFormat $fmt }}
+  <source type="image/{{ $fmt }}" srcset="{{ delimit . ", " }}" sizes="{{ $sizes }}">
+    {{- end -}}
+  {{- end }}
+  <img src="{{ $src }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }}{{ with $srcset }} srcset="{{ delimit . ", " }}" sizes="{{ $sizes }}"{{ end }}{{ if gt $width 0 }} width="{{ $width }}" height="{{ $height }}"{{ end }} {{ $attrs | safeHTMLAttr }} decoding="async" referrerpolicy="no-referrer"{{ with $style }} style="{{ delimit . ";" | safeCSS }}"{{ end }}>
+</picture>
+{{- else -}}
+<img src="{{ $src }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }}{{ if gt $width 0 }} width="{{ $width }}" height="{{ $height }}"{{ end }} {{ $attrs | safeHTMLAttr }} decoding="async" referrerpolicy="no-referrer"{{ with $style }} style="{{ delimit . ";" | safeCSS }}"{{ end }}>
+{{- end -}}

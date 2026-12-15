@@ -1,0 +1,12 @@
+{{ define "main" }}
+{{- $paletteList := partial "palettes.html" . -}}
+<div class="page palette-preview-page">
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{ with .Content }}<div class="page-intro">{{ . }}</div>{{ end }}
+  <div class="palette-preview-grid" id="palette-preview-grid"></div>
+  <noscript><p>{{ i18n "palette" }} preview requires JavaScript.</p></noscript>
+  <script type="application/json" id="palette-preview-data">{{ $paletteList | jsonify | safeJS }}</script>
+  {{- $js := resources.Get "js/palette-preview.js" | resources.Minify | resources.Fingerprint -}}
+  <script src="{{ $js.Permalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous" defer></script>
+</div>
+{{ end }}

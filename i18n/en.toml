@@ -278,3 +278,69 @@ other = "Important"
 
 [calloutCaution]
 other = "Caution"
+
+[wrapCode]
+other = "Wrap"
+
+[lineNumbers]
+other = "Lines"
+
+[expandCode]
+other = "Expand code"
+
+[collapseCode]
+other = "Collapse code"
+
+[searchCategory]
+other = "Category"
+
+[searchTag]
+other = "Tag"
+
+[searchSort]
+other = "Sort"
+
+[searchAllCategories]
+other = "All categories"
+
+[searchAllTags]
+other = "All tags"
+
+[searchSortDefault]
+other = "Default order"
+
+[searchSortRelevance]
+other = "Relevance"
+
+[searchSortNewest]
+other = "Newest first"
+
+[searchSortOldest]
+other = "Oldest first"
+
+[commentsLoadFailed]
+other = "The comment widget failed to load. Please try again later."
+
+[mathjaxFailed]
+other = "The math renderer failed to load; showing the raw formula source below."
+
+[mermaidFailed]
+other = "The diagram renderer failed to load; showing the raw diagram source below."
+
+[revealFailed]
+other = "The slideshow script failed to load. Check your network or CDN configuration."
+
+[articleHelpful]
+other = "Was this article helpful?"
+
+[helpful]
+other = "Helpful"
+
+[helpfulDone]
+other = "Marked helpful"
+
+[bookmark]
+other = "Bookmark"
+
+[bookmarked]
+other = "Bookmarked"

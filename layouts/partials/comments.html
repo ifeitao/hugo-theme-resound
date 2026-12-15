@@ -1,3 +1,8 @@
-{{ if eq .Site.Params.comments_provider "giscus" }}
-{{ partial "comments/giscus.html" . }}
-{{ end }}
+{{- $provider := lower (string (.Site.Params.comments_provider | default "")) -}}
+{{- if eq $provider "giscus" -}}
+  {{ partial "comments/giscus.html" . }}
+{{- else if eq $provider "utterances" -}}
+  {{ partial "comments/utterances.html" . }}
+{{- else if eq $provider "waline" -}}
+  {{ partial "comments/waline.html" . }}
+{{- end -}}

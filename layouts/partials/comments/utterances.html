@@ -1,0 +1,30 @@
+{{- $src := .Site.Params.utterances_src | default "https://utteranc.es/client.js" -}}
+{{- $repo := .Site.Params.utterances.repo -}}
+{{- if $repo }}
+<div class="comments-provider utterances" id="comments-utterances"></div>
+<script>
+(function () {
+  var container = document.getElementById('comments-utterances');
+  if (!container) return;
+  var manual = document.documentElement.getAttribute('data-theme');
+  var dark = manual === 'dark' || (manual !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  var fallbackText = {{ i18n "commentsLoadFailed" | default "Comments failed to load." | jsonify | safeJS }};
+  var script = document.createElement('script');
+  script.src = {{ $src | jsonify | safeJS }};
+  script.setAttribute('repo', {{ $repo | jsonify | safeJS }});
+  script.setAttribute('issue-term', {{ (.Site.Params.utterances.issue_term | default "pathname") | jsonify | safeJS }});
+  script.setAttribute('theme', dark ? 'github-dark' : 'github-light');
+  {{ with .Site.Params.utterances.label }}script.setAttribute('label', {{ . | jsonify | safeJS }});{{ end }}
+  script.setAttribute('crossorigin', 'anonymous');
+  script.async = true;
+  script.onerror = function () {
+    var p = document.createElement('p');
+    p.className = 'comments-fallback';
+    p.setAttribute('role', 'status');
+    p.textContent = fallbackText;
+    container.appendChild(p);
+  };
+  container.appendChild(script);
+})();
+</script>
+{{- end -}}

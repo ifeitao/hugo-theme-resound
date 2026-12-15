@@ -1,5 +1,8 @@
-{{- $provider := .Site.Params.analytics_provider -}}
-{{- if eq $provider "google" -}}
+{{- $provider := lower (string (.Site.Params.analytics_provider | default "")) -}}
+{{- $disabled := eq .Site.Params.analytics_disable true -}}
+{{- $respect := true -}}
+{{- if isset .Site.Params "respect_do_not_track" }}{{ $respect = .Site.Params.respect_do_not_track }}{{ end -}}
+{{- if and (not $disabled) (eq $provider "google") -}}
   {{- $id := .Site.Params.google_analytics -}}
   {{- $privacy := .Site.Config.Privacy.GoogleAnalytics -}}
   {{- if and $id (not $privacy.Disable) -}}
@@ -17,6 +20,56 @@
   window.gtag = function () { window.dataLayer.push(arguments); };
   window.gtag('js', new Date());
   window.gtag('config', '{{ $id }}', { anonymize_ip: true });
+})();
+</script>
+  {{- end -}}
+{{- else if and (not $disabled) (eq $provider "umami") -}}
+  {{- $id := .Site.Params.umami_website_id -}}
+  {{- $src := .Site.Params.umami_src | default "https://cloud.umami.is/script.js" -}}
+  {{- $host := .Site.Params.umami_host_url -}}
+  {{- if $id }}
+<script>
+(function () {
+  {{ if $respect }}var dnt = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+  if (dnt === '1' || dnt === 'yes') return;{{ end }}
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = {{ $src | jsonify | safeJS }};
+  s.setAttribute('data-website-id', {{ $id | jsonify | safeJS }});
+  {{ with $host }}s.setAttribute('data-host-url', {{ . | jsonify | safeJS }});{{ end }}
+  document.head.appendChild(s);
+})();
+</script>
+  {{- end -}}
+{{- else if and (not $disabled) (eq $provider "plausible") -}}
+  {{- $domain := .Site.Params.plausible_domain -}}
+  {{- $src := .Site.Params.plausible_src | default "https://plausible.io/js/script.js" -}}
+  {{- if $domain }}
+<script>
+(function () {
+  {{ if $respect }}var dnt = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+  if (dnt === '1' || dnt === 'yes') return;{{ end }}
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = {{ $src | jsonify | safeJS }};
+  s.setAttribute('data-domain', {{ $domain | jsonify | safeJS }});
+  document.head.appendChild(s);
+})();
+</script>
+  {{- end -}}
+{{- else if and (not $disabled) (eq $provider "goatcounter") -}}
+  {{- $url := .Site.Params.goatcounter_url -}}
+  {{- $src := .Site.Params.goatcounter_src | default "https://gc.zgo.at/count.js" -}}
+  {{- if $url }}
+<script>
+(function () {
+  {{ if $respect }}var dnt = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+  if (dnt === '1' || dnt === 'yes') return;{{ end }}
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = {{ $src | jsonify | safeJS }};
+  s.setAttribute('data-goatcounter', {{ $url | jsonify | safeJS }});
+  document.head.appendChild(s);
 })();
 </script>
   {{- end -}}

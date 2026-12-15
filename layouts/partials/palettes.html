@@ -5,8 +5,10 @@
     light / dark — browser chrome colour (theme-color meta) for each mode
 
   Add a palette here after defining its light/dark halves in _theme-colors.scss.
+  Set params.palette_options = ['inkandcoin', 'moss'] to compile and offer only
+  the palettes a site actually uses.
 */}}
-{{- return (slice
+{{- $all := slice
   (dict "name" "resound" "label" "Resound" "light" "#c0462f" "dark" "#17110f")
   (dict "name" "inkandcoin" "label" "Ink & Coin" "light" "#f6f3ec" "dark" "#1a1b1e")
   (dict "name" "moss" "label" "Moss" "light" "#f5f2ea" "dark" "#1e1e1c")
@@ -14,4 +16,21 @@
   (dict "name" "ocean" "label" "Ocean" "light" "#f7fbff" "dark" "#0d141d")
   (dict "name" "forest" "label" "Forest" "light" "#f8fbf7" "dark" "#0e1712")
   (dict "name" "violet" "label" "Violet" "light" "#fdf9ff" "dark" "#140e1b")
-) -}}
+-}}
+{{- $options := site.Params.palette_options -}}
+{{- if $options -}}
+  {{- $filtered := slice -}}
+  {{- range $all -}}
+    {{- if in $options .name }}{{ $filtered = $filtered | append . }}{{ end -}}
+  {{- end -}}
+  {{- $current := site.Params.palette | default "resound" -}}
+  {{- $hasCurrent := false -}}
+  {{- range $filtered -}}{{ if eq .name $current }}{{ $hasCurrent = true }}{{ end }}{{ end -}}
+  {{- if and (not $hasCurrent) $filtered -}}
+    {{- range $all -}}
+      {{- if eq .name $current }}{{ $filtered = $filtered | append . }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $all = $filtered -}}
+{{- end -}}
+{{- return $all -}}

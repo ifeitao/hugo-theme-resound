@@ -209,7 +209,7 @@ theme: "black"
 
 - 📖 [文档](https://github.com/ifeitao/hugo-theme-resound)
 - 🐛 [Issues](https://github.com/ifeitao/hugo-theme-resound/issues)
-- 💡 [Discussions](https://github.com/ifeitao/hugo-theme-resound/discussions)
+- 💡 [Discussions](https://github.com/ifeitao/hugo-theme-resound/issues)
 
 ..
 

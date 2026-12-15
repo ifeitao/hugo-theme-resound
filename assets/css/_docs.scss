@@ -1,0 +1,52 @@
+// Docs / palette preview helpers
+@use "variables" as *;
+
+.palette-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: $spacing-md;
+}
+
+.palette-card {
+  padding: 14px;
+  border: 1px solid $border-color;
+  border-radius: 8px;
+}
+
+.palette-card h2 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.palette-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.palette-swatches span {
+  width: 22px;
+  height: 22px;
+  border: 1px solid;
+  border-radius: 4px;
+}
+
+.palette-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.palette-demo p {
+  margin: 0;
+}
+
+.palette-demo code {
+  font-size: 12px;
+}

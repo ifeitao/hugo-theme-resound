@@ -9,9 +9,13 @@ title = 'Resound 主题示例站点'
 theme = 'resound'
 enableRobotsTXT = true
 
+[pagination]
+  pagerSize = 5
+  path = 'page'
+
 # Output formats for search
 [outputs]
-  home = ["HTML", "RSS", "JSON", "LLMS", "LLMSFull"]
+  home = ["HTML", "RSS", "JSON", "JSONFeed", "LLMS", "LLMSFull"]
 
 # Syntax highlighting lives in the theme's stylesheets, so Hugo must emit classes
 # rather than inline colours (inline styles would outrank every palette).
@@ -24,9 +28,11 @@ enableRobotsTXT = true
   [languages.zh-cn]
     label = "中文"
     weight = 1
+    contentDir = 'content'
   [languages.en]
     label = "English"
     weight = 2
+    contentDir = 'content/en'
 
 # Site params
 [params]
@@ -58,6 +64,9 @@ enableRobotsTXT = true
     [[params.nav.items]]
       name = '关于'
       url = '/about/'
+    [[params.nav.items]]
+      name = '文档'
+      url = '/docs/'
 
 [languages.zh-cn.params.nav]
   name = '首页'
@@ -76,6 +85,10 @@ enableRobotsTXT = true
   [[languages.zh-cn.params.nav.items]]
     name = '关于'
     url = '/about/'
+  [[languages.zh-cn.params.nav.items]]
+    name = '文档'
+    url = '/docs/'
+
 
 [languages.en.params.nav]
   name = 'Home'
@@ -94,6 +107,9 @@ enableRobotsTXT = true
   [[languages.en.params.nav.items]]
     name = 'About'
     url = '/en/about/'
+  [[languages.en.params.nav.items]]
+    name = 'Docs'
+    url = '/en/docs/'
 
   # Friends (optional)
   [params.friends]

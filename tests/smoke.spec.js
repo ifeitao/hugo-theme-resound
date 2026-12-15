@@ -222,6 +222,144 @@ test('mobile back-to-top button and TOC active-path expansion', async ({ page })
   await page.keyboard.press('Escape');
 });
 
+test('responsive images generate AVIF/WebP, dimensions and LQIP', async ({ page }) => {
+  await page.goto('/docs/shortcodes/');
+  const pic = page.locator('.responsive-picture').first();
+  await expect(pic).toBeVisible();
+  await expect(pic.locator('source[type="image/avif"]')).not.toHaveCount(0);
+  await expect(pic.locator('source[type="image/webp"]')).not.toHaveCount(0);
+  const img = pic.locator('img');
+  await expect(img).toHaveAttribute('width', /500|400|\d+/);
+  await expect(img).toHaveAttribute('height', /\d+/);
+  await expect(img).toHaveAttribute('srcset', /400w|500w/);
+  const bg = await img.evaluate((el) => el.style.backgroundImage);
+  expect(bg).toContain('data:image');
+  const ratioImg = page.locator('img[alt*="外链"]');
+  expect(await ratioImg.evaluate((el) => el.style.aspectRatio)).toMatch(/16\s*\/\s*9/);
+});
+
+test('gallery lightbox supports double-click zoom and reset', async ({ page }) => {
+  await page.goto('/gallery/');
+  await page.locator('.gallery-item').first().click();
+  const large = page.locator('#gallery-large');
+  await expect(page.locator('#gallery-lightbox')).toBeVisible();
+  await large.dblclick();
+  await expect(large).toHaveClass(/is-zoomed/);
+  const transform = await large.evaluate((el) => el.style.transform);
+  expect(transform).toContain('scale(2)');
+  await large.dblclick();
+  await expect(large).not.toHaveClass(/is-zoomed/);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#gallery-lightbox')).toBeHidden();
+});
+
+test('search supports pinyin matching and category/tag filters', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('Control+k');
+  const input = page.locator('#search-modal-input');
+  await input.fill('rumen');
+  await expect(page.locator('.search-modal-result').first()).toContainText(/入门/);
+  await page.keyboard.press('Escape');
+
+  await page.goto('/search/');
+  await page.locator('#search-input').fill('Hugo');
+  await expect(page.locator('#results-preview a').first()).toBeVisible();
+  const filterSelects = page.locator('#search-filters select');
+  await expect(filterSelects.first()).toBeVisible();
+  await filterSelects.first().selectOption('技术');
+  await expect(page.locator('#results-preview')).toContainText(/Hugo 静态站点生成器入门/);
+  const sortSelect = page.locator('#search-filters select').last();
+  await sortSelect.selectOption('relevance');
+  await expect(page.locator('#results-preview a').first()).toBeVisible();
+});
+
+test('code block tools fold, wrap and toggle line numbers', async ({ page }) => {
+  await page.goto('/docs/components/');
+  const block = page.locator('.code-block').filter({ hasText: 'Resound code block demo' }).first();
+  await expect(block).toHaveClass(/is-folded/);
+  const fold = block.locator('.code-fold-toggle');
+  await expect(fold).toBeVisible();
+  await fold.click();
+  await expect(block).toHaveClass(/is-expanded/);
+  await expect(fold).toHaveAttribute('aria-expanded', 'true');
+
+  await block.locator('[data-code-wrap]').click();
+  await expect(block).toHaveClass(/is-wrapped/);
+  await expect(block.locator('[data-code-wrap]')).toHaveAttribute('aria-pressed', 'true');
+  await block.locator('[data-code-lines]').click();
+  await expect(block).toHaveClass(/show-lines/);
+  await expect(block.locator('.highlight .line').first()).toBeVisible();
+});
+
+test('article feedback persists helpful and bookmark state', async ({ page }) => {
+  await page.goto(POST_WITH_CODE);
+  const helpful = page.locator('.article-feedback [data-feedback="helpful"]');
+  const bookmark = page.locator('.article-feedback [data-feedback="bookmark"]');
+  await expect(helpful).toHaveAttribute('aria-pressed', 'false');
+  await helpful.click();
+  await expect(helpful).toHaveAttribute('aria-pressed', 'true');
+  await expect(helpful.locator('.feedback-label')).toHaveText(/已标记有用/);
+  await bookmark.click();
+  await expect(bookmark).toHaveAttribute('aria-pressed', 'true');
+  await page.reload();
+  await expect(page.locator('.article-feedback [data-feedback="helpful"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.article-feedback [data-feedback="bookmark"]')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('structured data, JSON Feed, pagination links and docs pages', async ({ page, request }) => {
+  await page.goto('/posts/markdown-guide/');
+  const postLd = await page.locator('script[type="application/ld+json"]').allTextContents();
+  expect(postLd.join('\n')).toContain('"BlogPosting"');
+  expect(postLd.join('\n')).toContain('#person');
+
+  await page.goto('/docs/components/');
+  const docsLd = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const joined = docsLd.join('\n');
+  expect(joined).toContain('"FAQPage"');
+  expect(joined).toContain('"HowTo"');
+
+  await page.goto('/docs/palettes/');
+  await expect(page.locator('.palette-card')).toHaveCount(14);
+  const colors = await page.locator('.palette-card').evaluateAll((els) =>
+    els.slice(0, 2).map((el) => getComputedStyle(el).backgroundColor)
+  );
+  expect(colors[0]).not.toBe(colors[1]);
+
+  for (const feedPath of ['/feed.json', '/en/feed.json']) {
+    const res = await request.get(feedPath);
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toMatch(/application\/(feed\+)?json/);
+    const json = await res.json();
+    expect(json.version).toBe('https://jsonfeed.org/version/1.1');
+    expect(json.items.length).toBeGreaterThan(0);
+    expect(json.items[0].content_text).not.toContain('折行 行号 复制代码');
+  }
+
+  await page.goto('/posts/');
+  await expect(page.locator('link[rel="next"]')).toHaveCount(1);
+  await expect(page.locator('link[rel="prev"]')).toHaveCount(0);
+
+  const headers = await request.get('/_headers');
+  expect(headers.status()).toBe(200);
+  expect(await headers.text()).toContain('X-Content-Type-Options: nosniff');
+});
+
+test('third-party failures degrade gracefully', async ({ page }) => {
+  await page.route(/cdn\.jsdelivr\.net/, (route) => route.abort());
+  await page.goto('/posts/math-example/');
+  await expect(page.locator('html')).toHaveClass(/mathjax-failed/);
+  await expect(page.locator('.math-fallback')).toBeVisible();
+  await expect(page.locator('.post')).toContainText(/质能方程/);
+
+  await page.goto('/posts/mermaid-example/');
+  await expect(page.locator('html')).toHaveClass(/mermaid-failed/);
+  await expect(page.locator('.mermaid-fallback')).toBeVisible();
+
+  await page.goto('/posts/slide-demo/');
+  await expect(page.locator('html')).toHaveClass(/reveal-failed/);
+  await expect(page.locator('.reveal-fallback')).toBeVisible();
+});
+
 test('axe accessibility smoke: home, article and search pages', async ({ page }) => {
   for (const url of ['/', '/posts/markdown-guide/', '/search/']) {
     await page.goto(url);

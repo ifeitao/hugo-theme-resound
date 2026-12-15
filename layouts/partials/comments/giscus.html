@@ -1,5 +1,6 @@
-{{ $giscusLight := .Site.Params.giscus.theme_light | default "light" }}
-{{ $giscusDark := .Site.Params.giscus.theme_dark | default "dark_dimmed" }}
+{{- $src := .Site.Params.giscus_js | default "https://giscus.app/client.js" -}}
+{{- $giscusLight := .Site.Params.giscus.theme_light | default "light" -}}
+{{- $giscusDark := .Site.Params.giscus.theme_dark | default "dark_dimmed" -}}
 
 <script>
 // Determine initial theme before loading giscus
@@ -16,16 +17,18 @@
   }
 
   var initialTheme = isDark ? "{{ $giscusDark }}" : "{{ $giscusLight }}";
+  var fallbackText = {{ i18n "commentsLoadFailed" | default "Comments failed to load." | jsonify | safeJS }};
+  var src = {{ $src | jsonify | safeJS }};
 
   window.giscusTheme = {
     light: "{{ $giscusLight }}",
     dark: "{{ $giscusDark }}",
-    current: initialTheme
+    current: initialTheme,
+    origin: new URL(src, window.location.href).origin
   };
 
-  // Inject giscus script with correct initial theme
   var script = document.createElement('script');
-  script.src = 'https://giscus.app/client.js';
+  script.src = src;
   script.setAttribute('data-repo', "{{ .Site.Params.giscus.repo }}");
   script.setAttribute('data-repo-id', "{{ .Site.Params.giscus.repo_id }}");
   script.setAttribute('data-category', "{{ .Site.Params.giscus.category }}");
@@ -39,6 +42,13 @@
   script.setAttribute('data-lang', "{{ .Site.Params.giscus.lang }}");
   script.setAttribute('crossorigin', 'anonymous');
   script.async = true;
+  script.onerror = function () {
+    var p = document.createElement('p');
+    p.className = 'comments-fallback';
+    p.setAttribute('role', 'status');
+    p.textContent = fallbackText;
+    script.parentNode.insertBefore(p, script);
+  };
   document.currentScript.parentNode.insertBefore(script, document.currentScript.nextSibling);
 })();
 </script>
@@ -61,22 +71,18 @@
     var theme = isSiteDark() ? window.giscusTheme.dark : window.giscusTheme.light;
     if (theme === window.giscusTheme.current) return;
     try {
-      iframe.contentWindow.postMessage({ giscus: { setConfig: { theme: theme } } }, 'https://giscus.app');
+      iframe.contentWindow.postMessage({ giscus: { setConfig: { theme: theme } } }, window.giscusTheme.origin || 'https://giscus.app');
       window.giscusTheme.current = theme;
     } catch (e) { /* noop */ }
   }
 
-  // Listen for theme changes: system preference, manual toggle, and giscus
-  // becoming ready (a message from its iframe triggers one sync attempt).
-  if (prefersDark && prefersDark.addEventListener) {
-    prefersDark.addEventListener('change', setGiscusTheme);
-  }
+  if (prefersDark && prefersDark.addEventListener) prefersDark.addEventListener('change', setGiscusTheme);
   new MutationObserver(setGiscusTheme).observe(document.documentElement, {
     attributes: true,
     attributeFilter: ['data-theme']
   });
   window.addEventListener('message', function (event) {
-    if (event.origin === 'https://giscus.app') setGiscusTheme();
+    if (window.giscusTheme && event.origin === (window.giscusTheme.origin || 'https://giscus.app')) setGiscusTheme();
   });
 })();
 </script>

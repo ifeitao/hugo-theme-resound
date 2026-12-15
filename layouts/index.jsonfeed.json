@@ -1,0 +1,42 @@
+{{- $pages := slice -}}
+{{- if .IsHome -}}
+  {{- $pages = (where .Site.RegularPages "Section" "posts").ByDate.Reverse -}}
+{{- else -}}
+  {{- $pages = (where .Pages "Section" "posts").ByDate.Reverse -}}
+{{- end -}}
+{{- $limit := .Site.Config.Services.RSS.Limit -}}
+{{- if ge $limit 1 }}{{ $pages = $pages | first $limit }}{{ else }}{{ $pages = $pages | first 20 }}{{ end -}}
+{{- $authorName := .Site.Params.author | default .Site.Title -}}
+{{- $authorURL := .Site.Params.author_url | default .Site.Home.Permalink -}}
+{{- if reflect.IsMap .Site.Params.author -}}
+  {{- $authorName = .Site.Params.author.name | default .Site.Title -}}
+  {{- $authorURL = .Site.Params.author.url | default $authorURL -}}
+{{- end -}}
+{{- $items := slice -}}
+{{- range $pages -}}
+  {{- $item := dict
+      "id" .Permalink
+      "url" .Permalink
+      "title" .Title
+      "content_text" (partial "strip-toolbar.html" (string .Content) | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace)
+      "date_published" (.PublishDate | default .Date | time.Format "2006-01-02T15:04:05Z07:00")
+      "date_modified" (.Lastmod | time.Format "2006-01-02T15:04:05Z07:00")
+      "authors" (slice (dict "name" $authorName "url" $authorURL)) -}}
+  {{- with .Description }}{{ $item = merge $item (dict "summary" .) }}{{ end -}}
+  {{- if not .Description }}{{ with .Summary }}{{ $item = merge $item (dict "summary" (. | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace)) }}{{ end }}{{ end -}}
+  {{- $tags := slice -}}
+  {{- with .Params.categories }}{{ range . }}{{ $tags = $tags | append . }}{{ end }}{{ end -}}
+  {{- with .Params.tags }}{{ range . }}{{ $tags = $tags | append . }}{{ end }}{{ end -}}
+  {{- with $tags }}{{ $item = merge $item (dict "tags" .) }}{{ end -}}
+  {{- $items = $items | append $item -}}
+{{- end -}}
+{{- $feed := dict
+    "version" "https://jsonfeed.org/version/1.1"
+    "title" .Site.Title
+    "home_page_url" .Site.Home.Permalink
+    "feed_url" .Permalink
+    "description" (.Site.Params.description | default .Site.Params.slogan | default .Site.Title)
+    "language" .Site.Language.Locale
+    "authors" (slice (dict "name" $authorName "url" $authorURL))
+    "items" $items -}}
+{{- $feed | jsonify (dict "indent" "  ") | safeJS -}}

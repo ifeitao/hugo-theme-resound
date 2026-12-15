@@ -1,6 +1,7 @@
 {{- /* Estimate reading time and length, CJK-aware.
        Returns dict: Minutes (int, >= 1), Count (CJK chars + Latin words, or words). */ -}}
-{{- $plain := .Plain | plainify | strings.TrimSpace -}}
+{{- $html := partial "strip-toolbar.html" (string .Content) -}}
+{{- $plain := $html | plainify | htmlUnescape | strings.TrimSpace -}}
 {{- $cjk := len (findRE `[\p{Han}\p{Hiragana}\p{Katakana}\p{Hangul}]` $plain) -}}
 {{- $latin := len (findRE `[A-Za-z0-9_]+` $plain) -}}
 {{- $count := $latin -}}

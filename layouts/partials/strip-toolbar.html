@@ -1,0 +1,2 @@
+{{- $html := string . -}}
+{{- return (replaceRE `(?s)<div class="code-toolbar">.*?</div>\s*</div>` "" $html) -}}

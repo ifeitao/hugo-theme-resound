@@ -23,8 +23,7 @@
 {{- $current := printf "%v" (.Param "revision_current") -}}
 <div class="revision-history">
   <label class="revision-history-label" for="revision-select">{{ i18n "revisionHistory" | default "Version" }}</label>
-  <select id="revision-select" class="revision-history-select"
-          onchange="if(this.value){window.location.href=this.value}">
+  <select id="revision-select" class="revision-history-select">
     {{- range $entries }}
     <option value="{{ .url }}"{{ if eq (printf "%v" .label) $current }} selected{{ end }}>{{ .label }}</option>
     {{- end }}

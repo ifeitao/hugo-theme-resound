@@ -60,7 +60,9 @@ blockquote blockquote:last-child {
   margin-bottom: 0;
 }
 
-img {
+.post img,
+.page img,
+#footnote-popup img {
   display: block;
   max-width: 100%;
   margin: 0 0 $spacing-md;
@@ -361,7 +363,8 @@ a.btn-common:hover {
   white-space: nowrap;
 }
 
-button.sidebar-nav-item {
+button.sidebar-nav-item,
+label.sidebar-nav-item {
   width: 100%;
   background: transparent;
   border-left: 0;
@@ -444,8 +447,8 @@ html[data-theme="light"] .sidebar-controls .icon-moon { display: block; }
 }
 
 .sidebar-controls-select option {
-  color: #1e1e1c;
-  background-color: #f5f2ea;
+  color: $text-color;
+  background-color: $panel-background;
 }
 
 .sidebar-nav-item-sub {
@@ -469,7 +472,9 @@ html[data-theme="light"] .sidebar-controls .icon-moon { display: block; }
 a.sidebar-nav-item:hover,
 a.sidebar-nav-item:focus,
 button.sidebar-nav-item:hover,
-button.sidebar-nav-item:focus {
+button.sidebar-nav-item:focus,
+label.sidebar-nav-item:hover,
+label.sidebar-nav-item:focus {
   text-decoration: none;
   background-color: rgba(255,255,255,.1);
   border-color: transparent;
@@ -589,7 +594,7 @@ button.sidebar-nav-item:focus {
 
 @media (max-width: 720px) {
   .tags-expo-section .archive-year {
-    color: #d65d52;
+    color: $primary-color;
   }
 }
 
@@ -761,42 +766,42 @@ div#footnote-popup {
 }
 
 .warning {
-  border-left: 4px solid #ff6666;
-  background-color: #fff0f0;
+  border-left: 4px solid var(--color-warning);
+  background-color: var(--color-warning-bg);
 }
 
 .warning:before {
-  background-color: #ff6666;
+  background-color: var(--color-warning);
   content: "!";
 }
 
 .note {
-  border-left: 4px solid #ff8e3f;
-  background-color: #fff7f2;
+  border-left: 4px solid var(--color-note);
+  background-color: var(--color-note-bg);
 }
 
 .note:before {
-  background-color: #ff8e3f;
+  background-color: var(--color-note);
   content: "!";
 }
 
 .info {
-  border-left: 4px solid #0088DD;
-  background-color: #f0f0ff;
+  border-left: 4px solid var(--color-info);
+  background-color: var(--color-info-bg);
 }
 
 .info:before {
-  background-color: #0088DD;
+  background-color: var(--color-info);
   content: "?";
 }
 
 .tip {
-  border-left: 4px solid #42b983;
-  background-color: #e6faf4;
+  border-left: 4px solid var(--color-tip);
+  background-color: var(--color-tip-bg);
 }
 
 .tip:before {
-  background-color: #42b983;
+  background-color: var(--color-tip);
   content: "✓";
 }
 
@@ -822,7 +827,7 @@ div#footnote-popup {
   height: 0px;
   margin: 0px 6px 2px 0;
   border: 6px solid transparent;
-  border-top-color: #fff;
+  border-top-color: $on-primary-color;
   border-bottom-width: 0px;
   vertical-align: middle;
 }

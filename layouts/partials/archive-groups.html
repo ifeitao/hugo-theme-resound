@@ -1,0 +1,25 @@
+{{- /* Shared month-grouped archive/featured list.
+       Args: Groups (page groups), Urlize (bool — urlize group ids) */ -}}
+{{- $groups := .Groups -}}
+{{- $urlize := .Urlize -}}
+<div class="tags-expo-section">
+  {{ range $i, $g := $groups }}
+    {{ $id := $g.Key }}
+    {{ if $urlize }}{{ $id = $g.Key | urlize }}{{ end }}
+    <a href="#{{ $id }}" class="post-tag">#{{ $g.Key }}</a>
+  {{ end }}
+  <hr/>
+  {{ range $i, $g := $groups }}
+    {{ $id := $g.Key }}
+    {{ if $urlize }}{{ $id = $g.Key | urlize }}{{ end }}
+    {{ $first := index $g.Pages 0 }}
+    <div class="filter-section" id="{{ $id }}">
+      <h3>{{ partial "month-name.html" $first.Date }}<span class="archive-year">{{ $first.Date.Format "2006" }}</span></h3>
+      <ul>
+        {{ range $g.Pages }}
+        <li><span class="post-date">{{ .Date.Format "2006.01.02" }}</span> - <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{ end }}
+      </ul>
+    </div>
+  {{ end }}
+</div>

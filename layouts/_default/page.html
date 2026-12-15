@@ -1,21 +1,11 @@
 {{ define "main" }}
 <div class="page">
   <h1 class="page-title">{{ .Title }}</h1>
-    {{ if or .Params.categories .Params.tags }}
-    <div class="post-addition" style="margin-bottom: 1rem;">
-    {{ with .Params.categories }}
-    {{ range . }}
-    <a href="{{ "categories/" | relLangURL }}#{{ . | urlize }}" class="post-tag">@{{ . }}</a>
-    {{ end }}
-    {{ end }}
-
-    {{ with .Params.tags }}
-    {{ range . }}
-    <a href="{{ "tags/" | relLangURL }}#{{ . | urlize }}" class="post-tag">#{{ . }}</a>
-    {{ end }}
-    {{ end }}
-    </div>
-    {{ end }}
+  {{ if or .Params.categories .Params.tags }}
+  <div class="post-addition" style="margin-bottom: 1rem;">
+    {{ partial "taxonomy-links.html" . }}
+  </div>
+  {{ end }}
 
   <article>
   {{ if .Params.revisions }}
@@ -28,7 +18,6 @@
   <hr>
   {{ partial "comments.html" . }}
   {{ end }}
-  
 </div>
 
 {{ if .Params.toc }}

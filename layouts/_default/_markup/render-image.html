@@ -1,32 +1,70 @@
 {{- /* Render hook for Markdown images.
-       Local raster resources get responsive srcset variants; external or
-       non-raster images fall back to the original URL. */ -}}
+       Normal pages: local raster resources get responsive srcset variants.
+       Gallery pages: images are collected into Page.Store for the grid/lightbox
+       and render nothing inline (the gallery layout renders them itself). */ -}}
 {{- $dest := .Destination -}}
 {{- $title := .Title -}}
-{{- $alt := .Text | plainify | htmlUnescape | replaceRE "\\s+" " " | trim " " -}}
-{{- if not $alt }}{{ $alt = (path.Base $dest) }}{{ end -}}
+{{- $rawAlt := .Text | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace -}}
+{{- $alt := $rawAlt -}}
+{{- if not $alt }}{{ $alt = path.Base $dest }}{{ end -}}
 {{- $img := .Page.Resources.GetMatch $dest -}}
-{{- $src := $dest | safeURL -}}
-{{- $srcset := slice -}}
-{{- $width := 0 -}}
-{{- $height := 0 -}}
-{{- if and $img (eq $img.ResourceType "image") -}}
-  {{- $sub := lower $img.MediaType.SubType -}}
-  {{- if in (slice "jpeg" "png" "webp") $sub -}}
-    {{- $src = $img.RelPermalink -}}
-    {{- $width = $img.Width -}}
-    {{- $height = $img.Height -}}
-    {{- range $w := slice 400 800 1200 -}}
-      {{- if lt $w $width -}}
-        {{- $resized := $img.Resize (printf "%dx" $w) -}}
-        {{- $srcset = $srcset | append (printf "%s %dw" $resized.RelPermalink $w) -}}
-      {{- end -}}
+{{- if eq .Page.Layout "gallery" -}}
+  {{- $clean := replaceRE "^\\./" "" $dest -}}
+  {{- $isRemote := or (hasPrefix $clean "http://") (hasPrefix $clean "https://") (hasPrefix $clean "//") -}}
+  {{- $url := $clean -}}
+  {{- if not $isRemote -}}
+    {{- if hasPrefix $clean "/" -}}
+      {{- $url = $clean -}}
+    {{- else if $img -}}
+      {{- $url = $img.RelPermalink -}}
+    {{- else -}}
+      {{- $url = printf "%s%s" .Page.RelPermalink $clean -}}
     {{- end -}}
-    {{- if $srcset -}}
-      {{- $srcset = $srcset | append (printf "%s %dw" $src $width) -}}
-    {{- end -}}
-  {{- else -}}
-    {{- $src = $img.RelPermalink -}}
   {{- end -}}
-{{- end -}}
+  {{- $galleryAlt := $rawAlt -}}
+  {{- if not $galleryAlt }}{{ $galleryAlt = replaceRE "\\.[^.]+$" "" (path.Base $dest) | plainify }}{{ end -}}
+  {{- $thumb := $url -}}
+  {{- $full := $url -}}
+  {{- $width := 0 -}}
+  {{- $height := 0 -}}
+  {{- if and $img (eq $img.ResourceType "image") -}}
+    {{- $sub := lower $img.MediaType.SubType -}}
+    {{- $full = $img.RelPermalink -}}
+    {{- if in (slice "jpeg" "png" "webp") $sub -}}
+      {{- $thumbRes := $img.Fill "480x360" -}}
+      {{- $thumb = $thumbRes.RelPermalink -}}
+      {{- $width = $thumbRes.Width -}}
+      {{- $height = $thumbRes.Height -}}
+      {{- if gt $img.Width 1920 -}}{{- $full = ($img.Resize "1920x").RelPermalink -}}{{- end -}}
+    {{- else -}}
+      {{- $thumb = $full -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $images := .Page.Store.Get "galleryImages" | default slice -}}
+  {{- .Page.Store.Set "galleryImages" ($images | append (dict "thumb" $thumb "full" $full "alt" $galleryAlt "caption" $galleryAlt "width" $width "height" $height)) -}}
+{{- else -}}
+  {{- $src := $dest | safeURL -}}
+  {{- $srcset := slice -}}
+  {{- $width := 0 -}}
+  {{- $height := 0 -}}
+  {{- if and $img (eq $img.ResourceType "image") -}}
+    {{- $sub := lower $img.MediaType.SubType -}}
+    {{- if in (slice "jpeg" "png" "webp") $sub -}}
+      {{- $src = $img.RelPermalink -}}
+      {{- $width = $img.Width -}}
+      {{- $height = $img.Height -}}
+      {{- range $w := slice 400 800 1200 -}}
+        {{- if lt $w $width -}}
+          {{- $resized := $img.Resize (printf "%dx" $w) -}}
+          {{- $srcset = $srcset | append (printf "%s %dw" $resized.RelPermalink $w) -}}
+        {{- end -}}
+      {{- end -}}
+      {{- if $srcset -}}
+        {{- $srcset = $srcset | append (printf "%s %dw" $src $width) -}}
+      {{- end -}}
+    {{- else -}}
+      {{- $src = $img.RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
 <img src="{{ $src }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }}{{ with $srcset }} srcset="{{ delimit . ", " }}" sizes="(max-width: 840px) 100vw, 660px"{{ end }} loading="lazy" decoding="async" referrerpolicy="no-referrer"{{ if gt $width 0 }} width="{{ $width }}" height="{{ $height }}"{{ end }} />
+{{- end -}}

@@ -10,7 +10,7 @@
   {{- end -}}
 {{- end -}}
 {{- if $desc -}}
-  {{- $desc1 := $desc | plainify | htmlUnescape | replaceRE "\\s+" " " | trim " " | truncate 160 -}}
+  {{- $desc1 := $desc | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace | truncate 160 -}}
   <meta name="description" content="{{ $desc1 }}">
   {{- /* reuse processed description */ -}}
   {{- $desc = $desc1 -}}
@@ -34,21 +34,37 @@
 
 {{- /* Open Graph & Twitter */ -}}
 {{- $type := cond .IsPage "article" "website" -}}
-{{- $image := .Params.featuredImage | default .Params.image | default .Site.Params.og_image | default "/logo.png" -}}
+{{- $image := .Params.featuredImage | default .Params.image | default .Site.Params.og_image -}}
+{{- if not $image -}}
+  {{- with .Resources.GetMatch "featured.*" -}}{{- $image = .Permalink -}}{{- end -}}
+{{- end -}}
+{{- if not $image -}}
+  {{- with .Resources.GetMatch "cover.*" -}}{{- $image = .Permalink -}}{{- end -}}
+{{- end -}}
+{{- if not $image -}}
+  {{- with (.Resources.ByType "image") -}}{{- $image = (index . 0).Permalink -}}{{- end -}}
+{{- end -}}
+{{- if not $image -}}{{- $image = "/logo.png" -}}{{- end -}}
 {{- $image = $image | absURL -}}
+{{- $imageAlt := .Params.featuredImageAlt | default .Params.imageAlt | default .Title -}}
 <meta property="og:title" content="{{ $title }}">
 {{- if $desc }}<meta property="og:description" content="{{ $desc }}">{{ end -}}
 <meta property="og:type" content="{{ $type }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:image" content="{{ $image }}">
+<meta property="og:image:alt" content="{{ $imageAlt }}">
 <meta property="og:site_name" content="{{ .Site.Title }}">
 <meta property="og:locale" content="{{ .Site.Language.Locale }}">
+{{- range .Translations }}
+<meta property="og:locale:alternate" content="{{ .Site.Language.Locale }}">
+{{- end }}
 
 <meta name="twitter:card" content="summary_large_image">
 {{- with .Site.Params.twitter_site }}<meta name="twitter:site" content="{{ . }}">{{ end -}}
 <meta name="twitter:title" content="{{ $title }}">
 {{- if $desc }}<meta name="twitter:description" content="{{ $desc }}">{{ end -}}
 <meta name="twitter:image" content="{{ $image }}">
+<meta name="twitter:image:alt" content="{{ $imageAlt }}">
 
 {{- /* Robots: allow override by front matter */ -}}
 {{- if .Params.noindex }}
@@ -98,4 +114,12 @@
       "isPartOf" (dict "@type" "WebSite" "name" .Site.Title "url" .Site.Home.Permalink)
     -}}
   <script type="application/ld+json">{{ $webpage | jsonify | safeJS }}</script>
+{{- end -}}
+{{- if not $isHome -}}
+  {{- $crumbs := slice
+      (dict "@type" "ListItem" "position" 1 "name" .Site.Home.Title "item" .Site.Home.Permalink)
+      (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink)
+    -}}
+  {{- $breadcrumb := dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $crumbs -}}
+  <script type="application/ld+json">{{ $breadcrumb | jsonify | safeJS }}</script>
 {{- end -}}

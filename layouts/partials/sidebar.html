@@ -54,11 +54,11 @@
       </select>
     </div>
 
-    <a class="sidebar-nav-item" href="#" onclick="document.getElementById('sidebar-checkbox').checked=false">{{ i18n "backToTop" }}</a>
+    <button type="button" class="sidebar-nav-item" id="back-to-top">{{ i18n "backToTop" }}</button>
 
     {{ with .Site.Params.friends }}
     <input type="checkbox" id="toggle-friends" style="display:none" checked>
-    <label for="toggle-friends"><a class="sidebar-nav-item">{{ i18n "friends" }}</a></label>
+    <label for="toggle-friends" class="sidebar-nav-item" role="button" tabindex="0">{{ i18n "friends" }}</label>
     <div class="sidebar-friends">
     {{ range $name, $url := . }}
     <a class="sidebar-nav-item sidebar-nav-item-sub" href="{{ $url }}">{{ $name }}</a>

@@ -1,0 +1,25 @@
+{{- $page := .Page -}}
+{{- $taxonomy := index $page.Site.Taxonomies .Taxonomy -}}
+{{- $prefix := .Prefix -}}
+<div class="page">
+  <h1 class="page-title">{{ $page.Title }}</h1>
+  <article>
+  <div class="tags-expo-section">
+    {{ range $name, $terms := $taxonomy }}
+    <a href="#{{ $name | urlize }}" class="post-tag">{{ $prefix }}{{ $name }}</a>
+    {{ end }}
+    <hr/>
+    {{ range $name, $terms := $taxonomy }}
+    <div id="{{ $name | urlize }}" class="filter-section">
+    <h3>{{ $name }}</h3>
+    <ul>
+      {{ range $terms.Pages }}
+      <li><span class="post-date">{{ .Date.Format "2006.01.02" }}</span> - 
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </li>
+      {{ end }}
+    </ul></div>
+    {{ end }}
+  </div>
+  </article>
+</div>

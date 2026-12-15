@@ -2,26 +2,8 @@
 <div class="page">
   <h1 class="page-title">{{ .Title }}</h1>
   <article>
-  <div class="tags-expo-section">
-    <!-- output all year.month tags -->
-    {{ range (where .Site.RegularPages "Type" "posts").GroupByDate "2006.01" }}
-    <a href="#{{ .Key }}" class="post-tag">#{{ .Key }}</a>
-    {{ end }}
-    <hr/>
-    
-    {{ range (where .Site.RegularPages "Type" "posts").GroupByDate "2006.01" }}
-    {{ $yearMonth := .Key }}
-    {{ $firstPost := index .Pages 0 }}
-    <div class="filter-section" id="{{ $yearMonth }}">
-    <h3>{{ partial "month-name.html" $firstPost.Date }}<span class="archive-year">{{ $firstPost.Date.Format "2006" }}</span></h3>
-    <ul>
-    {{ range .Pages }}
-      <li><span class="post-date">{{ .Date.Format "2006.01.02" }}</span> - <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-    {{ end }}
-    </ul>
-    </div>
-    {{ end }}
-  </div>
+  {{ $groups := (where .Site.RegularPages "Type" "posts").GroupByDate "2006.01" }}
+  {{ partial "archive-groups.html" (dict "Groups" $groups "Urlize" false) }}
   </article>
 </div>
 {{ end }}

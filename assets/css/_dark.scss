@@ -48,12 +48,6 @@
   .gallery-close:hover,
   .gallery-nav:hover { background: rgba(255, 255, 255, 0.18); }
 
-  // Admonitions: dark tinted backgrounds; text colour follows the tokens.
-  .warning { background-color: #2a1e1e; }
-  .note { background-color: #2a211b; }
-  .info { background-color: #1e1e2a; }
-  .tip { background-color: #1a2623; }
-
   // Syntax highlight (Monokai-style)
   .highlight { color: #f8f8f2; background-color: #2d2d2d; }
   .highlight .c,

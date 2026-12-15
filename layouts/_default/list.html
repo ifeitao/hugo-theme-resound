@@ -13,12 +13,10 @@
       <h2 class="post-list-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
       <div class="post-list-meta">
         <span class="post-date">{{ .Date.Format "2006-01-02" }}</span>
-        {{ with .Params.categories }}
-        {{ range . }}<a href="{{ "categories/" | relLangURL }}#{{ . | urlize }}" class="post-tag">@{{ . }}</a>{{ end }}
-        {{ end }}
+        {{ partial "taxonomy-links.html" . }}
       </div>
       {{ with .Summary }}
-      <p class="post-list-summary">{{ . | plainify | htmlUnescape | replaceRE "\\s+" " " | trim " " | truncate 160 }}</p>
+      <p class="post-list-summary">{{ . | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace | truncate 160 }}</p>
       {{ end }}
     </article>
     {{ end }}

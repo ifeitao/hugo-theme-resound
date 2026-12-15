@@ -1,4 +1,5 @@
 # Chinese (Simplified) translations
+
 [home]
 other = "首页"
 
@@ -21,7 +22,7 @@ other = "搜索"
 other = "关于"
 
 [toggleTheme]
-other = "切换暗黑模式"
+other = "切换明暗模式"
 
 [palette]
 other = "配色"
@@ -45,10 +46,10 @@ other = "更新于"
 other = "文章已过期：本文最后更新于 %s，距今已超过 %d 年，文中内容可能已过时，请谨慎参考。"
 
 [relatedPosts]
-other = "您可能也喜欢"
+other = "相关文章"
 
 [readingTime]
-other = "{{ .Count }}分钟阅读"
+other = "{{ .Count }} 分钟阅读"
 
 [tableOfContents]
 other = "目录"
@@ -81,7 +82,7 @@ other = "下一张"
 other = "关闭"
 
 [galleryEmpty]
-other = "暂无图片，请在正文中使用 Markdown 图片语法（本地相对路径或外链）插入图片后自动生成画廊。"
+other = "暂无图片。在正文中使用 Markdown 图片语法（本地相对路径或外链）即可自动生成画廊。"
 
 [revisionHistory]
 other = "版本"
@@ -123,13 +124,13 @@ other = "切换侧边栏"
 other = "页面未找到"
 
 [notFoundDescription]
-other = "抱歉，您访问的页面不存在。不过，您可以玩一会儿这个小游戏！"
+other = "抱歉，你访问的页面不存在。不过，你可以玩一会儿这个小游戏！"
 
 [gameStart]
 other = "按空格键开始游戏"
 
 [gameHighScore]
-other = "高分"
+other = "最高分"
 
 [gameOver]
 other = "游戏结束"
@@ -138,7 +139,7 @@ other = "游戏结束"
 other = "按空格键重新开始"
 
 [gameScore]
-other = "分数"
+other = "得分"
 
 [backHome]
 other = "返回首页"
@@ -157,3 +158,72 @@ other = "主导航"
 
 [series]
 other = "系列文章"
+
+# Shortcodes / media titles
+[youtubeVideo]
+other = "YouTube 视频"
+
+[bilibiliVideo]
+other = "哔哩哔哩视频"
+
+# SEO / GEO llms.txt labels
+[llmsLanguage]
+other = "语言"
+
+[llmsSite]
+other = "站点"
+
+[llmsKeyPages]
+other = "主要页面"
+
+[llmsPosts]
+other = "文章"
+
+[llmsFeeds]
+other = "订阅"
+
+[llmsFullText]
+other = "全文"
+
+[llmsSitemap]
+other = "站点地图"
+
+[llmsIndex]
+other = "索引"
+
+# Month names
+[month1]
+other = "1月"
+
+[month2]
+other = "2月"
+
+[month3]
+other = "3月"
+
+[month4]
+other = "4月"
+
+[month5]
+other = "5月"
+
+[month6]
+other = "6月"
+
+[month7]
+other = "7月"
+
+[month8]
+other = "8月"
+
+[month9]
+other = "9月"
+
+[month10]
+other = "10月"
+
+[month11]
+other = "11月"
+
+[month12]
+other = "12月"

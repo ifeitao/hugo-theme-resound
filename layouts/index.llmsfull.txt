@@ -1,12 +1,12 @@
 {{- $description := .Site.Params.description | default .Site.Params.slogan | default .Site.Title -}}
 {{- $pages := .Site.RegularPages.ByDate.Reverse -}}
-# {{ .Site.Title }} — Full Text
+# {{ .Site.Title }} — {{ i18n "llmsFullText" }}
 
 > {{ $description }}
 
-Language: {{ .Site.Language.Locale }}
-Site: {{ .Site.Home.Permalink }}
-Index: {{ "llms.txt" | absLangURL }}
+{{ i18n "llmsLanguage" }}: {{ .Site.Language.Locale }}
+{{ i18n "llmsSite" }}: {{ .Site.Home.Permalink }}
+{{ i18n "llmsIndex" }}: {{ "llms.txt" | absLangURL }}
 
 {{- range $pages }}
 {{- if ne .Layout "search" }}

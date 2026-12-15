@@ -5,10 +5,10 @@
 
 > {{ $description }}
 
-Language: {{ .Site.Language.Locale }}
-Site: {{ .Site.Home.Permalink }}
+{{ i18n "llmsLanguage" }}: {{ .Site.Language.Locale }}
+{{ i18n "llmsSite" }}: {{ .Site.Home.Permalink }}
 
-## Key Pages
+## {{ i18n "llmsKeyPages" }}
 
 {{- range $keys }}
 {{- if ne .Layout "search" }}
@@ -17,17 +17,17 @@ Site: {{ .Site.Home.Permalink }}
 {{- end }}
 {{- end }}
 
-## Posts
+## {{ i18n "llmsPosts" }}
 
 {{- range $posts }}
 {{- $summary := .Description | default (.Summary | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace) }}
 - [{{ .Title }}]({{ .Permalink }}) ({{ .Date.Format "2006-01-02" }}){{ with $summary }}: {{ . | truncate 140 }}{{ end }}
 {{- end }}
 
-## Feeds
+## {{ i18n "llmsFeeds" }}
 
-- [Full text]({{ "llms-full.txt" | absLangURL }})
-- [Sitemap]({{ "sitemap.xml" | absLangURL }})
+- [{{ i18n "llmsFullText" }}]({{ "llms-full.txt" | absLangURL }})
+- [{{ i18n "llmsSitemap" }}]({{ "sitemap.xml" | absLangURL }})
 {{- with .Site.Home.OutputFormats.Get "rss" }}
 - [RSS]({{ .Permalink }})
 {{- end }}

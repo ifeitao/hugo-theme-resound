@@ -152,7 +152,7 @@
 
 (function() { // foldable
     var folds = document.querySelectorAll('.fold');
-    var foldLabel = document.documentElement.getAttribute('data-fold-label') || 'Click Here';
+    var foldLabel = document.documentElement.getAttribute('data-fold-label') || 'Click to expand';
     for (var i = 0; i < folds.length; i++) {
       var fold = folds[i];
       var boxId = 'fold-' + i;

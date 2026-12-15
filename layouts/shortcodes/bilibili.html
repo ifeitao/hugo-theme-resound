@@ -10,5 +10,5 @@
   {{- $aid = $raw -}}
 {{- end -}}
 <div class="video-embed bilibili">
-  <iframe src="//player.bilibili.com/player.html?{{ if $bvid }}bvid={{ $bvid }}{{ else }}aid={{ $aid }}{{ end }}&autoplay=0" allowfullscreen="true" scrolling="no" frameborder="0" loading="lazy"></iframe>
+  <iframe title="{{ i18n "bilibiliVideo" | default "Bilibili video" }}" src="//player.bilibili.com/player.html?{{ if $bvid }}bvid={{ $bvid }}{{ else }}aid={{ $aid }}{{ end }}&autoplay=0" allowfullscreen="true" scrolling="no" frameborder="0" loading="lazy"></iframe>
 </div>

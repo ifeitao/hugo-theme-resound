@@ -1,4 +1,5 @@
 # Japanese translations
+
 [home]
 other = "ホーム"
 
@@ -21,7 +22,7 @@ other = "検索"
 other = "このサイト"
 
 [toggleTheme]
-other = "ダークモードに切り替え"
+other = "ライト/ダークを切り替え"
 
 [palette]
 other = "配色"
@@ -157,3 +158,72 @@ other = "メインナビゲーション"
 
 [series]
 other = "シリーズ"
+
+# Shortcodes / media titles
+[youtubeVideo]
+other = "YouTube 動画"
+
+[bilibiliVideo]
+other = "bilibili 動画"
+
+# SEO / GEO llms.txt labels
+[llmsLanguage]
+other = "言語"
+
+[llmsSite]
+other = "サイト"
+
+[llmsKeyPages]
+other = "主要ページ"
+
+[llmsPosts]
+other = "記事"
+
+[llmsFeeds]
+other = "フィード"
+
+[llmsFullText]
+other = "全文"
+
+[llmsSitemap]
+other = "サイトマップ"
+
+[llmsIndex]
+other = "インデックス"
+
+# Month names
+[month1]
+other = "1月"
+
+[month2]
+other = "2月"
+
+[month3]
+other = "3月"
+
+[month4]
+other = "4月"
+
+[month5]
+other = "5月"
+
+[month6]
+other = "6月"
+
+[month7]
+other = "7月"
+
+[month8]
+other = "8月"
+
+[month9]
+other = "9月"
+
+[month10]
+other = "10月"
+
+[month11]
+other = "11月"
+
+[month12]
+other = "12月"

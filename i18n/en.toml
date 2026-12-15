@@ -1,4 +1,5 @@
 # English translations
+
 [home]
 other = "Home"
 
@@ -21,7 +22,7 @@ other = "Search"
 other = "About"
 
 [toggleTheme]
-other = "Toggle dark mode"
+other = "Toggle light/dark theme"
 
 [palette]
 other = "Palette"
@@ -30,7 +31,7 @@ other = "Palette"
 other = "Language"
 
 [backToTop]
-other = "Back to Top"
+other = "Back to top"
 
 [friends]
 other = "Friends"
@@ -42,10 +43,10 @@ other = "Posted on"
 other = "Updated on"
 
 [expireWarning]
-other = "Article expired: This article was last updated on %s, over %d years ago. The content may be outdated, please verify. "
+other = "This article was last updated on %s, over %d years ago. Some content may be outdated; please verify."
 
 [relatedPosts]
-other = "You might also enjoy"
+other = "Related posts"
 
 [readingTime]
 other = "{{ .Count }} min read"
@@ -81,7 +82,7 @@ other = "Next"
 other = "Close"
 
 [galleryEmpty]
-other = "No images. Insert Markdown images in the body (local or external) to build the gallery."
+other = "No images yet. Insert Markdown images in the body (local or external) to build the gallery."
 
 [revisionHistory]
 other = "Version"
@@ -150,10 +151,79 @@ other = "No posts yet."
 other = "Pagination"
 
 [foldDefault]
-other = "Click Here"
+other = "Click to expand"
 
 [primaryNav]
 other = "Primary navigation"
 
 [series]
 other = "Series"
+
+# Shortcodes / media titles
+[youtubeVideo]
+other = "YouTube video"
+
+[bilibiliVideo]
+other = "Bilibili video"
+
+# SEO / GEO llms.txt labels
+[llmsLanguage]
+other = "Language"
+
+[llmsSite]
+other = "Site"
+
+[llmsKeyPages]
+other = "Key Pages"
+
+[llmsPosts]
+other = "Posts"
+
+[llmsFeeds]
+other = "Feeds"
+
+[llmsFullText]
+other = "Full text"
+
+[llmsSitemap]
+other = "Sitemap"
+
+[llmsIndex]
+other = "Index"
+
+# Month names
+[month1]
+other = "January"
+
+[month2]
+other = "February"
+
+[month3]
+other = "March"
+
+[month4]
+other = "April"
+
+[month5]
+other = "May"
+
+[month6]
+other = "June"
+
+[month7]
+other = "July"
+
+[month8]
+other = "August"
+
+[month9]
+other = "September"
+
+[month10]
+other = "October"
+
+[month11]
+other = "November"
+
+[month12]
+other = "December"

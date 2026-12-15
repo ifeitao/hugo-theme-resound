@@ -11,7 +11,7 @@
 {{ $sidebarPosition := .Site.Params.sidebar_position | default "right" }}
 {{ if not (in (slice "left" "right") $sidebarPosition) }}{{ $sidebarPosition = "right" }}{{ end }}
 {{ $mobileNav := ne .Site.Params.enable_mobile_nav false }}
-<html lang="{{ .Site.Language.Locale }}" data-palette="{{ $paletteName }}" data-sidebar="{{ $sidebarPosition }}" data-fold-label="{{ i18n "foldDefault" | default "Click Here" }}">
+<html lang="{{ .Site.Language.Locale }}" data-palette="{{ $paletteName }}" data-sidebar="{{ $sidebarPosition }}" data-fold-label="{{ i18n "foldDefault" | default "Click to expand" }}">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=Edge">

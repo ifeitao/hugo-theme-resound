@@ -127,16 +127,16 @@ other = "Page not found"
 other = "Sorry, the page you are looking for does not exist. You can play a little game in the meantime!"
 
 [gameHint]
-other = "Move the pointer or arrow keys to recover the scattered 4 · 0 · 4"
+other = "Press Space / ↑ or click to jump (double-jump!) — leap over spilled ink"
 
 [gameProgress]
-other = "Recovered {found} / 3"
+other = "Score {score}"
 
 [gameBest]
-other = "Best {time}s"
+other = "Best {best}"
 
 [gameWin]
-other = "404 signal restored · {time}s · Press Space or click to play again"
+other = "Inked! Score {score} · Press Space or click to retry"
 
 [backHome]
 other = "Back to home"

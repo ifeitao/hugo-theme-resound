@@ -127,16 +127,16 @@ other = "ページが見つかりません"
 other = "お探しのページは見つかりません。代わりに小さなゲームで遊んでいけます。"
 
 [gameHint]
-other = "ポインターや矢印キーで散らばった 4 · 0 · 4 を探そう"
+other = "スペース / ↑ またはクリックでジャンプ（二段ジャンプ可）— 墨のしみを飛び越えよう"
 
 [gameProgress]
-other = "回収 {found} / 3"
+other = "スコア {score}"
 
 [gameBest]
-other = "ベスト {time} 秒"
+other = "ベスト {best}"
 
 [gameWin]
-other = "404 シグナル復旧 · {time} 秒 · スペースまたはクリックでもう一度"
+other = "墨にはまった！スコア {score} · スペースまたはクリックでもう一度"
 
 [backHome]
 other = "ホームへ戻る"

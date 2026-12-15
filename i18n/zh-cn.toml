@@ -127,16 +127,16 @@ other = "页面未找到"
 other = "抱歉，你访问的页面不存在。不过，你可以玩一会儿这个小游戏！"
 
 [gameHint]
-other = "移动指针或方向键，找回散落的 4 · 0 · 4"
+other = "按空格 / ↑ 或点击跳跃（支持二段跳），操控硬币跃过打翻的墨渍"
 
 [gameProgress]
-other = "已找回 {found} / 3"
+other = "得分 {score}"
 
 [gameBest]
-other = "最快 {time} 秒"
+other = "最高 {best}"
 
 [gameWin]
-other = "404 信号已恢复 · 用时 {time} 秒 · 按空格或点击再来一次"
+other = "掉进墨渍了 · 得分 {score} · 按空格或点击再来一局"
 
 [backHome]
 other = "返回首页"

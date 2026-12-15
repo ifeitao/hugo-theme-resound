@@ -67,10 +67,12 @@
           </select>
         </div>
         <div>
-          <label for="fontMode">字体模式</label>
+          <label for="fontMode">正文字体默认值</label>
           <select id="fontMode">
-            <option value="default">默认（霞鹜文楷）</option>
-            <option value="system">系统字体优先（零请求）</option>
+            <option value="system">系统字体（零请求，推荐）</option>
+            <option value="lxgw">霞鹜文楷</option>
+            <option value="noto-serif">思源宋体</option>
+            <option value="lxgw-neoxihei">霞鹜新晰黑</option>
           </select>
         </div>
       </div>
@@ -85,6 +87,24 @@
         <div>
           <label for="codeFold">代码块折叠行数</label>
           <input type="text" id="codeFold" value="24">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="fontHeadingMode">标题字体默认值</label>
+          <select id="fontHeadingMode">
+            <option value="inherit">跟随正文</option>
+            <option value="smiley">得意黑</option>
+          </select>
+        </div>
+        <div>
+          <label for="fontCodeMode">代码字体默认值</label>
+          <select id="fontCodeMode">
+            <option value="inherit">跟随正文</option>
+            <option value="system">系统等宽</option>
+            <option value="jetbrains-mono">JetBrains Mono</option>
+            <option value="lxgw-mono">霞鹜文楷 Mono</option>
+          </select>
         </div>
       </div>
       <label class="check"><input type="checkbox" id="codeLines"> 代码块默认显示行号</label>
@@ -190,7 +210,9 @@
     lines.push('  sidebar_position = ' + tomlString($('sidebar').value));
     lines.push('  enable_mobile_nav = ' + $('mobileNav').checked);
     lines.push('  enable_lxgw_wenkai = ' + ($('lxgw').value === 'true'));
-    if ($('fontMode').value === 'system') lines.push("  font_mode = 'system'");
+    if ($('fontMode').value !== 'system') lines.push('  font_mode = ' + tomlString($('fontMode').value));
+    if ($('fontHeadingMode').value !== 'inherit') lines.push('  font_heading_mode = ' + tomlString($('fontHeadingMode').value));
+    if ($('fontCodeMode').value !== 'inherit') lines.push('  font_code_mode = ' + tomlString($('fontCodeMode').value));
     var chosen = Object.keys(paletteChecks).filter(function (k) { return paletteChecks[k].checked; });
     if (chosen.length && chosen.length < 7) {
       lines.push('  palette_options = [' + chosen.map(tomlString).join(', ') + ']');
@@ -216,7 +238,7 @@
   ['baseURL', 'locale', 'title', 'author', 'slogan', 'description'].forEach(function (id) {
     $(id).addEventListener('input', render);
   });
-  ['sidebar', 'lxgw', 'mobileNav', 'robots', 'fullSearch', 'fontMode', 'codeLines', 'codeWrap', 'codeFold'].forEach(function (id) {
+  ['sidebar', 'lxgw', 'mobileNav', 'robots', 'fullSearch', 'fontMode', 'fontHeadingMode', 'fontCodeMode', 'codeLines', 'codeWrap', 'codeFold'].forEach(function (id) {
     $(id).addEventListener('change', render);
     $(id).addEventListener('input', render);
   });

@@ -344,3 +344,45 @@ other = "Bookmark"
 
 [bookmarked]
 other = "Bookmarked"
+
+[font]
+other = "Font"
+
+[fontBody]
+other = "Body font"
+
+[fontHeading]
+other = "Heading font"
+
+[fontCode]
+other = "Code font"
+
+[fontSystem]
+other = "System"
+
+[fontLxgw]
+other = "LXGW WenKai"
+
+[fontNotoSerif]
+other = "Noto Serif SC"
+
+[fontNeoXiHei]
+other = "LXGW Neo XiHei"
+
+[fontSmiley]
+other = "Smiley Sans"
+
+[fontInherit]
+other = "Follow body"
+
+[fontSystemMono]
+other = "System mono"
+
+[fontJetBrainsMono]
+other = "JetBrains Mono"
+
+[fontLxgwMono]
+other = "LXGW WenKai Mono"
+
+[fontCustom]
+other = "Custom"

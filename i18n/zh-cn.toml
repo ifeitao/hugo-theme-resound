@@ -344,3 +344,45 @@ other = "收藏"
 
 [bookmarked]
 other = "已收藏"
+
+[font]
+other = "字体"
+
+[fontBody]
+other = "正文字体"
+
+[fontHeading]
+other = "标题字体"
+
+[fontCode]
+other = "代码字体"
+
+[fontSystem]
+other = "系统字体"
+
+[fontLxgw]
+other = "霞鹜文楷"
+
+[fontNotoSerif]
+other = "思源宋体"
+
+[fontNeoXiHei]
+other = "霞鹜新晰黑"
+
+[fontSmiley]
+other = "得意黑"
+
+[fontInherit]
+other = "跟随正文"
+
+[fontSystemMono]
+other = "系统等宽"
+
+[fontJetBrainsMono]
+other = "JetBrains Mono"
+
+[fontLxgwMono]
+other = "霞鹜文楷 Mono"
+
+[fontCustom]
+other = "自定义字体"

@@ -35,7 +35,7 @@ An elegant, feature-rich Hugo blog theme with multilingual support, seven switch
 - 🔍 **SEO / GEO**: canonical, multilingual hreflang, Open Graph / Twitter Card, JSON-LD (`BlogPosting` + Person `@graph`, `FAQPage`, `HowTo`), sitemap, robots.txt, `llms.txt`, `llms-full.txt`, plus an IndexNow submission script
 - 🖼️ **Automatic OG share cards**: pages without a cover get a generated 1200×630 PNG share card using the active palette and a bundled CJK font subset
 - 🧪 **E2E, visual & accessibility tests**: Playwright + axe cover palettes, search, code tools, TOC, gallery, third-party fallbacks and WCAG 2 A/AA; screenshot-sampled light/dark/e-ink visual checks, built-output validation and external link monitoring are included
-- ✨ **Fonts**: optional LXGW WenKai CDN, local font stylesheet, system-first mode (zero requests) or custom font stacks
+- ✨ **Fonts**: system fonts by default (zero requests); sidebar lets readers switch body fonts (LXGW WenKai, Noto Serif SC, LXGW Neo XiHei), heading display font (Smiley Sans) and code fonts (JetBrains Mono, LXGW WenKai Mono); supports local CSS and custom stacks
 - 🗂️ **Revision history**: version picker powered by the optional `tools/revise` tool
 - 🎮 **404 page**: localized in Chinese / English / Japanese, palette-aware dinosaur game
 - 📱 **Mobile experience**: bottom navigation (optional), TOC tucked into the sidebar with automatic active-section expansion, floating back-to-top button, responsive layout
@@ -624,23 +624,42 @@ Pages with `layout: "search"` automatically output `noindex, nofollow`; other pa
 
 ### Font Configuration
 
+The default is **system fonts** with zero web-font requests on first load. Readers can pick body, heading and code fonts from the sidebar; choices are stored in localStorage and web-font stylesheets are only injected when selected.
+
 ```toml
 [params]
-  font_mode = 'default'        # default / system (zero web-font requests)
+  font_mode = 'system'               # initial body preset
+  font_options = ['system', 'lxgw', 'noto-serif', 'lxgw-neoxihei']
+  font_heading_mode = 'inherit'      # inherit / smiley
+  font_heading_options = ['inherit', 'smiley']
+  font_code_mode = 'inherit'         # inherit / system / jetbrains-mono / lxgw-mono
+  font_code_options = ['inherit', 'jetbrains-mono', 'lxgw-mono']
   enable_lxgw_wenkai = true
   lxgw_wenkai_cdn = 'https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.min.css'
-  # Local font stylesheet (takes priority over the remote CDN above)
-  # font_local_css = '/fonts/lxgw-wenkai.css'
-  # Custom font stacks
-  # font_body = '"Inter", system-ui, "PingFang SC", sans-serif'
-  # font_heading = '"Inter", system-ui, "PingFang SC", sans-serif'
-  # font_code = 'ui-monospace, Menlo, Consolas, monospace'
 ```
 
-- `font_mode = 'system'` sends no web-font requests and uses system stacks for body, headings and code
-- `font_local_css` points at a self-hosted font stylesheet
-- `font_body` / `font_heading` / `font_code` accept any CSS font-family list and are compiled into CSS variables
-- In default mode LXGW WenKai loads from the CDN non-blockingly with `preconnect` and `<noscript>` fallback
+Built-in presets:
+
+- Body: `system`, `lxgw` (LXGW WenKai), `noto-serif` (Noto Serif SC), `lxgw-neoxihei` (LXGW Neo XiHei)
+- Heading: `inherit`, `smiley` (Smiley Sans)
+- Code: `inherit`, `system`, `jetbrains-mono`, `lxgw-mono` (LXGW WenKai Mono)
+
+Override any preset CSS URL for self-hosting or mirrors:
+
+```toml
+[params.font_css_urls]
+  lxgw = '/fonts/lxgw.css'
+  noto-serif = ['/fonts/noto-serif-400.css', '/fonts/noto-serif-700.css']
+  lxgw-neoxihei = '/fonts/lxgw-neoxihei.css'
+  smiley = '/fonts/smiley.css'
+  jetbrains-mono = '/fonts/jetbrains-mono.css'
+```
+
+- The default `system` preset makes no font CSS or font file requests
+- Selecting a web font injects its stylesheet on demand; loading is non-blocking and a failure simply keeps fallback fonts
+- `font_local_css` can point at a local LXGW WenKai stylesheet
+- Setting `font_body` / `font_heading` / `font_code` creates a `custom` preset and uses it by default when `font_mode` is unset
+- Saved options that are no longer allowed are ignored and fall back to the default
 
 ### Post Expiration Warning
 

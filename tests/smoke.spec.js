@@ -360,6 +360,49 @@ test('third-party failures degrade gracefully', async ({ page }) => {
   await expect(page.locator('.reveal-fallback')).toBeVisible();
 });
 
+test('fonts default to system with zero requests and switch on demand', async ({ page }) => {
+  const fontRequests = [];
+  page.on('request', (req) => {
+    if (/lxgw|noto-serif-sc|noto-xi-hei|smiley-sans|jetbrains-mono/.test(req.url())) fontRequests.push(req.url());
+  });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-font', 'system');
+  await expect(page.locator('link[data-font-css*="lxgw"]')).toHaveCount(0);
+  expect(fontRequests).toEqual([]);
+
+  await page.locator('#sidebar-toggle').click();
+  await page.locator('#font-select').selectOption('lxgw');
+  await expect(page.locator('html')).toHaveAttribute('data-font', 'lxgw');
+  await expect(page.locator('link[data-font-css*="lxgw-wenkai-webfont"]')).toHaveCount(1);
+  expect(await page.evaluate(() => localStorage.getItem('resound-font'))).toBe('lxgw');
+  const bodyFont = await page.evaluate(() =>
+    getComputedStyle(document.documentElement).getPropertyValue('--font-body')
+  );
+  expect(bodyFont).toContain('LXGW WenKai');
+
+  await page.locator('#font-heading-select').selectOption('smiley');
+  await expect(page.locator('html')).toHaveAttribute('data-font-heading', 'smiley');
+  await expect(page.locator('link[data-font-css*="smiley-sans"]')).toHaveCount(1);
+  const headingFont = await page.evaluate(() =>
+    getComputedStyle(document.querySelector('.post-title, .page-title, h1')).fontFamily
+  );
+  expect(headingFont).toContain('Smiley Sans');
+
+  await page.locator('#font-code-select').selectOption('jetbrains-mono');
+  await expect(page.locator('html')).toHaveAttribute('data-font-code', 'jetbrains-mono');
+  await expect(page.locator('link[data-font-css*="jetbrains-mono"]')).toHaveCount(1);
+
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-font', 'lxgw');
+  await expect(page.locator('html')).toHaveAttribute('data-font-heading', 'smiley');
+  await expect(page.locator('html')).toHaveAttribute('data-font-code', 'jetbrains-mono');
+  await expect(page.locator('link[data-font-css*="lxgw-wenkai-webfont"]')).toHaveCount(1);
+
+  await page.evaluate(() => localStorage.setItem('resound-font', 'not-a-real-font'));
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-font', 'system');
+});
+
 test('axe accessibility smoke: home, article and search pages', async ({ page }) => {
   for (const url of ['/', '/posts/markdown-guide/', '/search/']) {
     await page.goto(url);

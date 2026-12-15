@@ -11,7 +11,16 @@
 {{ $sidebarPosition := .Site.Params.sidebar_position | default "right" }}
 {{ if not (in (slice "left" "right") $sidebarPosition) }}{{ $sidebarPosition = "right" }}{{ end }}
 {{ $mobileNav := ne .Site.Params.enable_mobile_nav false }}
-<html lang="{{ .Site.Language.Locale }}" data-palette="{{ $paletteName }}" data-sidebar="{{ $sidebarPosition }}" data-fold-label="{{ i18n "foldDefault" | default "Click to expand" }}">
+{{ $fontConfig := partial "font-presets.html" . }}
+{{ $fontBody := $fontConfig.defaultBody }}
+{{ $fontHeading := $fontConfig.defaultHeading }}
+{{ $fontCode := $fontConfig.defaultCode }}
+{{ $fontInitialCSS := slice }}
+{{ range $fontConfig.body }}{{ if eq .name $fontBody }}{{ range .css }}{{ $fontInitialCSS = $fontInitialCSS | append . }}{{ end }}{{ end }}{{ end }}
+{{ range $fontConfig.heading }}{{ if eq .name $fontHeading }}{{ range .css }}{{ $fontInitialCSS = $fontInitialCSS | append . }}{{ end }}{{ end }}{{ end }}
+{{ range $fontConfig.code }}{{ if eq .name $fontCode }}{{ range .css }}{{ $fontInitialCSS = $fontInitialCSS | append . }}{{ end }}{{ end }}{{ end }}
+{{ $fontInitialCSS = uniq $fontInitialCSS }}
+<html lang="{{ .Site.Language.Locale }}" data-palette="{{ $paletteName }}" data-sidebar="{{ $sidebarPosition }}" data-font="{{ $fontBody }}" data-font-heading="{{ $fontHeading }}" data-font-code="{{ $fontCode }}" data-fold-label="{{ i18n "foldDefault" | default "Click to expand" }}">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
@@ -37,7 +46,6 @@
     {{ with .Site.Params.secondary_color_dark }}{{ $overrides = merge $overrides (dict "site-secondary-dark" .) }}{{ end }}
     {{ with .Site.Params.link_color_dark }}{{ $overrides = merge $overrides (dict "site-link-dark" .) }}{{ end }}
     {{ $fonts := dict }}
-    {{ with .Site.Params.font_mode }}{{ $fonts = merge $fonts (dict "site-font-mode" .) }}{{ end }}
     {{ with .Site.Params.font_body }}{{ $fonts = merge $fonts (dict "site-font-body" .) }}{{ end }}
     {{ with .Site.Params.font_heading }}{{ $fonts = merge $fonts (dict "site-font-heading" .) }}{{ end }}
     {{ with .Site.Params.font_code }}{{ $fonts = merge $fonts (dict "site-font-code" .) }}{{ end }}
@@ -54,25 +62,15 @@
       if(valid.indexOf(s)<0){localStorage.removeItem('resound-palette');return;}
       document.documentElement.setAttribute('data-palette',s);}catch(e){}})();
     </script>
+    <script type="application/json" id="font-config">{{ $fontConfig | jsonify | safeJS }}</script>
     {{ partial "theme-init.html" . }}
     {{ $syntax := resources.Get "css/_syntax.scss" | css.Sass | resources.Minify | resources.Fingerprint }}
     <link rel="stylesheet" href="{{ $syntax.Permalink }}" integrity="{{ $syntax.Data.Integrity }}" crossorigin="anonymous"> 
-    {{ $fontMode := .Site.Params.font_mode | default "default" }}
-    {{ if ne $fontMode "system" }}
-      {{ with .Site.Params.font_local_css }}
-      <link rel="stylesheet" href="{{ . | relURL }}" media="print" onload="this.media='all'">
-      <noscript><link rel="stylesheet" href="{{ . | relURL }}"></noscript>
-      {{ else }}
-        {{ if .Site.Params.enable_lxgw_wenkai }}
-        {{ with .Site.Params.lxgw_wenkai_cdn }}
-        {{ if in . "cdn.jsdelivr.net" }}
-        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-        {{ end }}
-        <link rel="stylesheet" href="{{ . }}" media="print" onload="this.media='all'">
-        <noscript><link rel="stylesheet" href="{{ . }}"></noscript>
-        {{ end }}
-        {{ end }}
-      {{ end }}
+    {{ range $fontInitialCSS }}
+    <link rel="stylesheet" href="{{ . }}" media="print" onload="this.media='all'" data-font-css="{{ . }}">
+    {{ end }}
+    {{ range $fontInitialCSS }}
+    <noscript><link rel="stylesheet" href="{{ . }}"></noscript>
     {{ end }}
     <!-- Favicon -->
     <link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}">

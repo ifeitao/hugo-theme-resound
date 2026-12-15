@@ -144,6 +144,27 @@ html[data-theme="light"] .sidebar-controls .icon-moon { display: block; }
   background-color: $panel-background;
 }
 
+.sidebar-fonts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px 8px 18px;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+}
+
+.font-control {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, .75);
+}
+
+.font-control .sidebar-controls-select {
+  width: 100%;
+}
+
+
 .sidebar-nav-item-sub {
   padding: 8px 5px 8px 15px;
   font-size: 14px;

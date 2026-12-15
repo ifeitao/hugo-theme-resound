@@ -593,3 +593,75 @@
   }
 })();
 
+(function(){ // runtime font presets: system by default, web fonts load on demand
+  var cfgEl = document.getElementById('font-config');
+  if (!cfgEl) return;
+  var cfg = null;
+  try { cfg = JSON.parse(cfgEl.textContent); } catch (e) { return; }
+  if (!cfg) return;
+  var root = document.documentElement;
+
+  function injectCSS(urls) {
+    if (!urls || !urls.length) return;
+    for (var i = 0; i < urls.length; i++) {
+      var url = urls[i];
+      if (!url) continue;
+      var links = document.querySelectorAll('link[data-font-css]');
+      var exists = false;
+      for (var j = 0; j < links.length; j++) {
+        if (links[j].getAttribute('data-font-css') === url) { exists = true; break; }
+      }
+      if (exists) continue;
+      if (url.indexOf('cdn.jsdelivr.net') >= 0 && !document.querySelector('link[rel="preconnect"][href="https://cdn.jsdelivr.net"]')) {
+        var pc = document.createElement('link');
+        pc.rel = 'preconnect';
+        pc.href = 'https://cdn.jsdelivr.net';
+        pc.crossOrigin = 'anonymous';
+        document.head.appendChild(pc);
+      }
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = url;
+      link.setAttribute('data-font-css', url);
+      document.head.appendChild(link);
+    }
+  }
+
+  function findPreset(kind, name) {
+    var list = cfg[kind] || [];
+    for (var i = 0; i < list.length; i++) if (list[i].name === name) return list[i];
+    return null;
+  }
+
+  function apply(kind, attr, selectId, storageKey, defaultKey) {
+    var sel = document.getElementById(selectId);
+    var value = root.getAttribute(attr);
+    var preset = findPreset(kind, value);
+    if (!preset) {
+      value = cfg[defaultKey];
+      preset = findPreset(kind, value);
+      root.setAttribute(attr, value);
+    }
+    if (sel) {
+      if (!sel.querySelector('option[value="' + value + '"]')) {
+        value = cfg[defaultKey];
+        root.setAttribute(attr, value);
+      }
+      sel.value = root.getAttribute(attr);
+      sel.addEventListener('change', function () {
+        var next = this.value;
+        var item = findPreset(kind, next);
+        if (!item) { this.value = root.getAttribute(attr); return; }
+        root.setAttribute(attr, next);
+        injectCSS(item.css || []);
+        try { localStorage.setItem(storageKey, next); } catch (e) { /* noop */ }
+      });
+    }
+    if (preset) injectCSS(preset.css || []);
+  }
+
+  apply('body', 'data-font', 'font-select', 'resound-font', 'defaultBody');
+  apply('heading', 'data-font-heading', 'font-heading-select', 'resound-font-heading', 'defaultHeading');
+  apply('code', 'data-font-code', 'font-code-select', 'resound-font-code', 'defaultCode');
+})();
+

@@ -35,7 +35,7 @@
 - 🔍 **SEO / GEO**：canonical、多语言 hreflang、Open Graph / Twitter Card、JSON-LD（`BlogPosting` + Person `@graph`、`FAQPage`、`HowTo`）、sitemap、robots.txt、`llms.txt`、`llms-full.txt`；附带 IndexNow 推送脚本
 - 🖼️ **自动 OG 分享图**：无封面图的页面自动生成 1200×630 PNG 分享卡片，支持 7 套配色与 CJK 字体
 - 🧪 **E2E、视觉与无障碍测试**：Playwright + axe 覆盖配色、搜索、代码工具、目录、画廊、第三方失败降级与 WCAG 2 A/AA；另有明暗 / e-ink 截图采样视觉回归、构建产物校验与外部链接巡检
-- ✨ **字体**：可选霞鹜文楷 CDN、本地字体、系统字体优先（零请求）或自定义 font stack
+- ✨ **字体**：默认系统字体（零请求），侧边栏可按页切换霞鹜文楷、思源宋体、霞鹜新晰黑、得意黑标题、JetBrains Mono / 霞鹜文楷 Mono 代码字体；支持本地 CSS 与自定义字体栈
 - 🗂️ **文章修订历史**：配合可选的 `tools/revise` 工具在版本间切换
 - 🎮 **404 页面**：中英日文案、跟随配色的恐龙小游戏
 - 📱 **移动端体验**：小屏底部导航（可关）、目录收入侧边栏并自动展开当前章节、悬浮回到顶部、响应式布局
@@ -630,23 +630,42 @@ MathJax、Mermaid、Reveal、Giscus 的地址均可配置为自托管或镜像�
 
 ### 字体配置
 
+默认使用**系统字体**，首屏不请求任何 Web 字体。读者可在侧边栏“字体”下拉框中切换正文字体、标题字体和代码字体，选择会保存在 localStorage；Web 字体只有在被选中后才按需加载样式表。
+
 ```toml
 [params]
-  font_mode = 'default'        # default / system（系统字体优先，零网络字体请求）
+  font_mode = 'system'               # 首次访问默认正文字体
+  font_options = ['system', 'lxgw', 'noto-serif', 'lxgw-neoxihei']
+  font_heading_mode = 'inherit'      # inherit / smiley
+  font_heading_options = ['inherit', 'smiley']
+  font_code_mode = 'inherit'         # inherit / system / jetbrains-mono / lxgw-mono
+  font_code_options = ['inherit', 'jetbrains-mono', 'lxgw-mono']
   enable_lxgw_wenkai = true
   lxgw_wenkai_cdn = 'https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.min.css'
-  # 本地字体样式表（设置后优先于上面的远程 CDN）
-  # font_local_css = '/fonts/lxgw-wenkai.css'
-  # 自定义字体栈
-  # font_body = '"Inter", system-ui, "PingFang SC", sans-serif'
-  # font_heading = '"Inter", system-ui, "PingFang SC", sans-serif'
-  # font_code = 'ui-monospace, Menlo, Consolas, monospace'
 ```
 
-- `font_mode = 'system'` 时不发任何网络字体请求，正文 / 标题 / 代码使用系统字体栈
-- `font_local_css` 用于指向本站自托管字体样式表
-- `font_body` / `font_heading` / `font_code` 支持任意 CSS font-family 列表，会写入编译后的 CSS 变量
-- 默认模式下霞鹜文楷通过 CDN 引入：主题会对 `cdn.jsdelivr.net` 添加 `preconnect`，用非阻塞方式加载样式表并提供 `<noscript>` 回退
+内置预设：
+
+- 正文字体：`system`（系统字体）、`lxgw`（霞鹜文楷）、`noto-serif`（思源宋体）、`lxgw-neoxihei`（霞鹜新晰黑）
+- 标题字体：`inherit`（跟随正文）、`smiley`（得意黑）
+- 代码字体：`inherit`（跟随正文）、`system`（系统等宽）、`jetbrains-mono`、`lxgw-mono`（霞鹜文楷 Mono）
+
+可通过 `font_css_urls` 覆盖任意预设的 CSS 地址，便于自托管或换镜像：
+
+```toml
+[params.font_css_urls]
+  lxgw = '/fonts/lxgw.css'
+  noto-serif = ['/fonts/noto-serif-400.css', '/fonts/noto-serif-700.css']
+  lxgw-neoxihei = '/fonts/lxgw-neoxihei.css'
+  smiley = '/fonts/smiley.css'
+  jetbrains-mono = '/fonts/jetbrains-mono.css'
+```
+
+- 默认 `system` 不发起任何字体 CSS / 字体文件请求，页面完全稳定
+- 用户主动选择 Web 字体后，才动态注入对应 CSS；样式表非阻塞加载，失败时保持 fallback 字体
+- `font_local_css` 可指向本地霞鹜文楷样式表
+- `font_body` / `font_heading` / `font_code` 设置后会生成 `custom` 预设；若未显式设置 `font_mode`，默认使用 `custom`
+- 已保存但不再允许的字体选项会自动忽略并回退到默认值
 
 ### 文章过期警告
 

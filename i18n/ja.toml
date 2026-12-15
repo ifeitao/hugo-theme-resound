@@ -344,3 +344,45 @@ other = "ブックマーク"
 
 [bookmarked]
 other = "ブックマーク済み"
+
+[font]
+other = "フォント"
+
+[fontBody]
+other = "本文フォント"
+
+[fontHeading]
+other = "見出しフォント"
+
+[fontCode]
+other = "コードフォント"
+
+[fontSystem]
+other = "システム"
+
+[fontLxgw]
+other = "霞鹜文楷"
+
+[fontNotoSerif]
+other = "思源宋体"
+
+[fontNeoXiHei]
+other = "霞鹜新晰黑"
+
+[fontSmiley]
+other = "得意黑"
+
+[fontInherit]
+other = "本文に従う"
+
+[fontSystemMono]
+other = "システム等幅"
+
+[fontJetBrainsMono]
+other = "JetBrains Mono"
+
+[fontLxgwMono]
+other = "霞鹜文楷 Mono"
+
+[fontCustom]
+other = "カスタム"

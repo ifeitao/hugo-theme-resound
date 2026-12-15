@@ -1,0 +1,96 @@
+{{- /* Font preset registry and runtime config.
+       Default is system fonts (zero network requests). Web-font presets load
+       their CSS lazily only when selected in the sidebar or restored from
+       localStorage. Override any URL with params.font_css_urls. */ -}}
+{{- $lxgwEnabled := true -}}
+{{- if isset site.Params "enable_lxgw_wenkai" -}}{{- $lxgwEnabled = site.Params.enable_lxgw_wenkai -}}{{- end -}}
+{{- $lxgwURL := site.Params.lxgw_wenkai_cdn | default "https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.min.css" -}}
+{{- with site.Params.font_local_css -}}
+  {{- $lxgwURL = . | relURL -}}
+  {{- $lxgwEnabled = true -}}
+{{- end -}}
+{{- $css := dict
+  "lxgw" (slice $lxgwURL)
+  "noto-serif" (slice "https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.3.2/400.css" "https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.3.2/700.css")
+  "lxgw-neoxihei" (slice "https://cdn.jsdelivr.net/npm/cn-fontsource-lxgw-neo-xi-hei-regular@1.0.1/font.css")
+  "smiley" (slice "https://cdn.jsdelivr.net/npm/@fontsource/smiley-sans@5.2.2/index.css")
+  "jetbrains-mono" (slice "https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.3.1/400.css")
+  "lxgw-mono" (slice $lxgwURL)
+-}}
+{{- range $key, $value := (site.Params.font_css_urls | default dict) -}}
+  {{- if reflect.IsSlice $value -}}
+    {{- $css = merge $css (dict $key $value) -}}
+  {{- else -}}
+    {{- $css = merge $css (dict $key (slice (string $value))) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $bodyAll := slice
+  (dict "name" "system" "label" (i18n "fontSystem" | default "System") "css" (slice))
+  (dict "name" "lxgw" "label" (i18n "fontLxgw" | default "LXGW WenKai") "css" (index $css "lxgw"))
+  (dict "name" "noto-serif" "label" (i18n "fontNotoSerif" | default "Noto Serif SC") "css" (index $css "noto-serif"))
+  (dict "name" "lxgw-neoxihei" "label" (i18n "fontNeoXiHei" | default "LXGW Neo XiHei") "css" (index $css "lxgw-neoxihei"))
+-}}
+{{- $hasCustom := or site.Params.font_body site.Params.font_heading site.Params.font_code -}}
+{{- if $hasCustom -}}
+  {{- $bodyAll = $bodyAll | append (dict "name" "custom" "label" (i18n "fontCustom" | default "Custom") "css" (slice)) -}}
+{{- end -}}
+{{- $bodyAllowed := site.Params.font_options | default (slice "system" "lxgw" "noto-serif" "lxgw-neoxihei") -}}
+{{- $body := slice -}}
+{{- range $bodyAll -}}
+  {{- $include := in $bodyAllowed .name -}}
+  {{- if and (or (eq .name "lxgw") (eq .name "lxgw-mono")) (not $lxgwEnabled) -}}{{- $include = false -}}{{- end -}}
+  {{- if $include -}}{{- $body = $body | append . -}}{{- end -}}
+{{- end -}}
+
+{{- $headingAll := slice
+  (dict "name" "inherit" "label" (i18n "fontInherit" | default "Follow body") "css" (slice))
+  (dict "name" "smiley" "label" (i18n "fontSmiley" | default "Smiley Sans") "css" (index $css "smiley"))
+-}}
+{{- $headingAllowed := site.Params.font_heading_options | default (slice "inherit" "smiley") -}}
+{{- $heading := slice -}}
+{{- range $headingAll -}}
+  {{- if in $headingAllowed .name -}}{{- $heading = $heading | append . -}}{{- end -}}
+{{- end -}}
+
+{{- $codeAll := slice
+  (dict "name" "inherit" "label" (i18n "fontInherit" | default "Follow body") "css" (slice))
+  (dict "name" "system" "label" (i18n "fontSystemMono" | default "System mono") "css" (slice))
+  (dict "name" "jetbrains-mono" "label" (i18n "fontJetBrainsMono" | default "JetBrains Mono") "css" (index $css "jetbrains-mono"))
+  (dict "name" "lxgw-mono" "label" (i18n "fontLxgwMono" | default "LXGW WenKai Mono") "css" (index $css "lxgw-mono"))
+-}}
+{{- $codeAllowed := site.Params.font_code_options | default (slice "inherit" "jetbrains-mono" "lxgw-mono") -}}
+{{- $code := slice -}}
+{{- range $codeAll -}}
+  {{- $include := in $codeAllowed .name -}}
+  {{- if and (eq .name "lxgw-mono") (not $lxgwEnabled) -}}{{- $include = false -}}{{- end -}}
+  {{- if $include -}}{{- $code = $code | append . -}}{{- end -}}
+{{- end -}}
+
+{{- $defaultBody := site.Params.font_mode | default "system" -}}
+{{- if eq $defaultBody "default" -}}{{- $defaultBody = "lxgw" -}}{{- end -}}
+{{- if and $hasCustom (not site.Params.font_mode) -}}{{- $defaultBody = "custom" -}}{{- end -}}
+{{- $bodyNames := slice -}}
+{{- range $body -}}{{- $bodyNames = $bodyNames | append .name -}}{{- end -}}
+{{- if not $body -}}{{- $body = $bodyAll | first 1 -}}{{- $bodyNames = slice "system" -}}{{- end -}}
+{{- if not (in $bodyNames $defaultBody) -}}{{- $defaultBody = index $bodyNames 0 -}}{{- end -}}
+
+{{- $defaultHeading := site.Params.font_heading_mode | default "inherit" -}}
+{{- $headingNames := slice -}}
+{{- range $heading -}}{{- $headingNames = $headingNames | append .name -}}{{- end -}}
+{{- if not $heading -}}{{- $heading = $headingAll | first 1 -}}{{- $headingNames = slice "inherit" -}}{{- end -}}
+{{- if not (in $headingNames $defaultHeading) -}}{{- $defaultHeading = index $headingNames 0 -}}{{- end -}}
+
+{{- $defaultCode := site.Params.font_code_mode | default "inherit" -}}
+{{- $codeNames := slice -}}
+{{- range $code -}}{{- $codeNames = $codeNames | append .name -}}{{- end -}}
+{{- if not $code -}}{{- $code = $codeAll | first 1 -}}{{- $codeNames = slice "inherit" -}}{{- end -}}
+{{- if not (in $codeNames $defaultCode) -}}{{- $defaultCode = index $codeNames 0 -}}{{- end -}}
+
+{{- return (dict
+  "body" $body
+  "heading" $heading
+  "code" $code
+  "defaultBody" $defaultBody
+  "defaultHeading" $defaultHeading
+  "defaultCode" $defaultCode) -}}

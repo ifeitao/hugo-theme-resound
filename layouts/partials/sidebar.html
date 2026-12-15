@@ -57,6 +57,36 @@
       </select>
     </div>
 
+    {{ $fontCfg := partial "font-presets.html" . }}
+    {{ if or (gt (len $fontCfg.body) 1) (gt (len $fontCfg.heading) 1) (gt (len $fontCfg.code) 1) }}
+    <div class="sidebar-fonts" aria-label="{{ i18n "font" | default "Font" }}">
+      {{ if gt (len $fontCfg.body) 1 }}
+      <label class="font-control">
+        <span>{{ i18n "fontBody" | default "Body font" }}</span>
+        <select id="font-select" class="sidebar-controls-select" aria-label="{{ i18n "fontBody" | default "Body font" }}">
+          {{ range $fontCfg.body }}<option value="{{ .name }}"{{ if eq .name $fontCfg.defaultBody }} selected{{ end }}>{{ .label }}</option>{{ end }}
+        </select>
+      </label>
+      {{ end }}
+      {{ if gt (len $fontCfg.heading) 1 }}
+      <label class="font-control">
+        <span>{{ i18n "fontHeading" | default "Heading font" }}</span>
+        <select id="font-heading-select" class="sidebar-controls-select" aria-label="{{ i18n "fontHeading" | default "Heading font" }}">
+          {{ range $fontCfg.heading }}<option value="{{ .name }}"{{ if eq .name $fontCfg.defaultHeading }} selected{{ end }}>{{ .label }}</option>{{ end }}
+        </select>
+      </label>
+      {{ end }}
+      {{ if gt (len $fontCfg.code) 1 }}
+      <label class="font-control">
+        <span>{{ i18n "fontCode" | default "Code font" }}</span>
+        <select id="font-code-select" class="sidebar-controls-select" aria-label="{{ i18n "fontCode" | default "Code font" }}">
+          {{ range $fontCfg.code }}<option value="{{ .name }}"{{ if eq .name $fontCfg.defaultCode }} selected{{ end }}>{{ .label }}</option>{{ end }}
+        </select>
+      </label>
+      {{ end }}
+    </div>
+    {{ end }}
+
     <button type="button" class="sidebar-nav-item" id="back-to-top">{{ i18n "backToTop" }}</button>
 
     {{ with .Site.Params.friends }}

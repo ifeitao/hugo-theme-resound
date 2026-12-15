@@ -1,7 +1,60 @@
 <script>
-/* Apply the saved light/dark preference before the body paints. */
-(function(){try{
-  var s=localStorage.getItem('resound-theme');
-  if(s==='dark'||s==='light'){document.documentElement.setAttribute('data-theme',s);}
-}catch(e){}})();
+/* Apply saved light/dark and font preferences before the body paints. */
+(function(){
+  var html = document.documentElement;
+  try{
+    var s=localStorage.getItem('resound-theme');
+    if(s==='dark'||s==='light'){html.setAttribute('data-theme',s);}
+  }catch(e){}
+
+  function injectCSS(urls) {
+    if (!urls || !urls.length) return;
+    for (var i = 0; i < urls.length; i++) {
+      var url = urls[i];
+      if (!url) continue;
+      var exists = false;
+      var links = document.querySelectorAll('link[data-font-css]');
+      for (var j = 0; j < links.length; j++) {
+        if (links[j].getAttribute('data-font-css') === url) { exists = true; break; }
+      }
+      if (exists) continue;
+      if (url.indexOf('cdn.jsdelivr.net') >= 0 && !document.querySelector('link[rel="preconnect"][href="https://cdn.jsdelivr.net"]')) {
+        var pc = document.createElement('link');
+        pc.rel = 'preconnect';
+        pc.href = 'https://cdn.jsdelivr.net';
+        pc.crossOrigin = 'anonymous';
+        document.head.appendChild(pc);
+      }
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = url;
+      link.media = 'print';
+      link.onload = function () { this.media = 'all'; };
+      link.setAttribute('data-font-css', url);
+      document.head.appendChild(link);
+    }
+  }
+
+  try{
+    var cfgEl = document.getElementById('font-config');
+    if (!cfgEl) return;
+    var cfg = JSON.parse(cfgEl.textContent);
+    function apply(kind, attr, lsKey, defKey) {
+      var list = cfg[kind] || [];
+      var def = cfg[defKey];
+      var saved = null;
+      try { saved = localStorage.getItem(lsKey); } catch (e) {}
+      var names = list.map(function (item) { return item.name; });
+      var val = names.indexOf(saved) >= 0 ? saved : def;
+      if (names.indexOf(val) < 0) val = names[0] || def;
+      html.setAttribute(attr, val);
+      for (var k = 0; k < list.length; k++) {
+        if (list[k].name === val) { injectCSS(list[k].css || []); break; }
+      }
+    }
+    apply('body', 'data-font', 'resound-font', 'defaultBody');
+    apply('heading', 'data-font-heading', 'resound-font-heading', 'defaultHeading');
+    apply('code', 'data-font-code', 'resound-font-code', 'defaultCode');
+  }catch(e){}
+})();
 </script>

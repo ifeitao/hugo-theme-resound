@@ -1,28 +1,85 @@
-// Font tokens. Values can be configured per site from layouts/partials/main-css.html.
-$site-font-mode: "default" !default;
+// Font tokens. Body presets set all three variables; heading/code overrides
+// below them win when selected at runtime via html[data-font-*].
 $site-font-body: null !default;
 $site-font-heading: null !default;
 $site-font-code: null !default;
 
 $lxgw-body: "LXGW WenKai", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
 $lxgw-heading: "LXGW WenKai", "Noto Sans CJK SC", "Source Han Sans SC", Helvetica, Arial, sans-serif;
-$lxgw-code: "Noto Sans Mono CJK SC", Menlo, Monaco, "Courier New", monospace;
+$lxgw-code: "LXGW WenKai Mono", "Noto Sans Mono CJK SC", Menlo, Monaco, "Courier New", monospace;
 
 $system-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
 $system-heading: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
 $system-code: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
-$default-body: $lxgw-body;
-$default-heading: $lxgw-heading;
-$default-code: $lxgw-code;
-@if $site-font-mode == "system" {
-  $default-body: $system-body;
-  $default-heading: $system-heading;
-  $default-code: $system-code;
-}
+$noto-serif-body: "Noto Serif SC", "Source Han Serif SC", "Noto Serif CJK SC", Georgia, "Times New Roman", serif;
+$noto-serif-heading: "Noto Serif SC", "Source Han Serif SC", "Noto Serif CJK SC", Georgia, serif;
+$neoxihei-body: "LXGW Neo XiHei", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+$neoxihei-heading: "LXGW Neo XiHei", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
 
 :root {
-  --font-body: #{$site-font-body or $default-body};
-  --font-heading: #{$site-font-heading or $default-heading};
-  --font-code: #{$site-font-code or $default-code};
+  --font-body: #{$system-body};
+  --font-heading: #{$system-heading};
+  --font-code: #{$system-code};
+}
+
+html[data-font="system"] {
+  --font-body: #{$system-body};
+  --font-heading: #{$system-heading};
+  --font-code: #{$system-code};
+}
+
+html[data-font="lxgw"] {
+  --font-body: #{$lxgw-body};
+  --font-heading: #{$lxgw-heading};
+  --font-code: #{$lxgw-code};
+}
+
+html[data-font="noto-serif"] {
+  --font-body: #{$noto-serif-body};
+  --font-heading: #{$noto-serif-heading};
+  --font-code: #{$system-code};
+}
+
+html[data-font="lxgw-neoxihei"] {
+  --font-body: #{$neoxihei-body};
+  --font-heading: #{$neoxihei-heading};
+  --font-code: #{$system-code};
+}
+
+html[data-font="custom"] {
+  --font-body: #{$site-font-body or $system-body};
+  --font-heading: #{$site-font-heading or $system-heading};
+  --font-code: #{$site-font-code or $system-code};
+}
+
+// Heading font override (Smiley Sans is an oblique display face)
+html[data-font-heading="smiley"] {
+  --font-heading: "Smiley Sans", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+html[data-font-heading="smiley"] h1,
+html[data-font-heading="smiley"] h2,
+html[data-font-heading="smiley"] h3,
+html[data-font-heading="smiley"] h4,
+html[data-font-heading="smiley"] h5,
+html[data-font-heading="smiley"] h6,
+html[data-font-heading="smiley"] .post-title,
+html[data-font-heading="smiley"] .page-title,
+html[data-font-heading="smiley"] .post-list-title {
+  font-style: italic;
+  font-weight: 400;
+}
+
+// Code font overrides
+html[data-font-code="system"] {
+  --font-code: #{$system-code};
+}
+
+html[data-font-code="jetbrains-mono"] {
+  --font-code: "JetBrains Mono", "Noto Sans Mono CJK SC", Menlo, Monaco, Consolas, monospace;
+}
+
+html[data-font-code="lxgw-mono"] {
+  --font-code: #{$lxgw-code};
 }

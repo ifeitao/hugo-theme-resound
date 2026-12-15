@@ -44,6 +44,7 @@
       if(valid.indexOf(s)<0){localStorage.removeItem('resound-palette');return;}
       document.documentElement.setAttribute('data-palette',s);}catch(e){}})();
     </script>
+    {{ partial "theme-init.html" . }}
     {{ $syntax := resources.Get "css/_syntax.scss" | css.Sass | resources.Minify | resources.Fingerprint }}
     <link rel="stylesheet" href="{{ $syntax.Permalink }}" integrity="{{ $syntax.Data.Integrity }}" crossorigin="anonymous"> 
     {{ if .Site.Params.enable_lxgw_wenkai }}
@@ -83,10 +84,8 @@
 
         <div class="container">
             {{ if .Params.mathjax }}
-            <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-            <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
             <script>
-                MathJax = {
+                window.MathJax = {
                     tex: {
                         inlineMath: [['$', '$'], ['\\(', '\\)']],
                         displayMath: [['$$', '$$'], ['\\[', '\\]']],
@@ -103,6 +102,7 @@
                     }
                 };
             </script>
+            <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
             {{ end }}
 
                         {{/* Load Mermaid on demand: detect fenced code block "```mermaid" or front matter mermaid flag */}}

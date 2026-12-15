@@ -5,7 +5,10 @@
 {{- $base := .Page.Site.BaseURL -}}
 {{- $isAbs := or (hasPrefix $dest "http://") (hasPrefix $dest "https://") -}}
 {{- $isExternal := and $isAbs (not (hasPrefix $dest $base)) -}}
-{{- $targetBlank := .Page.Site.Params.externalLinksTargetBlank | default true -}}
+{{- $targetBlank := true -}}
+{{- if isset .Page.Site.Params "externallinkstargetblank" -}}
+  {{- $targetBlank = .Page.Site.Params.externallinkstargetblank -}}
+{{- end -}}
 
 <a href="{{ $dest }}"{{ with $title }} title="{{ . }}"{{ end }}
   {{ if $isExternal }} rel="noopener noreferrer"{{ if $targetBlank }} target="_blank"{{ end }} class="external"{{ end }}>{{ $text | safeHTML }}</a>

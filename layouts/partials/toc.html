@@ -129,10 +129,10 @@ if (document.documentElement.clientWidth > 1100) {
     document.onscroll = scroll_handle;
   }
 
-  if (typeof(MathJax) != 'undefined') {
-    MathJax.Hub.Register.StartupHook("End",TOCprocess);
+  if (document.readyState === 'complete') {
+    TOCprocess();
   } else {
-    window.onload = TOCprocess;
+    window.addEventListener('load', TOCprocess);
   }
 
   document.querySelector('.sidebar-nav').innerHTML += '<a class="sidebar-nav-item toggle-toc-desktop" href="javascript:">Hide TOC</a>';

@@ -1,0 +1,7 @@
+<script>
+/* Apply the saved light/dark preference before the body paints. */
+(function(){try{
+  var s=localStorage.getItem('resound-theme');
+  if(s==='dark'||s==='light'){document.documentElement.setAttribute('data-theme',s);}
+}catch(e){}})();
+</script>

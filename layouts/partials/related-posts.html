@@ -21,7 +21,7 @@
         {{ end }}
       {{ else }}
         <!-- Fallback: show latest posts when category fallback is empty -->
-        {{ $recent := .Site.RegularPages.ByDate.Reverse | first 5 }}
+        {{ $recent := where .Site.RegularPages.ByDate.Reverse "RelPermalink" "ne" .RelPermalink | first 5 }}
         {{ range $recent }}
         <li class="related-post-item">
           <a href="{{ .RelPermalink }}">{{ .Title }}</a>

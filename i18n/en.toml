@@ -127,16 +127,16 @@ other = "Page not found"
 other = "Sorry, the page you are looking for does not exist. You can play a little game in the meantime!"
 
 [gameHint]
-other = "Press Space / ↑ or click to jump (double-jump!) — leap over spilled ink"
+other = "Move the resonator, click or press Space to send a pulse and catch its echo"
 
 [gameProgress]
-other = "Score {score}"
+other = "Awakened {found} · Wave {wave}"
 
 [gameBest]
 other = "Best {best}"
 
 [gameWin]
-other = "Inked! Score {score} · Press Space or click to retry"
+other = "The echo faded into silence · Awakened {found} · Click or Space to retry"
 
 [backHome]
 other = "Back to home"

@@ -127,16 +127,16 @@ other = "ページが見つかりません"
 other = "お探しのページは見つかりません。代わりに小さなゲームで遊んでいけます。"
 
 [gameHint]
-other = "スペース / ↑ またはクリックでジャンプ（二段ジャンプ可）— 墨のしみを飛び越えよう"
+other = "共鳴バーを動かし、クリックまたはスペースで波を放って迷子の光を呼び覚まそう"
 
 [gameProgress]
-other = "スコア {score}"
+other = "呼び覚ました光 {found} · 第 {wave} 波"
 
 [gameBest]
-other = "ベスト {best}"
+other = "最高 {best}"
 
 [gameWin]
-other = "墨にはまった！スコア {score} · スペースまたはクリックでもう一度"
+other = "響きは静寂へ消えた · 呼び覚ました光 {found} · クリックまたはスペースでもう一度"
 
 [backHome]
 other = "ホームへ戻る"

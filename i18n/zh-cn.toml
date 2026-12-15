@@ -127,16 +127,16 @@ other = "页面未找到"
 other = "抱歉，你访问的页面不存在。不过，你可以玩一会儿这个小游戏！"
 
 [gameHint]
-other = "按空格 / ↑ 或点击跳跃（支持二段跳），操控硬币跃过打翻的墨渍"
+other = "移动共鸣条，点击或按空格发出声波，唤醒迷失的微光并接住回响"
 
 [gameProgress]
-other = "得分 {score}"
+other = "已唤醒 {found} 处微光 · 第 {wave} 波"
 
 [gameBest]
-other = "最高 {best}"
+other = "最多 {best} 处"
 
 [gameWin]
-other = "掉进墨渍了 · 得分 {score} · 按空格或点击再来一局"
+other = "回响消散于静默 · 共唤醒 {found} 处微光 · 点击或按空格再试一次"
 
 [backHome]
 other = "返回首页"

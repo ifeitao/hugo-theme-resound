@@ -226,6 +226,22 @@ html.reveal-failed .reveal-fallback {
   font-size: 14px;
 }
 
+// Comment embeds: keep iframes full-width even if the provider stylesheet is
+// blocked (for example by a strict CSP) or arrives late.
+.giscus {
+  width: 100%;
+  min-height: 150px;
+}
+
+.giscus iframe.giscus-frame,
+.comments-provider iframe {
+  display: block;
+  width: 100%;
+  min-height: 150px;
+  border: 0;
+  color-scheme: light dark;
+}
+
 .article-feedback {
   display: flex;
   flex-wrap: wrap;

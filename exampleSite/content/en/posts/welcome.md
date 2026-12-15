@@ -5,6 +5,7 @@ categories: ["Tutorial"]
 tags: ["Hugo", "Resound", "Getting Started"]
 toc: true
 featured: true
+url: "/en/posts/welcome/"
 ---
 
 Welcome to Resound - a Hugo theme that makes your content resound!

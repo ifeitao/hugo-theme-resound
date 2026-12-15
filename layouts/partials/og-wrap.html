@@ -1,0 +1,33 @@
+{{- /* Wrap text for OG card rendering. Args: Text, MaxUnits, MaxLines. */ -}}
+{{- $text := .Text | string | replaceRE `\s+` " " | strings.TrimSpace -}}
+{{- $maxUnits := .MaxUnits | default 38 -}}
+{{- $maxLines := .MaxLines | default 3 -}}
+{{- $lines := slice -}}
+{{- $line := "" -}}
+{{- $units := 0 -}}
+{{- range findRE "." $text -}}
+  {{- $ch := . -}}
+  {{- $u := 1 -}}
+  {{- if gt (len (findRE `[^\x00-\x7F]` $ch)) 0 -}}{{- $u = 2 -}}{{- end -}}
+  {{- if and (gt (add $units $u) $maxUnits) (gt (len $line) 0) -}}
+    {{- $lines = $lines | append (strings.TrimSpace $line) -}}
+    {{- $line = "" -}}
+    {{- $units = 0 -}}
+    {{- if eq $ch " " -}}{{- $ch = "" -}}{{- end -}}
+  {{- end -}}
+  {{- if ne $ch "" -}}
+    {{- $line = printf "%s%s" $line $ch -}}
+    {{- $units = add $units $u -}}
+  {{- end -}}
+{{- end -}}
+{{- if gt (len $line) 0 -}}{{- $lines = $lines | append (strings.TrimSpace $line) -}}{{- end -}}
+{{- $out := slice -}}
+{{- if gt (len $lines) $maxLines -}}
+  {{- range $i, $l := first $maxLines $lines -}}
+    {{- if eq $i (sub $maxLines 1) -}}{{- $l = printf "%s…" $l -}}{{- end -}}
+    {{- $out = $out | append $l -}}
+  {{- end -}}
+{{- else -}}
+  {{- $out = $lines -}}
+{{- end -}}
+{{- return (delimit $out "\n") -}}

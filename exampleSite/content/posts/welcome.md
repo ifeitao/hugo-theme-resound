@@ -4,6 +4,7 @@ date: 2024-01-15T10:00:00+08:00
 categories: ["教程"]
 tags: ["Hugo", "Resound", "开始"]
 toc: true
+url: "/posts/welcome/"
 ---
 
 欢迎使用 Resound - 一个让你的内容产生回响的 Hugo 主题！

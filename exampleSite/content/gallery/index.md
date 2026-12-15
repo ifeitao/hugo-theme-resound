@@ -1,0 +1,10 @@
+---
+title: "画廊示例"
+layout: "gallery"
+date: 2024-01-16
+description: "展示 Resound 的图片画廊与灯箱效果。"
+---
+
+正文文字会显示在画廊顶部。点击缩略图打开灯箱，支持键盘切换与焦点管理。
+
+![Resound Logo](pic.png)

@@ -4,6 +4,7 @@ date: 2024-01-10T11:00:00+08:00
 categories: ["技术"]
 tags: ["Hugo", "静态站点", "JAMStack"]
 toc: true
+series: "Hugo 入门"
 ---
 
 Hugo 是世界上最快的静态站点生成器，使用 Go 语言编写。

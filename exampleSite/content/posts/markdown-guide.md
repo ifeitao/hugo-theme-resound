@@ -4,6 +4,8 @@ date: 2024-01-11T09:00:00+08:00
 categories: ["教程"]
 tags: ["Markdown", "写作", "语法"]
 toc: true
+url: "/posts/markdown-guide/"
+series: "Hugo 入门"
 ---
 
 完整的 Markdown 语法参考指南。

@@ -1,0 +1,43 @@
+{{- /* Generate a 1200x630 Open Graph share card for a page. */ -}}
+{{- $page := . -}}
+{{- $site := $page.Site -}}
+{{- $paletteList := partial "palettes.html" $site -}}
+{{- $names := slice -}}
+{{- range $paletteList }}{{ $names = $names | append .name }}{{ end -}}
+{{- $palette := $site.Params.palette | default "resound" -}}
+{{- if not (in $names $palette) }}{{ $palette = "resound" }}{{ end -}}
+{{- $bg := resources.Get (printf "images/og/%s.png" $palette) -}}
+{{- if not $bg }}{{ $bg = resources.Get "images/og/resound.png" }}{{ end -}}
+{{- $colors := dict
+    "resound" (dict "fg" "#c0462f" "muted" "#6f5a52")
+    "inkandcoin" (dict "fg" "#1c3b57" "muted" "#595d66")
+    "moss" (dict "fg" "#1f4d3a" "muted" "#55554e")
+    "eink" (dict "fg" "#000000" "muted" "#333333")
+    "ocean" (dict "fg" "#1f5fa8" "muted" "#465a70")
+    "forest" (dict "fg" "#2f6b4f" "muted" "#4b6153")
+    "violet" (dict "fg" "#7b3fa0" "muted" "#5e4c6a")
+-}}
+{{- $c := or (index $colors $palette) (index $colors "resound") -}}
+{{- $fg := $site.Params.theme_color | default $c.fg -}}
+{{- $fontPath := $site.Params.og_font | default "fonts/og-cjk.ttf" -}}
+{{- $font := resources.Get $fontPath -}}
+{{- if not $font }}{{ $font = resources.Get "fonts/og-cjk.ttf" }}{{ end -}}
+{{- $title := $page.Title | default $site.Title -}}
+{{- $footer := "" -}}
+{{- if and $page.IsPage (not $page.Date.IsZero) -}}
+  {{- $footer = printf "%s · %s" $site.Title ($page.Date.Format "2006-01-02") -}}
+{{- else -}}
+  {{- $footer = $site.Params.slogan | default $site.Title -}}
+{{- end -}}
+{{- $titleText := partial "og-wrap.html" (dict "Text" $title "MaxUnits" 38 "MaxLines" 3) -}}
+{{- $footerText := partial "og-wrap.html" (dict "Text" $footer "MaxUnits" 62 "MaxLines" 1) -}}
+{{- $titleOpts := dict "color" $fg "size" 54 "x" 78 "y" 110 "linespacing" 1.55 -}}
+{{- $footerOpts := dict "color" $c.muted "size" 24 "x" 78 "y" 545 -}}
+{{- with $font -}}
+  {{- $titleOpts = merge $titleOpts (dict "font" .) -}}
+  {{- $footerOpts = merge $footerOpts (dict "font" .) -}}
+{{- end -}}
+{{- if not $bg }}{{ return "" }}{{ end -}}
+{{- $img := $bg.Filter (images.Text $titleText $titleOpts) -}}
+{{- $img = $img.Filter (images.Text $footerText $footerOpts) -}}
+{{- return $img -}}

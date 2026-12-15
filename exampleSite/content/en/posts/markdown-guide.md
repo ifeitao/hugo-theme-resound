@@ -5,6 +5,7 @@ categories: ["Tutorial"]
 tags: ["Markdown", "Writing", "Syntax"]
 toc: true
 featured: true
+url: "/en/posts/markdown-guide/"
 ---
 
 Complete Markdown syntax reference guide.

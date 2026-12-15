@@ -33,6 +33,8 @@ An elegant, feature-rich Hugo blog theme with multilingual support, seven switch
 - 📡 **RSS**: full RSS 2.0 with content, categories and tags
 - 📈 **Google Analytics**: supports `disable` and `respectDoNotTrack`; the script is not loaded when DNT is enabled
 - 🔍 **SEO / GEO**: canonical, multilingual hreflang, Open Graph / Twitter Card, JSON-LD, sitemap, robots.txt, `llms.txt` and `llms-full.txt`
+- 🖼️ **Automatic OG share cards**: pages without a cover get a generated 1200×630 PNG share card using the active palette and a bundled CJK font subset
+- 🧪 **E2E & accessibility tests**: Playwright + axe smoke tests cover palette/theme switching, search, code toolbar, TOC, gallery and WCAG 2 A/AA
 - ✨ **Fonts**: optional LXGW WenKai loaded non-blockingly
 - 🗂️ **Revision history**: version picker powered by the optional `tools/revise` tool
 - 🎮 **404 page**: localized in Chinese / English / Japanese, palette-aware dinosaur game
@@ -473,6 +475,7 @@ The theme ships complete SEO and generative-engine outputs:
 - Home pages emit `llms.txt` and `llms-full.txt` with site description, key pages, article index and full text (include `"LLMS", "LLMSFull"` in `[outputs] home`; the theme defaults already do this)
 - Every page gets canonical, hreflang + x-default, Open Graph (including image dimensions and `article:*` metadata), Twitter Card, default robots directives, keywords and author
 - JSON-LD: `WebSite` + `Person` on the home page, `Article` for posts, `WebPage` elsewhere, plus three-level `BreadcrumbList`
+- Automatic OG share cards: when a page has no `featuredImage` / `image` or bundle cover, a 1200×630 PNG is rendered with `images.Text` using the active palette (title + site title and date); the theme ships a common CJK subset font, `params.og_font` can point to a full TTF, and `params.enable_og_image = false` disables generation
 - Extra entity metadata:
 
 ```toml
@@ -587,6 +590,18 @@ Pages without a `revisions` field render nothing and need no configuration. Manu
 - Tool source and options: [tools/README.md](tools/README.md)
 - Hugo page bundle docs: https://gohugo.io/content-management/page-bundles/
 
+
+## 🧪 Testing
+
+The theme ships Playwright + axe smoke tests (`tests/smoke.spec.js`) covering palette and theme switching, the global search modal, the standalone search page, code toolbar, reading metadata / TOC / post nav / series / progress bar, mobile bottom navigation, gallery lightbox focus management, generated OG share cards and axe WCAG 2 A/AA checks on the home, article and search pages.
+
+```bash
+npm ci
+npx playwright install chromium
+npm test
+```
+
+`npm test` builds `exampleSite` into `exampleSite/public` (baseURL `http://127.0.0.1:4173/`), serves it with a static server and runs the Playwright suite.
 
 ## 📝 License
 

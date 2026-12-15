@@ -1,0 +1,16 @@
+{
+  "name": "hugo-theme-resound",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Resound Hugo theme — Playwright + axe smoke tests",
+  "scripts": {
+    "build:test": "cd exampleSite && hugo --gc --minify --baseURL http://127.0.0.1:4173/ -d public",
+    "pretest": "npm run build:test",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0"
+  }
+}

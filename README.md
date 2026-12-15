@@ -33,6 +33,8 @@
 - 📡 **RSS 订阅**：完整 RSS 2.0，包含正文与分类 / 标签
 - 📈 **Google Analytics**：支持 `disable` 与 `respectDoNotTrack`，DNT 生效时不加载脚本
 - 🔍 **SEO / GEO**：canonical、多语言 hreflang、Open Graph / Twitter Card、JSON-LD、sitemap、robots.txt、`llms.txt` 与 `llms-full.txt`
+- 🖼️ **自动 OG 分享图**：无封面图的页面自动生成 1200×630 PNG 分享卡片，支持 7 套配色与 CJK 字体
+- 🧪 **E2E 与无障碍测试**：Playwright + axe 冒烟测试覆盖配色、搜索、代码工具栏、目录、画廊与 WCAG 2 A/AA
 - ✨ **字体**：可选霞鹜文楷，非阻塞加载
 - 🗂️ **文章修订历史**：配合可选的 `tools/revise` 工具在版本间切换
 - 🎮 **404 页面**：中英日文案、跟随配色的恐龙小游戏
@@ -474,6 +476,7 @@ Mermaid 按需加载，`autoDark = true`（默认）时会跟随系统或手动 
 - 首页输出 `llms.txt` 与 `llms-full.txt`：包含站点简介、主要页面、文章索引与全文（需在站点 `[outputs] home` 中包含 `"LLMS", "LLMSFull"`，主题默认配置已包含）
 - 每页输出：canonical、hreflang + x-default、Open Graph（含图片宽高、`article:*` 元信息）、Twitter Card、默认 robots 指令、keywords、author
 - JSON-LD：首页 `WebSite` + `Person`，文章 `Article`，其他页面 `WebPage`，以及三级 `BreadcrumbList`
+- 自动 OG 分享图：页面未指定 `featuredImage` / `image` 且无 bundle 封面图时，用 `images.Text` 按当前配色生成 1200×630 PNG（标题 + 站点标题与日期）；主题内置常用 CJK 子集字体，可用 `params.og_font` 指向完整 TTF，`params.enable_og_image = false` 可关闭
 - 字体/描述等实体信息可通过以下参数补充：
 
 ```toml
@@ -588,6 +591,18 @@ revisions:                              # 标签 → URL，主题只读这个列
 - 工具源码与说明：[tools/README.md](tools/README.md)
 - Hugo page bundle 文档：https://gohugo.io/content-management/page-bundles/
 
+
+## 🧪 测试
+
+主题自带 Playwright + axe 冒烟测试（`tests/smoke.spec.js`），覆盖配色与明暗切换、全局搜索弹层、独立搜索页、代码工具栏、阅读信息/TOC/上下篇/系列/进度条、移动端底部导航、画廊灯箱焦点管理、自动 OG 分享图以及首页/文章/搜索页的 axe WCAG 2 A/AA 检查。
+
+```bash
+npm ci
+npx playwright install chromium
+npm test
+```
+
+`npm test` 会先将 exampleSite 构建到 `exampleSite/public`（baseURL 为 `http://127.0.0.1:4173/`），然后启动静态服务器并运行 Playwright 测试。
 
 ## 📝 许可证
 

@@ -17,7 +17,7 @@
 {{- with $sameAs }}{{ $authorDict = merge $authorDict (dict "sameAs" .) }}{{ end -}}
 
 {{- /* Description: front matter -> page description -> home site description/slogan -> summary */ -}}
-{{- $desc := or .Params.description .Description -}}
+{{- $desc := .Description -}}
 {{- if not $desc -}}
   {{- if $isHome -}}
     {{- $desc = .Site.Params.description | default .Site.Params.slogan -}}
@@ -75,6 +75,12 @@
 {{- end -}}
 {{- if not $image -}}
   {{- with (.Resources.ByType "image") -}}{{- $imageRes = index . 0 -}}{{- $image = $imageRes.Permalink -}}{{- end -}}
+{{- end -}}
+{{- if and (not $image) (ne .Site.Params.enable_og_image false) -}}
+  {{- $ogPage := . -}}
+  {{- if or (not .IsPage) (eq .Layout "search") -}}{{- $ogPage = .Site.Home -}}{{- end -}}
+  {{- $og := partial "og-image.html" $ogPage -}}
+  {{- if $og -}}{{- $image = $og.Permalink -}}{{- $imageRes = $og -}}{{- end -}}
 {{- end -}}
 {{- if not $image -}}{{- $image = "/logo.png" -}}{{- end -}}
 {{- $image = $image | absURL -}}

@@ -33,8 +33,10 @@
         var box = document.createElement('input');
         box.type = 'checkbox';
         if (checked) box.checked = true;
-        frag.appendChild(box);
         var after = text.slice(idx + 3);
+        var boxLabel = (after || text.slice(0, idx) || '').trim();
+        if (boxLabel) box.setAttribute('aria-label', boxLabel);
+        frag.appendChild(box);
         if (after) frag.appendChild(document.createTextNode(after));
         current.parentNode.replaceChild(frag, current);
         break;
@@ -358,4 +360,16 @@
       fallbackCopy(text, done);
     }
   });
+})();
+
+
+(function(){ // label markdown task-list checkboxes
+  var boxes = document.querySelectorAll('.post li > input[type="checkbox"], .page li > input[type="checkbox"]');
+  for (var i = 0; i < boxes.length; i++) {
+    var box = boxes[i];
+    if (box.getAttribute('aria-label') || box.id) continue;
+    var li = box.parentNode;
+    var text = (li.textContent || '').replace(/\s+/g, ' ').trim();
+    if (text) box.setAttribute('aria-label', text);
+  }
 })();

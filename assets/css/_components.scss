@@ -1730,3 +1730,12 @@ a.post-nav-item:focus {
     display: none;
   }
 }
+
+
+// Inline content links stay distinguishable without relying on colour alone.
+.post article a:not(.post-tag),
+.page article a:not(.post-tag) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}

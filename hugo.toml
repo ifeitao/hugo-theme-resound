@@ -73,6 +73,12 @@ enableEmoji = true
     theme_light = 'light'
     theme_dark = 'dark_dimmed'
   
+  # Open Graph share card generation (1200x630 PNG); og_font defaults to the
+  # bundled CJK subset in assets/fonts/og-cjk.ttf, point it at a full TTF for
+  # wider glyph coverage.
+  enable_og_image = true
+  og_font = 'fonts/og-cjk.ttf'
+
   # Mermaid configuration (on-demand loading)
   [params.mermaid]
     startOnLoad = true

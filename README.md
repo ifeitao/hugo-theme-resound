@@ -482,6 +482,16 @@ graph TD
 所以站点配置里要写 `[markup.highlight] noClasses = false`。否则 Hugo 会把颜色写成行内样式，
 优先级高于所有样式表，日间配色下代码块就会一直是黑底的 Monokai。
 
+### SEO / GEO
+
+主题内置完整的 SEO 与生成式引擎优化输出：
+
+- 自动生成 `robots.txt`（需站点开启 `enableRobotsTXT = true`），允许常见 AI 爬虫并声明 Sitemap
+- 自定义 `sitemap.xml`，带多语言 `hreflang` 并排除 `noindex` / 搜索页
+- 首页输出 `llms.txt` 与 `llms-full.txt`（需在站点 `[outputs] home` 中包含 `"LLMS", "LLMSFull"`，主题默认配置已包含）
+- 每页输出 canonical、hreflang、Open Graph、Twitter Card、robots、keywords 与 JSON-LD（WebSite / Person / Article / WebPage / BreadcrumbList）
+- 支持 `params.description`、`params.author_url`、`params.author_same_as` 与 `params.twitter_site` 补充站点实体信息
+
 ### 自定义字体配置
 
 TODO

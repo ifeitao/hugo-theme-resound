@@ -1,9 +1,28 @@
-{{- /* SEO meta tags and structured data */ -}}
+{{- /* SEO / GEO meta tags and structured data */ -}}
 {{- $isHome := .IsHome -}}
 {{- $title := cond (or $isHome (eq .Title .Site.Title)) .Site.Title (printf "%s - %s" .Title .Site.Title) -}}
 
-{{- /* Description: prefer params.description -> .Description -> summary */ -}}
+{{- /* Author identity: supports string or map author, plus optional
+       author_url / author_same_as site params. */ -}}
+{{- $authorName := .Site.Params.author | default .Site.Title -}}
+{{- $authorURL := .Site.Params.author_url | default "" -}}
+{{- $sameAs := .Site.Params.author_same_as | default slice -}}
+{{- if reflect.IsMap .Site.Params.author -}}
+  {{- $authorName = .Site.Params.author.name | default .Site.Title -}}
+  {{- $authorURL = .Site.Params.author.url | default $authorURL -}}
+  {{- with .Site.Params.author.sameAs }}{{ $sameAs = . }}{{ end -}}
+{{- end -}}
+{{- $authorDict := dict "@type" "Person" "name" $authorName -}}
+{{- with $authorURL }}{{ $authorDict = merge $authorDict (dict "url" .) }}{{ end -}}
+{{- with $sameAs }}{{ $authorDict = merge $authorDict (dict "sameAs" .) }}{{ end -}}
+
+{{- /* Description: front matter -> page description -> home site description/slogan -> summary */ -}}
 {{- $desc := or .Params.description .Description -}}
+{{- if not $desc -}}
+  {{- if $isHome -}}
+    {{- $desc = .Site.Params.description | default .Site.Params.slogan -}}
+  {{- end -}}
+{{- end -}}
 {{- if not $desc -}}
   {{- with .Summary -}}
     {{- $desc = . | plainify | htmlUnescape -}}
@@ -12,9 +31,16 @@
 {{- if $desc -}}
   {{- $desc1 := $desc | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace | truncate 160 -}}
   <meta name="description" content="{{ $desc1 }}">
-  {{- /* reuse processed description */ -}}
   {{- $desc = $desc1 -}}
 {{- end -}}
+
+<meta name="author" content="{{ $authorName }}">
+{{- $keywords := slice -}}
+{{- with .Params.tags }}{{ range . }}{{ $keywords = $keywords | append . }}{{ end }}{{ end -}}
+{{- with .Params.categories }}{{ range . }}{{ $keywords = $keywords | append . }}{{ end }}{{ end -}}
+{{- with $keywords }}
+<meta name="keywords" content="{{ delimit . ", " }}">
+{{- end }}
 
 {{- /* Canonical */ -}}
 <link rel="canonical" href="{{ .Permalink }}">
@@ -31,18 +57,24 @@
 {{- end -}}
 {{- if not $defaultURL }}{{ $defaultURL = .Permalink }}{{ end -}}
 <link rel="alternate" hreflang="x-default" href="{{ $defaultURL }}">
+{{- with .Site.Home.OutputFormats.Get "LLMS" }}
+<link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="llms.txt">
+{{- end }}
+<link rel="sitemap" type="application/xml" title="Sitemap" href="{{ "sitemap.xml" | absURL }}">
 
 {{- /* Open Graph & Twitter */ -}}
-{{- $type := cond .IsPage "article" "website" -}}
+{{- $isArticle := and .IsPage (eq .Section "posts") -}}
+{{- $type := cond $isArticle "article" "website" -}}
 {{- $image := .Params.featuredImage | default .Params.image | default .Site.Params.og_image -}}
+{{- $imageRes := false -}}
 {{- if not $image -}}
-  {{- with .Resources.GetMatch "featured.*" -}}{{- $image = .Permalink -}}{{- end -}}
+  {{- with .Resources.GetMatch "featured.*" -}}{{- $image = .Permalink -}}{{- $imageRes = . -}}{{- end -}}
 {{- end -}}
 {{- if not $image -}}
-  {{- with .Resources.GetMatch "cover.*" -}}{{- $image = .Permalink -}}{{- end -}}
+  {{- with .Resources.GetMatch "cover.*" -}}{{- $image = .Permalink -}}{{- $imageRes = . -}}{{- end -}}
 {{- end -}}
 {{- if not $image -}}
-  {{- with (.Resources.ByType "image") -}}{{- $image = (index . 0).Permalink -}}{{- end -}}
+  {{- with (.Resources.ByType "image") -}}{{- $imageRes = index . 0 -}}{{- $image = $imageRes.Permalink -}}{{- end -}}
 {{- end -}}
 {{- if not $image -}}{{- $image = "/logo.png" -}}{{- end -}}
 {{- $image = $image | absURL -}}
@@ -53,10 +85,21 @@
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:image" content="{{ $image }}">
 <meta property="og:image:alt" content="{{ $imageAlt }}">
+{{- if $imageRes }}
+<meta property="og:image:width" content="{{ $imageRes.Width }}">
+<meta property="og:image:height" content="{{ $imageRes.Height }}">
+{{- end }}
 <meta property="og:site_name" content="{{ .Site.Title }}">
 <meta property="og:locale" content="{{ .Site.Language.Locale }}">
 {{- range .Translations }}
 <meta property="og:locale:alternate" content="{{ .Site.Language.Locale }}">
+{{- end }}
+{{- if $isArticle }}
+<meta property="article:published_time" content="{{ .PublishDate | default .Date | time.Format "2006-01-02T15:04:05Z07:00" }}">
+<meta property="article:modified_time" content="{{ .Lastmod | time.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- with $authorURL }}<meta property="article:author" content="{{ . }}">{{ end }}
+{{- with .Params.categories }}<meta property="article:section" content="{{ index . 0 }}">{{ end }}
+{{- range .Params.tags }}<meta property="article:tag" content="{{ . }}">{{ end }}
 {{- end }}
 
 <meta name="twitter:card" content="summary_large_image">
@@ -66,21 +109,28 @@
 <meta name="twitter:image" content="{{ $image }}">
 <meta name="twitter:image:alt" content="{{ $imageAlt }}">
 
-{{- /* Robots: allow override by front matter */ -}}
-{{- if .Params.noindex }}
+{{- /* Robots: search pages are thin utility pages; front matter can opt out */ -}}
+{{- if or .Params.noindex (eq .Layout "search") }}
 <meta name="robots" content="noindex, nofollow">
-{{- end -}}
+{{- else }}
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+{{- end }}
 
 {{- /* JSON-LD: WebSite on the home page, Article for blog posts, WebPage for
        everything else (about, lists, taxonomies, search). */ -}}
 {{- $orgLogo := "/logo.png" | absURL -}}
-{{- $author := .Site.Params.author | default .Site.Title -}}
+{{- $publisher := dict "@type" "Organization" "name" .Site.Title "url" .Site.Home.Permalink "logo" (dict "@type" "ImageObject" "url" $orgLogo) -}}
+{{- $websiteRef := dict "@type" "WebSite" "@id" (printf "%s#website" .Site.Home.Permalink) "name" .Site.Title "url" .Site.Home.Permalink -}}
 {{- if $isHome -}}
   {{- $website := dict
       "@context" "https://schema.org"
       "@type" "WebSite"
+      "@id" (printf "%s#website" .Site.Home.Permalink)
       "name" .Site.Title
       "url" .Site.Home.Permalink
+      "description" ($desc | default "")
+      "inLanguage" .Site.Language.Locale
+      "publisher" $publisher
       "potentialAction" (dict
         "@type" "SearchAction"
         "target" (printf "%ssearch/?q={search_term_string}" .Site.Home.Permalink)
@@ -88,38 +138,60 @@
       )
     -}}
   <script type="application/ld+json">{{ $website | jsonify | safeJS }}</script>
-{{- else if and .IsPage (eq .Section "posts") -}}
+  {{- $person := dict
+      "@context" "https://schema.org"
+      "@type" "Person"
+      "@id" (printf "%s#person" .Site.Home.Permalink)
+      "name" $authorName
+      "url" (cond (ne $authorURL "") $authorURL .Site.Home.Permalink)
+    -}}
+  {{- with $sameAs }}{{ $person = merge $person (dict "sameAs" .) }}{{ end -}}
+  <script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
+{{- else if $isArticle -}}
   {{- $article := dict
       "@context" "https://schema.org"
       "@type" "Article"
       "headline" .Title
       "description" ($desc | default "")
+      "url" .Permalink
       "datePublished" (.PublishDate | default .Date | time.Format "2006-01-02T15:04:05Z07:00")
       "dateModified" (.Lastmod | time.Format "2006-01-02T15:04:05Z07:00")
       "inLanguage" .Site.Language.Locale
-      "author" (dict "@type" "Person" "name" $author)
-      "publisher" (dict "@type" "Organization" "name" .Site.Title "logo" (dict "@type" "ImageObject" "url" $orgLogo))
+      "author" $authorDict
+      "publisher" $publisher
       "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+      "isPartOf" $websiteRef
       "image" (slice $image)
     -}}
+  {{- with .WordCount }}{{ $article = merge $article (dict "wordCount" .) }}{{ end -}}
+  {{- with .Params.categories }}{{ $article = merge $article (dict "articleSection" (index . 0)) }}{{ end -}}
+  {{- with .Params.tags }}{{ $article = merge $article (dict "keywords" (delimit . ", ")) }}{{ end -}}
   <script type="application/ld+json">{{ $article | jsonify | safeJS }}</script>
 {{- else -}}
   {{- $webpage := dict
       "@context" "https://schema.org"
       "@type" "WebPage"
+      "@id" (printf "%s#webpage" .Permalink)
       "name" .Title
       "url" .Permalink
       "description" ($desc | default "")
       "inLanguage" .Site.Language.Locale
-      "isPartOf" (dict "@type" "WebSite" "name" .Site.Title "url" .Site.Home.Permalink)
+      "isPartOf" $websiteRef
     -}}
   <script type="application/ld+json">{{ $webpage | jsonify | safeJS }}</script>
 {{- end -}}
 {{- if not $isHome -}}
-  {{- $crumbs := slice
-      (dict "@type" "ListItem" "position" 1 "name" .Site.Home.Title "item" .Site.Home.Permalink)
-      (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink)
-    -}}
+  {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" .Site.Home.Title "item" .Site.Home.Permalink) -}}
+  {{- $pos := 2 -}}
+  {{- $parent := .Parent -}}
+  {{- if and $parent (not $parent.IsHome) (ne $parent.RelPermalink .RelPermalink) -}}
+    {{- $parentName := $parent.Title | default $parent.LinkTitle -}}
+    {{- if $parentName -}}
+      {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" $parentName "item" $parent.Permalink) -}}
+      {{- $pos = add $pos 1 -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" .Title "item" .Permalink) -}}
   {{- $breadcrumb := dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $crumbs -}}
   <script type="application/ld+json">{{ $breadcrumb | jsonify | safeJS }}</script>
 {{- end -}}

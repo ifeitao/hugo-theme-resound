@@ -1,0 +1,33 @@
+{{- $description := .Site.Params.description | default .Site.Params.slogan | default .Site.Title -}}
+{{- $keys := where .Site.RegularPages "Section" "ne" "posts" -}}
+{{- $posts := (where .Site.RegularPages "Section" "posts").ByDate.Reverse -}}
+# {{ .Site.Title }}
+
+> {{ $description }}
+
+Language: {{ .Site.Language.Locale }}
+Site: {{ .Site.Home.Permalink }}
+
+## Key Pages
+
+{{- range $keys }}
+{{- if ne .Layout "search" }}
+{{- $summary := .Description | default (.Summary | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace) }}
+- [{{ .Title }}]({{ .Permalink }}){{ with $summary }}: {{ . | truncate 160 }}{{ end }}
+{{- end }}
+{{- end }}
+
+## Posts
+
+{{- range $posts }}
+{{- $summary := .Description | default (.Summary | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace) }}
+- [{{ .Title }}]({{ .Permalink }}) ({{ .Date.Format "2006-01-02" }}){{ with $summary }}: {{ . | truncate 140 }}{{ end }}
+{{- end }}
+
+## Feeds
+
+- [Full text]({{ "llms-full.txt" | absLangURL }})
+- [Sitemap]({{ "sitemap.xml" | absLangURL }})
+{{- with .Site.Home.OutputFormats.Get "rss" }}
+- [RSS]({{ .Permalink }})
+{{- end }}

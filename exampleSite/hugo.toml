@@ -7,10 +7,11 @@ title = 'Resound 主题示例站点'
 # is a committed symlink to the repository root. An [[module.imports]] block here
 # would silently win over it and build whatever version go.mod pins.
 theme = 'resound'
+enableRobotsTXT = true
 
 # Output formats for search
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
+  home = ["HTML", "RSS", "JSON", "LLMS", "LLMSFull"]
 
 # Syntax highlighting lives in the theme's stylesheets, so Hugo must emit classes
 # rather than inline colours (inline styles would outrank every palette).

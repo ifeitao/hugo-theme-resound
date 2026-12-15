@@ -471,6 +471,16 @@ With Hugo's default inline styles the colours are written onto the markup and ou
 every stylesheet, which leaves dark code blocks on light palettes and no way for a
 monochrome palette to reach them.
 
+### SEO / GEO
+
+The theme ships complete SEO and generative-engine outputs:
+
+- Automatic `robots.txt` (set `enableRobotsTXT = true`); allows common AI crawlers and declares the sitemap
+- Custom `sitemap.xml` with multilingual `hreflang` alternates, excluding `noindex` and search pages
+- Home pages emit `llms.txt` and `llms-full.txt` (include `"LLMS", "LLMSFull"` in the site's `[outputs] home`; the theme defaults already do this)
+- Every page gets canonical, hreflang, Open Graph, Twitter Card, robots, keywords and JSON-LD (WebSite / Person / Article / WebPage / BreadcrumbList)
+- `params.description`, `params.author_url`, `params.author_same_as` and `params.twitter_site` provide extra site/author entity metadata
+
 ### Custom Font Configuration
 
 TODO

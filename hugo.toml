@@ -1,3 +1,4 @@
+enableRobotsTXT = true
 # Resound Theme Default Configuration
 
 # Enable emoji support
@@ -15,8 +16,24 @@ enableEmoji = true
 
 # Output formats
 [outputs]
-  home = ['HTML', 'RSS', 'JSON']
+  home = ['HTML', 'RSS', 'JSON', 'LLMS', 'LLMSFull']
   section = ['HTML', 'RSS']
+
+# GEO: llms.txt index + llms-full.txt full-text outputs
+[mediaTypes."text/plain"]
+  suffixes = ['txt']
+
+[outputFormats.LLMS]
+  mediaType = 'text/plain'
+  baseName = 'llms'
+  isPlainText = true
+  notAlternative = true
+
+[outputFormats.LLMSFull]
+  mediaType = 'text/plain'
+  baseName = 'llms-full'
+  isPlainText = true
+  notAlternative = true
 
 # Markup / syntax highlight
 [markup]

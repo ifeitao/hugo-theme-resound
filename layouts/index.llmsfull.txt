@@ -1,0 +1,26 @@
+{{- $description := .Site.Params.description | default .Site.Params.slogan | default .Site.Title -}}
+{{- $pages := .Site.RegularPages.ByDate.Reverse -}}
+# {{ .Site.Title }} — Full Text
+
+> {{ $description }}
+
+Language: {{ .Site.Language.Locale }}
+Site: {{ .Site.Home.Permalink }}
+Index: {{ "llms.txt" | absLangURL }}
+
+{{- range $pages }}
+{{- if ne .Layout "search" }}
+
+---
+
+# {{ .Title }}
+
+URL: {{ .Permalink }}
+Date: {{ .Date.Format "2006-01-02" }}
+{{- with .Description }}
+Description: {{ . }}
+{{- end }}
+
+{{ .Plain | strings.TrimSpace }}
+{{- end }}
+{{- end }}

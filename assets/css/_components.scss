@@ -90,60 +90,57 @@ tbody tr:nth-child(odd) th {
 }
 
 // TOC
-#markdown-toc:before {
-  content: "Contents";
-  font-weight: bold;
-  line-height: 2em;
-}
-
-#markdown-toc {
-  border: 1px solid $border-color;
-  max-width: 300px;
-  padding: 0.5em 1em 1em 1em;
-  background-color: $panel-background;
-  font-size: 14px;
-  line-height: 21px;
-  margin-bottom: 10px;
-  list-style: none;
-  display: table;
-}
-
-#markdown-toc ul {
-  padding-left: 20px;
-  margin-bottom: 0;
-}
-
-#markdown-toc ul>li {
-  list-style: none;
-}
-
-.toc-mobile ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.toc-mobile>ul>li>ul>li>ul {
-  display: none;
-}
-
-.toc-mobile>ul>li>ul>li>a:before {
-  padding-left: 25px;
-}
-
-#toggle-toc:checked ~ .toc-mobile {
-  display: none;
-}
-
 .toc {
   display: none;
 }
 
-@media (max-width: $breakpoint-xl) {
-  .sidebar-nav-item.toggle-toc-desktop {
-    display: none;
-  }
+.toc-mobile {
+  border-top: 1px solid rgba(255, 255, 255, .1);
 }
+
+.toc-mobile summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.toc-mobile summary::-webkit-details-marker { display: none; }
+
+.toc-mobile summary::after {
+  content: "▾";
+  float: right;
+  font-size: 12px;
+  opacity: .7;
+}
+
+.toc-mobile[open] summary::after { transform: rotate(180deg); }
+
+.toc-mobile .toc-nav {
+  padding: 4px 0 8px;
+  overflow-y: auto;
+  max-height: 60vh;
+}
+
+.toc-mobile .toc-nav ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.toc-mobile .toc-nav > ul { padding-left: 12px; }
+
+.toc-mobile .toc-nav li { list-style: none; }
+
+.toc-mobile .toc-nav a {
+  display: block;
+  padding: 4px 6px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, .8);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toc-mobile .toc-nav a:hover { color: #fff; }
 
 @media (min-width: $breakpoint-xl) {
   .has-toc .container {
@@ -159,7 +156,6 @@ tbody tr:nth-child(odd) th {
   .has-toc .toc {
     font-size: 14px;
     font-family: "Helvetica Neue", Helvetica, Arial, "Hiragino Sans GB", "Microsoft Yahei", sans-serif;
-    list-style: none;
     display: block;
     width: 220px;
     margin: auto;
@@ -181,16 +177,17 @@ tbody tr:nth-child(odd) th {
     width: 220px;
   }
 
-  .has-toc .nav {
+  .has-toc .toc-nav ul {
+    list-style: none;
+    margin: 0;
     padding-left: 0;
-    margin-bottom: 0;
   }
 
-  .has-toc .nav li {
+  .has-toc .toc-nav li {
     list-style: none;
   }
 
-  .has-toc .nav li > a {
+  .has-toc .toc-nav li > a {
     text-overflow: ellipsis;
     overflow: hidden;
     white-space: nowrap;
@@ -201,46 +198,34 @@ tbody tr:nth-child(odd) th {
     text-decoration: none;
   }
 
-  .has-toc .nav li > a:hover {
+  .has-toc .toc-nav li > a:hover {
     color: $secondary-color;
-    border-left: 1px solid $secondary-color;
+    border-left-color: $secondary-color;
   }
 
-  .has-toc .nav .nav {
+  .has-toc .toc-nav ul ul {
     display: none;
   }
 
-  .has-toc .nav .nav li > a {
+  .has-toc .toc-nav ul ul li > a {
     padding-left: 35px;
     padding-top: 4px;
     padding-bottom: 4px;
     font-size: 13px;
   }
 
-  .has-toc .nav .nav .nav li > a {
-    padding-left: 45px;
-  }
+  .has-toc .toc-nav ul ul ul li > a { padding-left: 45px; }
+  .has-toc .toc-nav ul ul ul ul li > a { padding-left: 55px; }
+  .has-toc .toc-nav ul ul ul ul ul li > a { padding-left: 65px; }
+  .has-toc .toc-nav ul ul ul ul ul ul li > a { padding-left: 75px; }
 
-  .has-toc .nav .nav .nav .nav li > a {
-    padding-left: 55px;
-  }
-
-  .has-toc .nav .nav .nav .nav .nav li > a {
-    padding-left: 65px;
-  }
-
-  .has-toc .nav .nav .nav .nav .nav .nav li > a {
-    padding-left: 75px;
-  }
-
-  .has-toc .nav > .active > ul {
+  .has-toc .toc-nav li.active > ul {
     display: block;
   }
 
-  .has-toc .nav > .active > a {
+  .has-toc .toc-nav li.active > a {
     color: $secondary-color;
-    text-decoration: none;
-    border-left: 1px solid $secondary-color;
+    border-left-color: $secondary-color;
   }
 }
 
@@ -320,6 +305,18 @@ a.btn-common:hover {
   white-space: nowrap;
 }
 
+button.sidebar-nav-item {
+  width: 100%;
+  background: transparent;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
 // Mode + palette: one row, icons only. Two glyphs and a native select, so a
 // new palette still needs no new UI.
 .sidebar-controls {
@@ -342,8 +339,19 @@ a.btn-common:hover {
   color: inherit;
 }
 
+button.sidebar-control {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: #fff;
+  font: inherit;
+}
+
 a.sidebar-control:hover,
-a.sidebar-control:focus {
+a.sidebar-control:focus,
+button.sidebar-control:hover,
+button.sidebar-control:focus {
   text-decoration: none;
   color: #fff;
 }
@@ -403,7 +411,9 @@ html[data-theme="light"] .sidebar-controls .icon-moon { display: block; }
 
 .sidebar-nav-item.active,
 a.sidebar-nav-item:hover,
-a.sidebar-nav-item:focus {
+a.sidebar-nav-item:focus,
+button.sidebar-nav-item:hover,
+button.sidebar-nav-item:focus {
   text-decoration: none;
   background-color: rgba(255,255,255,.1);
   border-color: transparent;
@@ -577,6 +587,12 @@ a.sidebar-nav-item:focus {
   position: relative;
 }
 
+#search:focus-within {
+  border-color: $primary-color;
+  outline: 2px solid $primary-color;
+  outline-offset: 2px;
+}
+
 #search-input {
   border: none;
   padding: 0px;
@@ -586,9 +602,12 @@ a.sidebar-nav-item:focus {
   background-color: transparent;
   color: $text-color;
   left: 0px;
-  outline: none;
   font-size: 16px;
   font-family: "PT Sans", Helvetica, Arial, "Hiragino Sans GB", "Microsoft Yahei", sans-serif;
+}
+
+#search-input:focus {
+  outline: none;
 }
 
 #search-input::placeholder {
@@ -1070,4 +1089,71 @@ div#footnote-popup {
   margin: 0 0 $spacing-lg;
   padding: 0;
   list-style: none;
+}
+
+// 404 page
+.error-page {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.error-code {
+  font-size: 120px;
+  font-weight: 700;
+  color: $primary-color;
+  margin: 0;
+  line-height: 1;
+}
+
+.error-message {
+  font-size: 24px;
+  color: $text-color;
+  margin: 20px 0;
+}
+
+.error-description {
+  font-size: 16px;
+  color: $light-text-color;
+  margin-bottom: 40px;
+}
+
+.game-container {
+  max-width: 600px;
+  margin: 40px auto;
+  position: relative;
+}
+
+.game-canvas {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid $border-strong-color;
+  border-radius: 8px;
+  background: $panel-background;
+  display: block;
+  margin: 0 auto;
+  cursor: pointer;
+}
+
+.game-info {
+  margin-top: 20px;
+  font-size: 14px;
+  color: $light-text-color;
+}
+
+.home-link {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 12px 30px;
+  background: $primary-color;
+  color: $on-primary-color !important;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: background 0.3s, color 0.3s;
+}
+
+.home-link:hover {
+  background: $secondary-color;
+  color: $on-primary-color !important;
+  text-decoration: none;
 }

@@ -13,6 +13,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
     <title>
         {{- if or .IsHome (eq .Title .Site.Title) -}}
             {{ .Site.Title }}
@@ -48,16 +49,20 @@
     {{ $syntax := resources.Get "css/_syntax.scss" | css.Sass | resources.Minify | resources.Fingerprint }}
     <link rel="stylesheet" href="{{ $syntax.Permalink }}" integrity="{{ $syntax.Data.Integrity }}" crossorigin="anonymous"> 
     {{ if .Site.Params.enable_lxgw_wenkai }}
-    <link rel="stylesheet" href="{{ .Site.Params.lxgw_wenkai_cdn }}">
+    {{ if in .Site.Params.lxgw_wenkai_cdn "cdn.jsdelivr.net" }}
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    {{ end }}
+    <link rel="stylesheet" href="{{ .Site.Params.lxgw_wenkai_cdn }}" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="{{ .Site.Params.lxgw_wenkai_cdn }}"></noscript>
     {{ end }}
     <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="shortcut icon" href="/favicon.ico">
-    <link rel="manifest" href="/site.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}">
+    <link rel="icon" type="image/png" sizes="96x96" href="{{ "favicon-96x96.png" | relURL }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32.png" | relURL }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon-16x16.png" | relURL }}">
+    <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+    <link rel="shortcut icon" href="{{ "favicon.ico" | relURL }}">
+    <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
     {{ $chrome := or (index $paletteChrome $paletteName) (index $paletteChrome "resound") }}
     <meta name="theme-color" id="theme-color-light" content="{{ .Site.Params.theme_color | default $chrome.light }}" media="(prefers-color-scheme: light)">
     <meta name="theme-color" id="theme-color-dark" content="{{ .Site.Params.theme_color_dark | default $chrome.dark }}" media="(prefers-color-scheme: dark)">
@@ -67,8 +72,8 @@
     {{ with .OutputFormats.Get "rss" -}}
     {{ printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
     {{ end -}}
+    {{ partial "analytics.html" . }}
 </head>
-{{ partial "analytics.html" . }}
 <body>
 
     {{ partial "sidebar.html" . }}
@@ -77,7 +82,7 @@
 
         <div class="masthead">
             <a href="{{ .Site.Home.RelPermalink }}" title="{{ .Site.Title }}-{{ .Site.Params.slogan }}">
-                <img class="masthead-logo" src="{{ .Site.Params.logo | relURL }}" alt="{{ .Site.Title }}" loading="lazy"/>
+                <img class="masthead-logo" src="{{ .Site.Params.logo | relURL }}" alt="{{ .Site.Title }}" decoding="async"/>
             </a>
             <p>{{ .Site.Title }}</p>
         </div>
@@ -105,31 +110,35 @@
             <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
             {{ end }}
 
-                        {{/* Load Mermaid on demand: detect fenced code block "```mermaid" or front matter mermaid flag */}}
-                        {{ $hasMermaid := or (.Store.Get "hasMermaid") (in .RawContent "```mermaid") .Params.mermaid }}
-                        {{ if $hasMermaid }}
-                        <script type="module">
-                            import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-                            const siteCfg = {
-                                startOnLoad: {{ if or (eq .Site.Params.mermaid.startOnLoad false) (eq .Site.Params.mermaid.startOnLoad true) }}{{ .Site.Params.mermaid.startOnLoad }}{{ else }}true{{ end }},
-                                securityLevel: {{ default "loose" .Site.Params.mermaid.securityLevel | jsonify | safeJS }},
-                                theme: {{ default "default" .Site.Params.mermaid.theme | jsonify | safeJS }},
-                                flowchart: { htmlLabels: true }
-                            };
-                            if ({{ if .Site.Params.mermaid.autoDark }}true{{ else }}false{{ end }} && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches && siteCfg.theme !== 'dark') {
-                                siteCfg.theme = 'dark';
-                            }
-                            mermaid.initialize(siteCfg);
-                        </script>
-                        {{ end }}
-
             {{ block "main" . }}{{ end }}
+            {{/* Load Mermaid on demand after the content rendered, so the
+                 render hook's Store flag is available. */}}
+            {{ $hasMermaid := or (.Store.Get "hasMermaid") (in .RawContent "```mermaid") .Params.mermaid }}
+            {{ if $hasMermaid }}
+            <script type="module">
+                import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+                const siteCfg = {
+                    startOnLoad: {{ if or (eq .Site.Params.mermaid.startOnLoad false) (eq .Site.Params.mermaid.startOnLoad true) }}{{ .Site.Params.mermaid.startOnLoad }}{{ else }}true{{ end }},
+                    securityLevel: {{ default "loose" .Site.Params.mermaid.securityLevel | jsonify | safeJS }},
+                    theme: {{ default "default" .Site.Params.mermaid.theme | jsonify | safeJS }},
+                    flowchart: { htmlLabels: true }
+                };
+                if ({{ if .Site.Params.mermaid.autoDark }}true{{ else }}false{{ end }}) {
+                    const manual = document.documentElement.getAttribute('data-theme');
+                    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    const isDark = manual === 'dark' || (!manual && prefersDark);
+                    if (isDark && siteCfg.theme !== 'dark') siteCfg.theme = 'dark';
+                }
+                mermaid.initialize(siteCfg);
+            </script>
+            {{ end }}
+
         </div>
     </div>
 
     {{ partial "footnote.html" . }}
 
-    <label for="sidebar-checkbox" class="sidebar-toggle" id="sidebar-toggle"><div id="overlay"></div></label>
+    <label for="sidebar-checkbox" class="sidebar-toggle" id="sidebar-toggle" role="button" tabindex="0" aria-label="{{ i18n "toggleSidebar" | default "Toggle sidebar" }}" aria-expanded="false"><div id="overlay"></div></label>
 
     {{ partial "scripts.html" . }}
 </body>

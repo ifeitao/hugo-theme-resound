@@ -109,3 +109,36 @@ other = "Failed to load the search index. Please reload the page."
 
 [searchGoogle]
 other = "Search this site on Google"
+
+[hideTOC]
+other = "Hide TOC"
+
+[showTOC]
+other = "Show TOC"
+
+[toggleSidebar]
+other = "Toggle sidebar"
+
+[notFoundTitle]
+other = "Page not found"
+
+[notFoundDescription]
+other = "Sorry, the page you are looking for does not exist. You can play a little game in the meantime!"
+
+[gameStart]
+other = "Press Space to start"
+
+[gameHighScore]
+other = "High score"
+
+[gameOver]
+other = "Game over"
+
+[gameRestart]
+other = "Press Space to restart"
+
+[gameScore]
+other = "Score"
+
+[backHome]
+other = "Back to home"

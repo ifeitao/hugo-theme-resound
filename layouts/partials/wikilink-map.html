@@ -1,0 +1,26 @@
+{{- /*
+  Build the wikilink lookup map once per site/language.
+  Keys (lowercase) are page basenames for regular files and bundle directory
+  names for page bundles (foo/index.md → foo). Call with the Site as context:
+    partialCached "wikilink-map.html" .Site .Site.Language.Lang
+*/ -}}
+{{- $map := dict -}}
+{{- range .RegularPages -}}
+  {{- $page := . -}}
+  {{- with .File -}}
+    {{- $base := lower .ContentBaseName -}}
+    {{- if eq $base "index" -}}
+      {{- $dir := lower (path.Base (strings.TrimSuffix "/" .Dir)) -}}
+      {{- if and $dir (ne $dir ".") (ne $dir "/") (ne $dir "content") -}}
+        {{- if not (isset $map $dir) -}}
+          {{- $map = merge $map (dict $dir $page.RelPermalink) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- else if $base -}}
+      {{- if not (isset $map $base) -}}
+        {{- $map = merge $map (dict $base $page.RelPermalink) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $map -}}

@@ -109,3 +109,36 @@ other = "検索インデックスの読み込みに失敗しました。ペー�
 
 [searchGoogle]
 other = "Google でこのサイトを検索"
+
+[hideTOC]
+other = "目次を隠す"
+
+[showTOC]
+other = "目次を表示"
+
+[toggleSidebar]
+other = "サイドバーを切り替え"
+
+[notFoundTitle]
+other = "ページが見つかりません"
+
+[notFoundDescription]
+other = "お探しのページは見つかりません。代わりに小さなゲームで遊んでいけます。"
+
+[gameStart]
+other = "スペースキーでゲーム開始"
+
+[gameHighScore]
+other = "ハイスコア"
+
+[gameOver]
+other = "ゲームオーバー"
+
+[gameRestart]
+other = "スペースキーでリスタート"
+
+[gameScore]
+other = "スコア"
+
+[backHome]
+other = "ホームへ戻る"

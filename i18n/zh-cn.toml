@@ -109,3 +109,36 @@ other = "搜索索引加载失败，请刷新页面重试。"
 
 [searchGoogle]
 other = "用 Google 搜索本站"
+
+[hideTOC]
+other = "隐藏目录"
+
+[showTOC]
+other = "显示目录"
+
+[toggleSidebar]
+other = "切换侧边栏"
+
+[notFoundTitle]
+other = "页面未找到"
+
+[notFoundDescription]
+other = "抱歉，您访问的页面不存在。不过，您可以玩一会儿这个小游戏！"
+
+[gameStart]
+other = "按空格键开始游戏"
+
+[gameHighScore]
+other = "高分"
+
+[gameOver]
+other = "游戏结束"
+
+[gameRestart]
+other = "按空格键重新开始"
+
+[gameScore]
+other = "分数"
+
+[backHome]
+other = "返回首页"

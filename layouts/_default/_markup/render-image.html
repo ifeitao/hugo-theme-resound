@@ -1,13 +1,32 @@
-{{- /* Render hook for Markdown images */ -}}
-{{- $src := .Destination | safeURL -}}
+{{- /* Render hook for Markdown images.
+       Local raster resources get responsive srcset variants; external or
+       non-raster images fall back to the original URL. */ -}}
+{{- $dest := .Destination -}}
 {{- $title := .Title -}}
 {{- $alt := .Text | plainify | htmlUnescape | replaceRE "\\s+" " " | trim " " -}}
-{{- if not $alt }}{{ $alt = (path.Base $src) }}{{ end -}}
-{{- $img := .Page.Resources.GetMatch .Destination -}}
+{{- if not $alt }}{{ $alt = (path.Base $dest) }}{{ end -}}
+{{- $img := .Page.Resources.GetMatch $dest -}}
+{{- $src := $dest | safeURL -}}
+{{- $srcset := slice -}}
 {{- $width := 0 -}}
 {{- $height := 0 -}}
-{{- if $img -}}
-  {{- $width = $img.Width -}}
-  {{- $height = $img.Height -}}
+{{- if and $img (eq $img.ResourceType "image") -}}
+  {{- $sub := lower $img.MediaType.SubType -}}
+  {{- if in (slice "jpeg" "png" "webp") $sub -}}
+    {{- $src = $img.RelPermalink -}}
+    {{- $width = $img.Width -}}
+    {{- $height = $img.Height -}}
+    {{- range $w := slice 400 800 1200 -}}
+      {{- if lt $w $width -}}
+        {{- $resized := $img.Resize (printf "%dx" $w) -}}
+        {{- $srcset = $srcset | append (printf "%s %dw" $resized.RelPermalink $w) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if $srcset -}}
+      {{- $srcset = $srcset | append (printf "%s %dw" $src $width) -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $src = $img.RelPermalink -}}
+  {{- end -}}
 {{- end -}}
-<img src="{{ $src }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async" referrerpolicy="no-referrer"{{ if gt $width 0 }} width="{{ $width }}" height="{{ $height }}"{{ end }} />
+<img src="{{ $src }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }}{{ with $srcset }} srcset="{{ delimit . ", " }}" sizes="(max-width: 840px) 100vw, 660px"{{ end }} loading="lazy" decoding="async" referrerpolicy="no-referrer"{{ if gt $width 0 }} width="{{ $width }}" height="{{ $height }}"{{ end }} />

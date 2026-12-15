@@ -1,165 +1,113 @@
-<div class="toc">
-  <div class="toc-nav">
+{{- $tocLabel := i18n "tableOfContents" | default "Table of Contents" -}}
+{{- with .TableOfContents -}}
+<div class="toc" aria-label="{{ $tocLabel }}">
+  <div class="toc-nav affix-top">
+    {{ . }}
   </div>
 </div>
 
 <script>
+(function () {
+  'use strict';
+  var tocnav = document.querySelector('.toc .toc-nav');
+  if (!tocnav) return;
+  var wrap = document.querySelector('.wrap');
+  var sidebarNav = document.querySelector('.sidebar-nav');
+  var checkbox = document.getElementById('sidebar-checkbox');
+  var labels = {
+    hide: {{ i18n "hideTOC" | default "Hide TOC" | jsonify | safeJS }},
+    show: {{ i18n "showTOC" | default "Show TOC" | jsonify | safeJS }},
+    toc: {{ i18n "tableOfContents" | default "Table of Contents" | jsonify | safeJS }}
+  };
 
-var toc_nav = document.querySelector('.toc-nav');
-var headers = document.querySelector('article').querySelectorAll('h1:not(.no_toc), h2:not(.no_toc), h3:not(.no_toc), h4:not(.no_toc), h5:not(.no_toc), h6:not(.no_toc)');
+  var links = Array.prototype.slice.call(tocnav.querySelectorAll('a[href^="#"]'));
+  var items = [];
+  for (var i = 0; i < links.length; i++) {
+    var id = links[i].getAttribute('href').slice(1);
+    try { id = decodeURIComponent(id); } catch (e) { /* noop */ }
+    var el = document.getElementById(id);
+    if (el) items.push({ link: links[i], el: el });
+  }
 
-(function() {
+  var desktop = window.matchMedia ? window.matchMedia('(min-width: 1101px)') : null;
+  if (!desktop || !desktop.matches) {
+    // Mobile: tuck the server-rendered TOC into a native <details> in the sidebar.
+    if (!sidebarNav) return;
+    var details = document.createElement('details');
+    details.className = 'toc-mobile';
+    var summary = document.createElement('summary');
+    summary.className = 'sidebar-nav-item';
+    summary.textContent = labels.toc;
+    details.appendChild(summary);
+    sidebarNav.appendChild(details);
+    details.appendChild(tocnav);
+    return;
+  }
 
-    var a = document.getElementById('markdown-toc');
+  // Desktop: hide/show control.
+  if (sidebarNav) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sidebar-nav-item toggle-toc-desktop';
+    btn.textContent = labels.hide;
+    btn.addEventListener('click', function () {
+      var has = wrap.classList.toggle('has-toc');
+      btn.textContent = has ? labels.hide : labels.show;
+      if (checkbox) checkbox.checked = false;
+    });
+    sidebarNav.appendChild(btn);
+  }
 
-    if (a) {
-      a.id = '';
-      toc_nav.appendChild(a);
-      var b = toc_nav.getElementsByTagName('ul');
-      for (i = 0; i < b.length; i++) {
-        b[i].className = 'nav';
-      } 
-    }
-    else {
-      var toc_stack = [];
-      var toc_top = document.createElement('ul');
-      toc_top.className = 'nav';
-      var this_node = toc_top;
-    
-      for (i = 0; i < headers.length; i++) {
-  
-        var this_level = headers[i].nodeName.substr(1);
+  // Desktop: scroll spy + affix transition.
+  var ticking = false;
+  var lastLi = null;
 
-        while (this_level <= toc_stack.slice(-1)[0]) {
-          toc_stack.pop();
-          if (toc_stack.length != 0) {
-            this_node = this_node.parentNode.parentNode;
-          }
-        }
+  function update() {
+    ticking = false;
+    var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    var post = document.querySelector('.post, .page');
+    var tocTop = post ? post.offsetTop : 0;
+    var isAffix = scrollTop > tocTop - 20;
+    tocnav.classList.toggle('affix', isAffix);
+    tocnav.classList.toggle('affix-top', !isAffix);
 
-        if (this_level > toc_stack.slice(-1)[0]) {
-          if (this_node.lastChild.lastChild.tagName != 'UL') {
-            var p = document.createElement('ul');
-            p.className = 'nav';
-            this_node.lastChild.appendChild(p);
-          }
-          this_node = this_node.lastChild.lastChild;
-        }
-
-        toc_stack.push(this_level);
-        var p = document.createElement('li');
-        // Use textContent to get full text content instead of firstChild.data to fix TOC display issue
-        p.innerHTML = '<a href="#' + headers[i].getAttribute('id') + '">' + headers[i].textContent + '</a>';
-        this_node.appendChild(p);
+    if (!items.length) return;
+    var active = items[0];
+    for (var j = 0; j < items.length; j++) {
+      if (items[j].el.getBoundingClientRect().top <= 120) {
+        active = items[j];
+      } else {
+        break;
       }
-
-      toc_nav.appendChild(toc_top);
     }
-    
+    var li = active.link;
+    while (li && li !== tocnav && li.tagName !== 'LI') li = li.parentNode;
+    if (!li || li === lastLi) return;
+    lastLi = li;
+    var old = tocnav.querySelectorAll('li.active');
+    for (var k = 0; k < old.length; k++) old[k].classList.remove('active');
+    var node = li;
+    while (node && node !== tocnav) {
+      if (node.tagName === 'LI') node.classList.add('active');
+      node = node.parentNode;
+    }
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  }
+
+  function onResize() {
+    tocnav.style.maxHeight = Math.max(120, window.innerHeight - 40) + 'px';
+    onScroll();
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onResize);
+  onResize();
 })();
-
-if (document.documentElement.clientWidth > 1100) {
-
-  toc_nav.style.maxHeight = document.documentElement.clientHeight - 40 + 'px';
-
-  var toc_header_offsettop = [];
-  var toc_offset_top;
-
-  var waiting = false;
-  var endScrollHandle;
-  var last_level;
-
-  function getOffset() {
-    toc_headers = toc_nav.querySelectorAll('li');
-    for(i = 0; i < headers.length; i++) {
-      toc_object = document.getElementById(headers[i].getAttribute('id'));
-      toc_header_offsettop.push(toc_object.offsetTop - toc_object.scrollHeight);
-    } 
-  }
-
-  function scroll_handle() {
-    if (waiting) { return; }
-    if (document.getElementById('sidebar-checkbox').checked) { return; }
-    waiting = true;
-    clearTimeout(endScrollHandle);
-    toc_affix_scrollspy();
-    setTimeout(function() { waiting = false; }, 100);
-    endScrollHandle = setTimeout(toc_affix_scrollspy, 150);
-  }
-
-  function toc_affix_scrollspy() {
-    if (window.pageYOffset > toc_offset_top - 20) {
-      if (toc_nav.className != 'toc-nav affix' ) {
-        toc_nav.className = 'toc-nav affix';
-      }
-    }
-    else {
-      if (toc_nav.className != 'toc-nav affix-top' ) {
-        toc_nav.className = 'toc-nav affix-top';
-      }
-    }
-    for (i = 0; i < headers.length; i++) {
-      if (window.pageYOffset > toc_header_offsettop[i]) {
-        var active_object = toc_headers[i];
-        var this_level = i;
-      }
-    }
-    if (this_level != last_level) {
-      last_level = this_level;
-      toc_active = toc_nav.querySelectorAll('.active');
-      for(i = 0; i < toc_active.length; i++) {
-        toc_active[i].className = '';
-      }
-      if (active_object) {
-        while (active_object.tagName === 'LI') {
-          active_object.className = 'active';
-          active_object = active_object.parentNode.parentNode;
-        }
-      }
-    }
-  }
-
-  function TOCprocess() {
-    try {
-      toc_offset_top = document.querySelector('.post').offsetTop;
-    } catch(err) {
-      toc_offset_top = document.querySelector('.page').offsetTop;
-    }
-    getOffset();
-    document.onscroll = scroll_handle;
-  }
-
-  if (document.readyState === 'complete') {
-    TOCprocess();
-  } else {
-    window.addEventListener('load', TOCprocess);
-  }
-
-  document.querySelector('.sidebar-nav').innerHTML += '<a class="sidebar-nav-item toggle-toc-desktop" href="javascript:">Hide TOC</a>';
-  document.querySelector('.toggle-toc-desktop').onclick = function(e) {
-    var x = document.querySelector('.wrap');
-    var target = e.target;
-    if (x.className === 'wrap has-toc') { 
-      target.innerText = 'Show TOC';
-    }
-    else {
-      target.innerText = 'Hide TOC';
-    }
-    x.classList.toggle('has-toc');
-    document.getElementById('sidebar-checkbox').checked = false;
-  }
-
-} else {
-  document.querySelector('.wrap').className = 'wrap';
-  document.querySelector('.sidebar-nav').innerHTML += '<input type="checkbox" style="display:none" id="toggle-toc"><label for="toggle-toc"><a class="sidebar-nav-item">Table of Contents</a></label>';
-  (function() {
-    toc_nav.className = 'toc-mobile';
-    var b = toc_nav.getElementsByTagName('a');
-    for (i = 0; i < b.length; i++) {
-        b[i].className = 'sidebar-nav-item sidebar-nav-item-sub';
-    }
-  })();
-  document.querySelector('.sidebar-nav').appendChild(toc_nav);
-}
-
 </script>
+{{- end -}}

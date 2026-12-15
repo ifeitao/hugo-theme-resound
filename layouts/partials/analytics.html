@@ -1,11 +1,23 @@
-{{ if eq .Site.Params.analytics_provider "google" }}
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ .Site.Params.google_analytics }}"></script>
+{{- $provider := .Site.Params.analytics_provider -}}
+{{- if eq $provider "google" -}}
+  {{- $id := .Site.Params.google_analytics -}}
+  {{- $privacy := .Site.Config.Privacy.GoogleAnalytics -}}
+  {{- if and $id (not $privacy.Disable) -}}
 <script>
+(function () {
+  {{ if $privacy.RespectDoNotTrack }}
+  var dnt = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+  if (dnt === '1' || dnt === 'yes') return;
+  {{ end }}
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id={{ $id }}';
+  document.head.appendChild(s);
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', '{{ .Site.Params.google_analytics }}');
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', '{{ $id }}', { anonymize_ip: true });
+})();
 </script>
-{{ end }}
+  {{- end -}}
+{{- end -}}

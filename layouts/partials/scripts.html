@@ -41,6 +41,23 @@
   });
 })();
 
+(function(){ // sidebar toggle: keyboard support for the label button
+  var label = document.getElementById('sidebar-toggle');
+  var checkbox = document.getElementById('sidebar-checkbox');
+  if (!label || !checkbox) return;
+  function sync() {
+    label.setAttribute('aria-expanded', checkbox.checked ? 'true' : 'false');
+  }
+  label.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      checkbox.checked = !checkbox.checked;
+    }
+  });
+  checkbox.addEventListener('change', sync);
+  sync();
+})();
+
 (function(){ // language picker: plain navigation, the target is baked into the option
   var sel = document.getElementById('language-select');
   if (!sel) return;

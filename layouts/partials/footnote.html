@@ -1,84 +1,86 @@
 <script>
+(function () {
+  'use strict';
+  var footnoteTimeout = null;
+  var popup = null;
 
-var footnote_timeout;
-
-(function() {
-
-  var sups = document.querySelectorAll('.footnote');
-  for (i=0; i<sups.length; i++) {
-
-      sups[i].onclick = function(event) { event = event || window.event;event.preventDefault();}
-
-      sups[i].onmouseover = function(event) {
-
-          clearTimeout(footnote_timeout);
-
-          event = event || window.event;
-
-          if (typeof(event.pageX) === 'undefined') { 
-              event.pageX = event.clientX + document.body.scrollLeft + document.documentElement.scrollLeft; 
-              event.pageY = event.clientY + document.body.scrollTop + document.documentElement.scrollTop; 
-          }
-
-          var footnote_content = document.getElementById(this.getAttribute('href').substr(1));
-
-          var popup = document.createElement('div');
-          popup.innerHTML = footnote_content.innerHTML;
-          popup.id = 'footnote-popup';
-          popup.style.position = 'absolute';
-
-          var footnotepopup = document.getElementById('footnote-popup');
-          if (footnotepopup) {
-              footnotepopup.parentNode.removeChild(footnotepopup);
-          }
-          document.body.appendChild(popup);
-
-          var footnotepopup = document.getElementById('footnote-popup');
-
-          var reverselink = footnotepopup.querySelector('.reversefootnote');
-          reverselink.parentNode.removeChild(reverselink);
-
-          if (document.documentElement.clientWidth > 400) {
-              if (event.pageX < 200) {
-                  footnotepopup.style.left = '5px';
-              }
-              else if (event.pageX + 200 > document.documentElement.clientWidth) {
-                  footnotepopup.style.left = (document.documentElement.clientWidth - footnotepopup.offsetWidth - 5) + 'px';
-              }
-              else {
-                  footnotepopup.style.left = (event.pageX - footnotepopup.offsetWidth/2) + 'px';
-              }
-          }
-          else {
-              footnotepopup.style.left = '5px';
-          }
-
-          if (event.pageY - 20 - window.pageYOffset > footnotepopup.offsetHeight) {
-              footnotepopup.style.top = (event.pageY - footnotepopup.offsetHeight - 20) + 'px';
-          }
-          else {
-              footnotepopup.style.top = (event.pageY + 25) + 'px';
-          }
-
-          footnotepopup.onmouseover = function() {
-              clearTimeout(footnote_timeout);
-          };
-
-          footnotepopup.onmouseout = function() {
-              footnote_timeout = setTimeout(function() {
-                  footnotepopup.parentNode.removeChild(footnotepopup);
-              }, 250);
-          };
-          
-      };
-
-      sups[i].onmouseout = function() {
-          footnote_timeout = setTimeout(function() {
-              var footnotepopup = document.getElementById('footnote-popup');
-              if(footnotepopup) footnotepopup.parentNode.removeChild(footnotepopup);
-          }, 250);
-      };
+  function removePopup() {
+    if (popup && popup.parentNode) popup.parentNode.removeChild(popup);
+    popup = null;
   }
-})()
 
+  function hideSoon() {
+    clearTimeout(footnoteTimeout);
+    footnoteTimeout = setTimeout(removePopup, 250);
+  }
+
+  function showPopup(anchor) {
+    clearTimeout(footnoteTimeout);
+    var href = anchor.getAttribute('href') || '';
+    if (href.charAt(0) !== '#') return;
+    var id = href.slice(1);
+    try { id = decodeURIComponent(id); } catch (e) { /* noop */ }
+    var source = document.getElementById(id);
+    if (!source) return;
+
+    removePopup();
+    popup = document.createElement('div');
+    popup.id = 'footnote-popup';
+    popup.setAttribute('role', 'tooltip');
+    popup.style.position = 'absolute';
+
+    var clone = source.cloneNode(true);
+    var backlinks = clone.querySelectorAll('.reversefootnote, .footnote-backref');
+    for (var i = 0; i < backlinks.length; i++) {
+      if (backlinks[i].parentNode) backlinks[i].parentNode.removeChild(backlinks[i]);
+    }
+    while (clone.firstChild) popup.appendChild(clone.firstChild);
+    popup.addEventListener('mouseenter', function () { clearTimeout(footnoteTimeout); });
+    popup.addEventListener('mouseleave', hideSoon);
+    document.body.appendChild(popup);
+
+    var rect = anchor.getBoundingClientRect();
+    var viewportWidth = document.documentElement.clientWidth;
+    var left = rect.left + (window.pageXOffset || 0) + rect.width / 2 - popup.offsetWidth / 2;
+    var maxLeft = (window.pageXOffset || 0) + viewportWidth - popup.offsetWidth - 5;
+    if (left < 5) left = 5;
+    if (left > maxLeft) left = maxLeft;
+    popup.style.left = left + 'px';
+
+    var top = rect.top + (window.pageYOffset || 0) - popup.offsetHeight - 8;
+    if (top < (window.pageYOffset || 0) + 5) {
+      top = rect.bottom + (window.pageYOffset || 0) + 8;
+    }
+    popup.style.top = top + 'px';
+  }
+
+  function anchorOf(target) {
+    while (target && target !== document) {
+      if (target.tagName === 'A' && target.classList &&
+          (target.classList.contains('footnote') || target.classList.contains('footnote-ref'))) return target;
+      target = target.parentNode;
+    }
+    return null;
+  }
+
+  // Clicking the reference follows the native link to the footnote definition,
+  // so touch and keyboard users are never trapped behind the hover popup.
+  document.addEventListener('mouseover', function (event) {
+    var anchor = anchorOf(event.target);
+    if (anchor) showPopup(anchor);
+  });
+  document.addEventListener('mouseout', function (event) {
+    if (anchorOf(event.target)) hideSoon();
+  });
+  document.addEventListener('focusin', function (event) {
+    var anchor = anchorOf(event.target);
+    if (anchor) showPopup(anchor);
+  });
+  document.addEventListener('focusout', function (event) {
+    if (anchorOf(event.target)) hideSoon();
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') removePopup();
+  });
+})();
 </script>

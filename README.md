@@ -53,7 +53,7 @@ hugo server -D
 - [`hugo.toml`](hugo.toml)：完整默认配置与参数注释（配色、字体、评论、统计、代码块、搜索、SEO 等）
 - [`tools/config-builder.html`](tools/config-builder.html)：浏览器直接打开的可视化配置生成器
 - [`exampleSite/content/docs/`](exampleSite/content/docs/)：短代码、组件样式与配色对比
-- [`exampleSite/`](exampleSite)：完整双语示例站点
+- [`exampleSite/`](exampleSite)：完整三语示例站点（中文 / English / 日本語）
 - [`tools/README.md`](tools/README.md)：文章修订工具 `revise` 的安装与用法
 
 ## 开发与测试

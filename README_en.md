@@ -53,7 +53,7 @@ The archive, featured and search pages use `layout: archive`, `layout: featured`
 - [`hugo.toml`](hugo.toml): full default configuration with inline comments (palettes, fonts, comments, analytics, code blocks, search, SEO, etc.)
 - [`tools/config-builder.html`](tools/config-builder.html): visual config snippet builder that opens directly in a browser
 - [`exampleSite/content/en/docs/`](exampleSite/content/en/docs/): shortcodes, components and palette preview
-- [`exampleSite/`](exampleSite): complete bilingual demo site
+- [`exampleSite/`](exampleSite): complete trilingual demo site (中文 / English / 日本語)
 - [`tools/README.md`](tools/README.md): installation and usage of the `revise` tool
 
 ## Development and Testing

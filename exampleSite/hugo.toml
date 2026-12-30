@@ -32,11 +32,21 @@ enableRobotsTXT = true
   [languages.zh-cn]
     label = "中文"
     weight = 1
+    locale = 'zh-CN'
+    title = 'Resound 主题示例站点'
     contentDir = 'content'
   [languages.en]
     label = "English"
     weight = 2
+    locale = 'en-US'
+    title = 'Resound Theme Demo'
     contentDir = 'content/en'
+  [languages.ja]
+    label = "日本語"
+    weight = 3
+    locale = 'ja-JP'
+    title = 'Resound テーマデモ'
+    contentDir = 'content/ja'
 
 # Site params
 [params]
@@ -119,6 +129,31 @@ enableRobotsTXT = true
     name = 'Gallery'
     url = '/en/gallery/'
 
+[languages.ja.params]
+  slogan = 'Make Your Content Resound'
+  description = 'Resound は洗練された機能豊富な Hugo ブログテーマです。このデモでは 7 種類の配色、検索、ギャラリー、スライド、数式、Mermaid 図を紹介します。'
+
+[languages.ja.params.nav]
+  name = 'ホーム'
+  [[languages.ja.params.nav.items]]
+    name = 'アーカイブ'
+    url = '/ja/archive/'
+  [[languages.ja.params.nav.items]]
+    name = 'カテゴリ'
+    url = '/ja/categories/'
+  [[languages.ja.params.nav.items]]
+    name = 'タグ'
+    url = '/ja/tags/'
+  [[languages.ja.params.nav.items]]
+    name = 'このサイトについて'
+    url = '/ja/about/'
+  [[languages.ja.params.nav.items]]
+    name = 'ドキュメント'
+    url = '/ja/docs/'
+  [[languages.ja.params.nav.items]]
+    name = 'ギャラリー'
+    url = '/ja/gallery/'
+
   # Friends (optional)
   [params.friends]
     "Hugo" = "https://gohugo.io"
@@ -138,3 +173,6 @@ enableRobotsTXT = true
 
 [languages.en.permalinks]
   posts = '/en/:year/:month/:day/:title/'
+
+[languages.ja.permalinks]
+  posts = '/ja/:year/:month/:day/:title/'

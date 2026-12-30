@@ -10,7 +10,7 @@ $site-palettes: null !default;
 //
 //   resound     warm terracotta red on warm paper — the theme's original look
 //   inkandcoin  Prussian ink & brass on cotton paper — the house palette of inkandcoin.com
-//   moss        moss green on paper — the old secevo look
+//   moss        moss green on warm paper
 //   eink        ink on paper, no colour at all — for monochrome displays
 //   ocean       tech blue on cool paper
 //   forest      deep green on pale paper
@@ -131,7 +131,7 @@ $palettes: (
       selection: #a9c7b4,
     ),
     dark: (
-      // 墨黑作底、宣纸白作字、苔绿作强调——进化绿在墨黑上读不出来
+      // 墨黑作底、宣纸白作字、苔绿作强调——深苔绿在墨黑上对比度不足
       primary: #a9c7b4,
       secondary: #f5f2ea,
       link: #a9c7b4,

@@ -1,9 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
-  <title>次生进化 SecEvo Labs · 图标</title>
-  <rect width="200" height="200" rx="44" fill="#1F4D3A"/>
-  <g transform="translate(100 100) scale(0.6667)" fill="none" stroke="#F5F2EA" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M 70.13 -49.77 A 86.00 86.00 0 1 1 49.77 -70.13" stroke-width="12.15"/>
-    <path d="M 41.81 -21.44 A 60.00 60.00 0 1 1 21.44 -41.81" stroke-width="12.15"/>
-    <circle cx="-16.97" cy="16.97" r="19" fill="#D9472B" stroke="none"/>
+  <title>Resound 回响 · 图标</title>
+  <rect width="200" height="200" rx="44" fill="#C0462F"/>
+  <!-- 回响：中心声源向右扩散的三道回声弧 -->
+  <circle cx="58" cy="100" r="15" fill="#FFFDF9"/>
+  <g fill="none" stroke="#FFFDF9" stroke-linecap="round">
+    <path d="M86.77 68.05 A43 43 0 0 1 86.77 131.95" stroke-width="13"/>
+    <path d="M108.91 49.09 A72 72 0 0 1 108.91 150.91" stroke-width="11"/>
+    <path d="M132.31 33.09 A100 100 0 0 1 132.31 166.91" stroke-width="9" stroke-opacity=".72"/>
   </g>
 </svg>

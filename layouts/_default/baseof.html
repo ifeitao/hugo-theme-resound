@@ -66,8 +66,6 @@
        A saved name that no longer exists (renamed/removed palette) is ignored
        and removed, so the site default stays in effect. */
     (function(){try{var s=localStorage.getItem('resound-palette');if(!s)return;
-      /* 'secevo' 是 moss 的旧名，老读者存的值要认 */
-      if(s==='secevo')s='moss';
       var valid={{ $paletteNames | jsonify | safeJS }};
       if(valid.indexOf(s)<0){localStorage.removeItem('resound-palette');return;}
       document.documentElement.setAttribute('data-palette',s);}catch(e){}})();

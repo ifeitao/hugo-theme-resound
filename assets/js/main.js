@@ -176,7 +176,6 @@
 
   var saved = null;
   try { saved = localStorage.getItem(key); } catch (e) { /* noop */ }
-  if (saved === 'secevo') saved = 'moss';  // 旧配色名
   if (saved && names.length && names.indexOf(saved) < 0) {
     saved = null;
     try { localStorage.removeItem(key); } catch (e) { /* noop */ }

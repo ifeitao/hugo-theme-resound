@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Regenerate the site's logo / favicon assets from the SecEvo Labs mark.
+"""Regenerate the theme's logo / favicon assets from the Resound mark.
 
   python3 brand/make-icons.py
 
-Sources sit next to this script (the same geometry as secevo.xyz's brand kit:
-three nested arcs, all openings at 315°, ember red dot — 200-unit canvas).
-Outputs land in static/, which is served as-is by Hugo.
+Sources sit next to this script: a sound source on the left with three echo
+arcs ringing out to the right, drawn on a 200-unit canvas in terracotta and
+warm paper. Outputs land in static/, which is served as-is by Hugo.
 
 Requirements: headless Google Chrome (rendering), Pillow (ICO assembly).
 """
@@ -21,8 +21,8 @@ BRAND = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(ROOT, "static")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
-GREEN = "#1F4D3A"
-PAPER = "#F5F2EA"
+PRIMARY = "#C0462F"
+PAPER = "#FFFDF9"
 
 
 def read(name):
@@ -82,12 +82,12 @@ def png_ico(paths, out):
 
 
 def main():
-    tile = read("icon-tile.svg")  # rounded green tile, three rings
-    mini = read("icon-tile-mini.svg")  # same tile, single ring: the ≤16px tier
-    disc = read("icon-disc.svg")  # full-bleed green disc, used for logo/app
+    tile = read("icon-tile.svg")  # rounded terracotta tile, three echo arcs
+    mini = read("icon-tile-mini.svg")  # same mark, simplified for the ≤16px tier
+    disc = read("icon-disc.svg")  # full-bleed disc, used for logo/app
 
     # Favicons: the tile, transparent outside its rounded corners. 16px gets the
-    # one-ring tier — three rings collapse into grey mush below ~20px.
+    # simplified tier — three arcs blur together below ~20px.
     with open(os.path.join(STATIC, "favicon.svg"), "w", encoding="utf-8") as fh:
         fh.write(tile)
 
@@ -102,8 +102,8 @@ def main():
     png_ico(ico_parts, os.path.join(STATIC, "favicon.ico"))
     os.unlink(big)
 
-    # Logo: green disc, edge to edge — the masthead clips it into a circle,
-    # and the same file doubles as the social-card fallback.
+    # Logo: full-bleed disc — the masthead clips it into a circle, and the
+    # same file doubles as the social-card fallback.
     shoot(disc, os.path.join(STATIC, "logo.png"), 500)
 
     # Install icons: disc on paper, inset so Android's maskable crop keeps it whole.

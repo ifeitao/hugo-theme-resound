@@ -42,11 +42,11 @@ When `title` is omitted, the localized default title is used.
 
 Local page bundle images automatically get AVIF / WebP, responsive srcset, width / height and an LQIP placeholder:
 
-{{< image src="pic.png" alt="Resound logo" width="500" height="500" >}}
+{{< image src="pic.png" alt="Resound logo" width="180" height="180" >}}
 
 External or gallery images can specify `width` / `height` / `ratio`, for example:
 
-{{< image src="https://example.com/photo.jpg" alt="External image placeholder (not loaded offline)" ratio="16:9" >}}
+{{< image src="https://picsum.photos/id/1015/800/450" alt="External image example" ratio="16:9" >}}
 
 ## Video embeds
 

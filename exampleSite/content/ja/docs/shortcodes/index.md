@@ -42,11 +42,11 @@ Resound の組み込みショートコードと Markdown 拡張のデモです�
 
 ローカルの page bundle 画像は AVIF / WebP、レスポンシブ srcset、幅と高さ、LQIP プレースホルダーを自動生成します：
 
-{{< image src="pic.png" alt="Resound ロゴ" width="500" height="500" >}}
+{{< image src="pic.png" alt="Resound ロゴ" width="180" height="180" >}}
 
 外部画像やギャラリー画像は `width` / `height` / `ratio` を指定できます：
 
-{{< image src="https://example.com/photo.jpg" alt="外部画像のプレースホルダー（オフライン時は読み込まれません）" ratio="16:9" >}}
+{{< image src="https://picsum.photos/id/1015/800/450" alt="外部画像の例" ratio="16:9" >}}
 
 ## 動画埋め込み
 

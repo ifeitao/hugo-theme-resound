@@ -7,6 +7,9 @@
 {{- $title := .title | default "" -}}
 {{- $width := .width | default 0 -}}
 {{- $height := .height | default 0 -}}
+{{- /* Explicit width/height are display dimensions; intrinsic sizes still drive srcset. */ -}}
+{{- $displayWidth := $width -}}
+{{- $displayHeight := $height -}}
 {{- $ratio := .ratio | default "" -}}
 {{- $lazy := .lazy | default false -}}
 {{- $priority := .eagerPriority | default false -}}
@@ -65,6 +68,8 @@
   {{- end -}}
   {{- .page.Store.Set "lcpImage" (dict "href" $lcpHref "srcset" $lcpSet "sizes" $sizes "type" $lcpType) -}}
 {{- end -}}
+{{- $outWidth := $displayWidth | default $width -}}
+{{- $outHeight := $displayHeight | default $height -}}
 {{- $style := slice -}}
 {{- if $lqip -}}{{- $style = $style | append (printf "background-image:url(%s);background-size:cover;background-position:center" $lqip) -}}{{- end -}}
 {{- if and $ratio (not (gt $width 0)) -}}
@@ -83,8 +88,8 @@
   <source type="image/{{ $fmt }}" srcset="{{ delimit . ", " }}" sizes="{{ $sizes }}">
     {{- end -}}
   {{- end }}
-  <img src="{{ $src }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }}{{ with $srcset }} srcset="{{ delimit . ", " }}" sizes="{{ $sizes }}"{{ end }}{{ if gt $width 0 }} width="{{ $width }}" height="{{ $height }}"{{ end }} {{ $attrs | safeHTMLAttr }} decoding="async" referrerpolicy="no-referrer"{{ with $style }} style="{{ delimit . ";" | safeCSS }}"{{ end }}>
+  <img src="{{ $src }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }}{{ with $srcset }} srcset="{{ delimit . ", " }}" sizes="{{ $sizes }}"{{ end }}{{ if gt $width 0 }} width="{{ $outWidth }}" height="{{ $outHeight }}"{{ end }} {{ $attrs | safeHTMLAttr }} decoding="async" referrerpolicy="no-referrer"{{ with $style }} style="{{ delimit . ";" | safeCSS }}"{{ end }}>
 </picture>
 {{- else -}}
-<img src="{{ $src }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }}{{ if gt $width 0 }} width="{{ $width }}" height="{{ $height }}"{{ end }} {{ $attrs | safeHTMLAttr }} decoding="async" referrerpolicy="no-referrer"{{ with $style }} style="{{ delimit . ";" | safeCSS }}"{{ end }}>
+<img src="{{ $src }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }}{{ if gt $width 0 }} width="{{ $outWidth }}" height="{{ $outHeight }}"{{ end }} {{ $attrs | safeHTMLAttr }} decoding="async" referrerpolicy="no-referrer"{{ with $style }} style="{{ delimit . ";" | safeCSS }}"{{ end }}>
 {{- end -}}

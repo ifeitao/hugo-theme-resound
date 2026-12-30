@@ -42,11 +42,11 @@ date: 2026-12-21
 
 本地 page bundle 图片会自动生成 AVIF/WebP、响应式 srcset、宽高和 LQIP 占位：
 
-{{< image src="pic.png" alt="Resound 图标" width="500" height="500" >}}
+{{< image src="pic.png" alt="Resound 图标" width="180" height="180" >}}
 
 外链或图库图片可通过 `width` / `height` / `ratio` 指定尺寸，例如：
 
-{{< image src="https://example.com/photo.jpg" alt="示例外链图片（离线时不加载）" ratio="16:9" >}}
+{{< image src="https://picsum.photos/id/1015/800/450" alt="外链示例图片" ratio="16:9" >}}
 
 ## 视频嵌入
 

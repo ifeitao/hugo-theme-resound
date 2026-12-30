@@ -68,6 +68,7 @@ blockquote blockquote:last-child {
 #footnote-popup img {
   display: block;
   max-width: 100%;
+  height: auto;
   margin: 0 0 $spacing-md;
   border-radius: 5px;
 }

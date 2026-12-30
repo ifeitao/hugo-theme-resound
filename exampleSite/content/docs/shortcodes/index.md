@@ -2,6 +2,7 @@
 title: "短代码演示"
 url: "/docs/shortcodes/"
 toc: true
+date: 2026-12-21
 ---
 
 这里演示 Resound 内置的各类短代码和 Markdown 扩展。部分依赖第三方服务的组件在测试环境中会被拦截，页面仍应保持可读。

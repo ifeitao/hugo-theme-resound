@@ -1,6 +1,6 @@
 ---
 title: "Mermaid 图表示例"
-date: 2024-01-13T16:00:00+08:00
+date: 2026-12-13T16:00:00+08:00
 categories: ["示例"]
 tags: ["Mermaid", "图表", "可视化"]
 mermaid: true
@@ -121,7 +121,7 @@ gantt
     title 项目开发计划
     dateFormat  YYYY-MM-DD
     section 设计阶段
-    需求分析           :a1, 2024-01-01, 7d
+    需求分析           :a1, 2026-12-01, 7d
     UI设计             :a2, after a1, 5d
     section 开发阶段
     前端开发           :b1, after a2, 10d

@@ -1,25 +1,42 @@
 ---
 title: "About"
 url: "/en/about/"
+date: 2026-12-20
 ---
 
-# About This Site
+## About Resound
 
-This is a sample site using the Resound Hugo theme. Resound is an elegant and feature-rich theme designed to make your content resound.
+Resound is an elegant, feature-rich Hugo blog theme focused on writing, reading and content discovery.
 
-## Features
+### Highlights
 
-- Responsive design for all devices
-- Automatic table of contents generation
-- Built-in search functionality
-- Support for slides, math formulas, and charts
-- Multi-language support
-- And much more...
+- 🎨 **Seven palettes** - Each with light and dark halves, switchable on the fly from the sidebar
+- 📱 **Responsive** - Phone, tablet and desktop layouts, with bottom navigation on small screens
+- 🔍 **Search** - Global search modal and standalone page with pinyin, filters and highlights
+- 🖼️ **Gallery and images** - AVIF / WebP responsive images, LQIP placeholders and a lightbox gallery
+- 🎤 **Slides** - Reveal.js presentation layout for articles
+- 🧮 **Content extras** - MathJax, Mermaid, callouts, wiki links and a code block toolbar
+- 📡 **Modern output** - RSS, JSON Feed, llms.txt, JSON-LD and automatic OG share cards
 
-## Contact
+### Stack
 
-If you have any questions or suggestions, please feel free to contact us.
+- Hugo >= 0.172.0
+- Dart Sass (theme styles)
+- Reveal.js (slides)
+- MathJax 4 (math)
+- Mermaid (diagrams)
 
----
+### Explore the demo
 
-Thank you for using Resound theme!
+- [Theme Docs](/en/docs/): shortcodes, components and palettes
+- [Gallery](/en/gallery/): image lightbox demo
+- [Featured](/en/featured/) / [Archive](/en/archive/) / [Search](/en/search/)
+
+### License
+
+MIT License
+
+### Links
+
+- [GitHub repository](https://github.com/ifeitao/hugo-theme-resound)
+- [Hugo website](https://gohugo.io)

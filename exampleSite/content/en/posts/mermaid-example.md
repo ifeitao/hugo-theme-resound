@@ -1,6 +1,6 @@
 ---
 title: "Mermaid Diagram Example"
-date: 2024-01-13T16:00:00+08:00
+date: 2026-12-13T16:00:00+08:00
 categories: ["Examples"]
 tags: ["Mermaid", "Diagram", "Visualization"]
 mermaid: true
@@ -120,7 +120,7 @@ gantt
     title Project plan
     dateFormat  YYYY-MM-DD
     section Design
-    Requirements       :a1, 2024-01-01, 7d
+    Requirements       :a1, 2026-12-01, 7d
     UI design          :a2, after a1, 5d
     section Development
     Frontend           :b1, after a2, 10d

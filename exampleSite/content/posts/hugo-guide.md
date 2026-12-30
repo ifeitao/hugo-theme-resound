@@ -1,7 +1,7 @@
 ---
 title: "Hugo 静态站点生成器入门"
 url: "/posts/hugo-guide/"
-date: 2024-01-10T11:00:00+08:00
+date: 2026-12-10T11:00:00+08:00
 categories: ["技术"]
 tags: ["Hugo", "静态站点", "JAMStack"]
 toc: true
@@ -46,6 +46,20 @@ sudo pacman -S hugo
 choco install hugo-extended
 ```
 
+### Dart Sass
+
+Resound 的主题样式通过 `css.Sass` 编译，还需要安装 Dart Sass：
+
+```bash
+# macOS（Homebrew）
+brew install sass/sass/sass
+
+# 或者使用 npm
+npm install -g sass
+```
+
+其他平台可参考 [Dart Sass 安装说明](https://sass-lang.com/dart-sass/#get-dart-sass)。
+
 ## 创建站点
 
 ### 初始化项目
@@ -76,13 +90,20 @@ git submodule add \
 
 ```toml
 baseURL = 'https://example.com'
-languageCode = 'zh-CN'
+locale = 'zh-CN'
 title = '我的博客'
 theme = 'resound'
+
+# 让主题样式控制代码高亮配色
+[markup.highlight]
+  noClasses = false
+  style = 'github'
 
 [params]
   slogan = '记录生活，分享知识'
   author = '你的名字'
+  palette = 'resound'
+  sidebar_position = 'right'
 ```
 
 ## 创建内容
@@ -98,7 +119,7 @@ hugo new posts/my-first-post.md
 ```markdown
 ---
 title: "我的第一篇文章"
-date: 2024-01-10T10:00:00+08:00
+date: 2026-12-10T10:00:00+08:00
 categories: ["技术"]
 tags: ["Hugo"]
 draft: false
@@ -115,7 +136,7 @@ Hugo 支持三种 Front Matter 格式：
 ```yaml
 ---
 title: "文章标题"
-date: 2024-01-10
+date: 2026-12-10
 ---
 ```
 
@@ -123,7 +144,7 @@ date: 2024-01-10
 ```toml
 +++
 title = "文章标题"
-date = 2024-01-10
+date = 2026-12-10
 +++
 ```
 
@@ -131,7 +152,7 @@ date = 2024-01-10
 ```json
 {
   "title": "文章标题",
-  "date": "2024-01-10"
+  "date": "2026-12-10"
 }
 ```
 
@@ -228,20 +249,29 @@ content/
 
 ### 内置短代码
 
-**YouTube:**
+**YouTube（点击封面后加载播放器）:**
 ```
 {{</* youtube w7Ft2ymGmfc */>}}
 ```
 
-**Twitter:**
+**哔哩哔哩:**
 ```
-{{</* tweet user="hugo" id="123456" */>}}
+{{</* bilibili BV1whUhBVE3B */>}}
 ```
 
-**图片:**
+**图片（本地 page bundle 图片会自动生成 AVIF / WebP 响应式版本）:**
 ```
-{{</* figure src="/images/example.jpg" title="示例图片" */>}}
+{{</* image src="pic.png" alt="示例图片" width="500" height="500" */>}}
 ```
+
+**提示框:**
+```
+{{</* callout type="tip" title="提示" */>}}
+这里是 **Markdown** 内容。
+{{</* /callout */>}}
+```
+
+更多示例见站点内的[短代码演示](/docs/shortcodes/)。
 
 ### 自定义短代码
 
@@ -296,13 +326,18 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: peaceiris/actions-hugo@v2
+      - uses: actions/checkout@v4
+      - name: Install Dart Sass
+        run: |
+          curl -sSL -o /tmp/dart-sass.tar.gz \
+            https://github.com/sass/dart-sass/releases/download/1.109.0/dart-sass-1.109.0-linux-x64.tar.gz
+          sudo tar -xzf /tmp/dart-sass.tar.gz -C /usr/local/lib
+          echo "/usr/local/lib/dart-sass" >> "$GITHUB_PATH"
+      - uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: 'latest'
-          extended: true
+          hugo-version: '0.172.1'
       - run: hugo --minify
-      - uses: peaceiris/actions-gh-pages@v3
+      - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./public
@@ -310,15 +345,17 @@ jobs:
 
 ### Netlify
 
-创建 `netlify.toml`:
+创建 `netlify.toml`（Netlify 构建环境还需提供 `sass`，可参考主题仓库的 `tools/netlify-build.sh`）:
 
 ```toml
 [build]
   publish = "public"
   command = "hugo --minify"
 
+[build.environment]
+  HUGO_VERSION = "0.172.1"
+
 [context.production.environment]
-  HUGO_VERSION = "0.120.0"
   HUGO_ENV = "production"
 ```
 
@@ -358,7 +395,7 @@ jobs:
 
 点击封面后才加载播放器：
 
-{{< youtube dQw4w9WgXcQ >}}
+{{< youtube w7Ft2ymGmfc >}}
 
 ## 学习资源
 

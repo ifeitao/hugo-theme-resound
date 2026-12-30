@@ -1,6 +1,6 @@
 ---
 title: "Complete Markdown Syntax Guide"
-date: 2024-01-11T09:00:00+08:00
+date: 2026-12-11T09:00:00+08:00
 categories: ["Tutorial"]
 tags: ["Markdown", "Writing", "Syntax"]
 toc: true
@@ -143,7 +143,7 @@ ___
 
 You can use HTML in Markdown:
 
-<div style="color: red;">
+<div style="color: #8b0000;">
 This is red text
 </div>
 
@@ -176,15 +176,15 @@ Term 2
 
 ## Abbreviations
 
-HTML is Hyper Text Markup Language.
+<abbr title="Hyper Text Markup Language">HTML</abbr> is Hyper Text Markup Language.
 
-*[HTML]: Hyper Text Markup Language
+Hugo's default Goldmark renderer does not parse Markdown abbreviation definitions, so this example uses the HTML `<abbr>` tag directly.
 
 ## Emoji
 
-Using emoji: :smile: :heart: :thumbsup: :rocket:
+Use Unicode emoji directly: 😄 ❤️ 👍 🚀
 
-GitHub style: :octocat: :shipit:
+The theme's default config enables `enableEmoji` for supported emoji shortcodes as well.
 
 ## Keyboard Keys
 
@@ -196,31 +196,44 @@ GitHub style: :octocat: :shipit:
 
 ## Superscript and Subscript
 
-H~2~O (subscript)
+H<sub>2</sub>O (subscript)
 
-X^2^ (superscript)
+X<sup>2</sup> (superscript)
+
+Goldmark does not enable the `~` / `^` extensions by default; plain `<sub>` / `<sup>` HTML renders reliably.
 
 ## Highlight
 
-==Highlighted text==
+<mark>Highlighted text</mark>
 
 ## Callouts
 
-> **Tip**
-> 
+GitHub-style alerts are supported:
+
+> [!NOTE]
+> This is a note message.
+
+> [!TIP]
 > This is a tip message.
 
-> **Warning**
-> 
+> [!IMPORTANT]
+> This is important information.
+
+> [!WARNING]
 > This is a warning message.
 
-> **Note**
-> 
-> This is a note message.
+> [!CAUTION]
+> Proceed with caution.
+
+You can also use the `callout` shortcode for a custom title:
+
+{{< callout type="warning" title="Custom title" >}}
+Markdown works inside callouts.
+{{< /callout >}}
 
 ## Summary
 
-Markdown is a lightweight markup language that is easy to learn and use. Resound theme perfectly supports all Markdown syntax!
+Markdown is a lightweight markup language that is easy to learn and use. Resound uses Hugo's default Goldmark renderer: CommonMark plus common GitHub-flavored extensions such as tables, task lists, footnotes, strikethrough and alerts. For syntax outside that set, write HTML directly or use a shortcode.
 
 ---
 

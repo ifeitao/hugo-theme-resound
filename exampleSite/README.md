@@ -1,146 +1,132 @@
 # Resound 主题示例站点
 
-这是 Resound Hugo 主题的示例站点，展示了主题的各种功能和特性。
+这是 Resound Hugo 主题的示例站点，覆盖主题当前的主要功能与组件。所有页面都由主题自身渲染，可作为配置与自定义的参考。
+
+在线演示：<https://hugo-theme-resound.netlify.app/>
 
 ## 📁 目录结构
 
 ```
 exampleSite/
 ├── content/
-│   ├── en/                         # 英文内容
-│   │   ├── posts/
-│   │   │   ├── welcome.md          # 欢迎文章 (英文)
-│   │   │   └── markdown-guide.md   # Markdown 语法指南 (英文)
-│   │   ├── about.md                # 关于页面 (英文)
-│   │   ├── archive.md              # 归档页面 (英文)
-│   │   └── search.md               # 搜索页面 (英文)
-│   ├── posts/
-│   │   ├── welcome.md              # 欢迎文章
-│   │   ├── math-example.md         # 数学公式示例
-│   │   ├── mermaid-example.md      # Mermaid 图表示例
-│   │   ├── slide-demo.md           # 幻灯片演示
-│   │   ├── markdown-guide.md       # Markdown 语法指南
-│   │   ├── hugo-guide.md           # Hugo 入门教程
-│   │   └── coffee-guide.md         # 生活类文章示例
-│   ├── archive.md                  # 归档页面
-│   ├── search.md                   # 搜索页面
-│   └── about.md                    # 关于页面
-└── hugo.toml                       # 配置文件
+│   ├── posts/                  # 中文示例文章
+│   │   ├── welcome.md          # 主题功能总览与快速开始
+│   │   ├── hugo-guide.md       # Hugo 入门与主题配置
+│   │   ├── markdown-guide.md   # Markdown 语法与扩展
+│   │   ├── math-example.md     # MathJax 数学公式
+│   │   ├── mermaid-example.md  # Mermaid 图表
+│   │   ├── slide-demo.md       # Reveal.js 幻灯片
+│   │   └── coffee-guide.md     # 长篇生活类文章排版
+│   ├── docs/                   # 中文字档：短代码、组件、配色对比
+│   ├── gallery/                # 图片画廊与灯箱
+│   ├── en/                     # 英文内容（文章、文档、画廊与页面）
+│   ├── about.md                # 关于页面
+│   ├── archive.md              # 归档页面
+│   ├── featured.md             # 精选页面
+│   └── search.md               # 独立搜索页
+├── themes/resound -> ../..     # 指向仓库根目录的符号链接
+└── hugo.toml                   # 示例站点配置
 ```
 
 ## 🚀 快速开始
 
+### 前置要求
+
+- Hugo >= 0.172.0
+- [Dart Sass](https://sass-lang.com/dart-sass/)（主题使用 `css.Sass`，需要 `sass` 在 PATH 中）
+
 ### 本地预览
 
 ```bash
-# 进入示例站点目录
 cd exampleSite
-
-# 启动 Hugo 服务器
-hugo server --themesDir=../.. -D
-
-# 访问 http://localhost:1313 (中文) 或 http://localhost:1313/en/ (英文)
+hugo server -D
 ```
+
+`exampleSite/themes/resound` 是指向仓库根目录的符号链接，因此会直接构建当前 checkout，而不是某个已发布的模块版本。
+
+- 中文站点：<http://localhost:1313/>
+- 英文站点：<http://localhost:1313/en/>
 
 ### 构建站点
 
 ```bash
 cd exampleSite
-hugo --themesDir=../..
+hugo --gc --minify
 ```
+
+输出位于 `exampleSite/public/`。
 
 ## 🌍 多语言支持
 
-本示例站点支持中英文双语：
+示例站点支持中文与英文：
 
-- **中文站点**: http://localhost:1313
-- **英文站点**: http://localhost:1313/en/
+- **中文站点**：`/`
+- **英文站点**：`/en/`
 
-### 语言切换
-
-在页面顶部导航栏可以切换语言，或者直接访问对应的语言路径。
+侧边栏的“个性化”面板可以在页面内切换语言、配色与字体。
 
 ## 📝 示例内容
 
-### 基础功能
+### 入门与总览
 
-- **欢迎文章** (`welcome.md`) - 展示主题的核心功能
-- **Markdown 指南** (`markdown-guide.md`) - 完整的 Markdown 语法示例
-- **Hugo 教程** (`hugo-guide.md`) - Hugo 静态站点生成器入门
+- **欢迎使用 Resound 主题** (`welcome.md`) - 当前功能总览、安装与配置示例
+- **Hugo 静态站点生成器入门** (`hugo-guide.md`) - Hugo 基础、主题配置、内置短代码与部署
+- **Markdown 语法完整指南** (`markdown-guide.md`) - 常用 Markdown / GFM 语法与主题扩展
 
-### 高级功能
+### 功能演示
 
-- **数学公式** (`math-example.md`) - MathJax 数学公式渲染
-- **Mermaid 图表** (`mermaid-example.md`) - 各种图表类型示例
-- **幻灯片演示** (`slide-demo.md`) - Reveal.js 幻灯片模式
+- **数学公式示例** (`math-example.md`) - MathJax 4 渲染
+- **Mermaid 图表示例** (`mermaid-example.md`) - 流程图、时序图、甘特图等
+- **幻灯片演示** (`slide-demo.md`) - Reveal.js 幻灯片布局
+- **咖啡品鉴指南** (`coffee-guide.md`) - 长篇非技术文章的排版
 
-### 生活类文章
+### 文档与组件
 
-- **咖啡品鉴指南** (`coffee-guide.md`) - 展示非技术类文章排版
+- **`/docs/shortcodes/`** - 提示框、图片、视频 facade、代码块、公式、Mermaid、Wiki 链接
+- **`/docs/components/`** - 提示框、长代码块工具栏、任务列表、表格与脚注、FAQ / HowTo 结构化数据
+- **`/docs/palettes/`** - 七套内置配色的日间 / 夜间色板并排对比
+- **`/gallery/`** - 图片画廊、灯箱、键盘切换与缩放
 
-## ✨ 特性展示
+英文站点提供对应的 `/en/docs/` 与 `/en/gallery/` 页面。
 
-### 响应式设计
-所有示例页面都完美适配各种设备尺寸。
+## ✨ 功能清单
 
-### 文章目录 (TOC)
-大部分文章启用了目录功能，可以看到自动生成的文章大纲。
-
-### 代码高亮
-技术文章中包含多种编程语言的代码示例，展示语法高亮效果。
-
-### 搜索功能
-访问 `/search/` 页面测试站内搜索功能。
-
-### 归档分类
-访问 `/archive/` 查看按时间归档的文章列表。
-
-### 分类标签
-- `/categories/` - 按分类浏览
-- `/tags/` - 按标签浏览
+- 七套命名配色与明暗模式，侧边栏即时切换
+- 侧边栏左右位置、多级导航、友情链接与 RSS
+- 全局搜索弹层（`⌘K` / `Ctrl+K`）与独立搜索页，支持拼音、筛选与高亮
+- 归档、精选、分类与标签页
+- 文章目录、系列导航、上一篇 / 下一篇、阅读进度与阅读信息
+- 幻灯片、MathJax、Mermaid、提示框、Wiki 链接与代码块工具栏
+- AVIF / WebP 响应式图片、LQIP 占位与画廊灯箱
+- 视频点击加载 facade、评论系统与隐私友好统计
+- RSS、JSON Feed、`llms.txt`、JSON-LD 与自动 OG 分享图
+- 跟随配色的 404 小游戏、移动端底部导航与打印样式
 
 ## 🎨 自定义
 
-### 修改配置
-
-编辑 `hugo.toml` 文件自定义站点配置：
+编辑 `hugo.toml` 可自定义站点配置：
 
 ```toml
 [params]
   slogan = '你的网站标语'
   author = '你的名字'
-  logo = '/images/logo.png'
+  palette = 'resound'          # resound / inkandcoin / moss / eink / ocean / forest / violet
+  sidebar_position = 'right'   # right / left
+  logo = '/logo.png'
 ```
 
-### 添加内容
+### 启用文章级功能
 
-```bash
-# 创建新文章 (中文)
-hugo new posts/my-new-post.md
-
-# 创建新文章 (英文)
-hugo new en/posts/my-new-post.md
-```
-
-### 启用功能
-
-在文章的 front matter 中启用特定功能：
+在文章的 front matter 中启用：
 
 ```yaml
 ---
-toc: true         # 启用目录
-mathjax: true     # 启用数学公式
-mermaid: true     # 启用 Mermaid 图表
-layout: "slide"   # 使用幻灯片布局
+toc: true         # 目录
+mathjax: true     # 数学公式
+mermaid: true     # Mermaid 图表
+layout: "slide"   # 幻灯片布局
 ---
 ```
-
-## 📊 示例统计
-
-- **文章数量**: 7 篇 (中文) + 2 篇 (英文)
-- **分类**: 教程、示例、演示、技术、生活
-- **标签**: 覆盖各种主题特性
-- **特殊页面**: 归档、搜索、关于 (中英文版本)
 
 ## 🔗 相关链接
 
@@ -156,4 +142,4 @@ MIT License
 
 ---
 
-**Resound - Make Your Content Resound** 🎵
+**Resound - Make Your Content Resound**

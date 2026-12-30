@@ -23,6 +23,10 @@ enableRobotsTXT = true
   noClasses = false
   style = 'github'
 
+# The Markdown guide demonstrates raw HTML (<details>, <kbd>, <mark>…).
+[markup.goldmark.renderer]
+  unsafe = true
+
 # Multi-language configuration
 [languages]
   [languages.zh-cn]
@@ -37,14 +41,15 @@ enableRobotsTXT = true
 # Site params
 [params]
   slogan = 'Make Your Content Resound - 让你的内容产生回响'
+  description = 'Resound 是一个优雅、功能丰富的 Hugo 博客主题。本站演示七套配色、站内搜索、画廊、幻灯片、数学公式与 Mermaid 图表。'
   author = 'Resound Theme'
   logo = '/logo.png'
   # 'resound'（默认）、'inkandcoin'、'moss'、'eink'、'ocean'、'forest' 或 'violet'
   palette = 'resound'
   # 侧边栏位置：'right'（默认）或 'left'
   sidebar_position = 'right'
-  addition = '一个优雅的Hugo博客主题'
-  
+  addition = 'Make Your Content Resound'
+
   # Navigation
   [params.nav]
     name = '首页'
@@ -64,6 +69,9 @@ enableRobotsTXT = true
     [[params.nav.items]]
       name = '文档'
       url = '/docs/'
+    [[params.nav.items]]
+      name = '画廊'
+      url = '/gallery/'
 
 [languages.zh-cn.params.nav]
   name = '首页'
@@ -82,7 +90,13 @@ enableRobotsTXT = true
   [[languages.zh-cn.params.nav.items]]
     name = '文档'
     url = '/docs/'
+  [[languages.zh-cn.params.nav.items]]
+    name = '画廊'
+    url = '/gallery/'
 
+[languages.en.params]
+  slogan = 'Make Your Content Resound'
+  description = 'Resound is an elegant, feature-rich Hugo blog theme. This demo shows seven palettes, search, gallery, slides, math and Mermaid diagrams.'
 
 [languages.en.params.nav]
   name = 'Home'
@@ -101,6 +115,9 @@ enableRobotsTXT = true
   [[languages.en.params.nav.items]]
     name = 'Docs'
     url = '/en/docs/'
+  [[languages.en.params.nav.items]]
+    name = 'Gallery'
+    url = '/en/gallery/'
 
   # Friends (optional)
   [params.friends]

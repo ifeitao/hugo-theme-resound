@@ -1,6 +1,6 @@
 ---
 title: "Resound Theme Feature Tour"
-date: 2024-01-12T10:00:00+08:00
+date: 2026-12-12T10:00:00+08:00
 categories: ["Demos"]
 tags: ["Slides", "Reveal.js", "Demo"]
 layout: "slide"

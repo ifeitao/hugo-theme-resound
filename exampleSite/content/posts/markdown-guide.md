@@ -1,6 +1,6 @@
 ---
 title: "Markdown 语法完整指南"
-date: 2024-01-11T09:00:00+08:00
+date: 2026-12-11T09:00:00+08:00
 categories: ["教程"]
 tags: ["Markdown", "写作", "语法"]
 toc: true
@@ -143,7 +143,7 @@ ___
 
 可以在 Markdown 中使用 HTML：
 
-<div style="color: red;">
+<div style="color: #8b0000;">
 这是红色文本
 </div>
 
@@ -176,15 +176,15 @@ ___
 
 ## 缩写
 
-HTML 是超文本标记语言。
+<abbr title="Hyper Text Markup Language">HTML</abbr> 是超文本标记语言。
 
-*[HTML]: Hyper Text Markup Language
+Hugo 默认的 Goldmark 不解析 Markdown 扩展的缩写定义，这里直接使用 HTML 的 `<abbr>` 标签。
 
 ## Emoji 表情
 
-使用 emoji: :smile: :heart: :thumbsup: :rocket:
+直接使用 Unicode emoji：😄 ❤️ 👍 🚀
 
-GitHub 风格: :octocat: :shipit:
+主题默认配置中开启了 `enableEmoji`，也可以在支持的表情短代码中书写。
 
 ## 快捷键
 
@@ -196,13 +196,15 @@ GitHub 风格: :octocat: :shipit:
 
 ## 上标和下标
 
-H~2~O (下标)
+H<sub>2</sub>O (下标)
 
-X^2^ (上标)
+X<sup>2</sup> (上标)
+
+Goldmark 默认不启用 `~` / `^` 扩展，直接写 HTML 的 `<sub>` / `<sup>` 即可稳定渲染。
 
 ## 高亮
 
-==高亮文本==
+<mark>高亮文本</mark>
 
 ## 提示框
 
@@ -237,7 +239,7 @@ X^2^ (上标)
 
 ## 总结
 
-Markdown 是一种轻量级标记语言，易于学习和使用。Resound 主题完美支持所有 Markdown 语法！
+Markdown 是一种轻量级标记语言，易于学习和使用。Resound 使用 Hugo 默认的 Goldmark 渲染器，支持 CommonMark 与常用 GitHub 风格扩展（表格、任务列表、脚注、删除线、提示框等）；需要扩展语法时可以直接写 HTML，或通过 shortcode 实现。
 
 ---
 

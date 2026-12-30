@@ -1,6 +1,6 @@
 ---
 title: "Resound 主题特性演示"
-date: 2024-01-12T10:00:00+08:00
+date: 2026-12-12T10:00:00+08:00
 categories: ["演示"]
 tags: ["幻灯片", "Reveal.js", "演示"]
 layout: "slide"

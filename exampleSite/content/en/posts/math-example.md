@@ -1,6 +1,6 @@
 ---
 title: "Math Formula Example"
-date: 2024-01-14T14:00:00+08:00
+date: 2026-12-14T14:00:00+08:00
 categories: ["Examples"]
 tags: ["MathJax", "Math", "Formula"]
 mathjax: true

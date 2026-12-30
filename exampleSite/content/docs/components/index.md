@@ -15,6 +15,7 @@ howto:
       text: "在引用块第一行写入 [!NOTE] 或 [!WARNING]，然后换行写内容。"
     - name: "或者使用 callout 短代码"
       text: "调用 callout shortcode 并指定 type 与 title。"
+date: 2026-12-21
 ---
 
 ## 提示框与标注

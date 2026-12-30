@@ -1,6 +1,6 @@
 ---
 title: "数学公式示例"
-date: 2024-01-14T14:00:00+08:00
+date: 2026-12-14T14:00:00+08:00
 categories: ["示例"]
 tags: ["MathJax", "数学", "公式"]
 mathjax: true
